@@ -36,6 +36,12 @@
   }
 }
 
+@media (max-width: 720px) {
+  .stage {
+    max-height: 56dvh;
+  }
+}
+
 .stage.no-path .fig-trace,
 .stage.no-path .fig-trace-dot {
   display: none;
@@ -100,18 +106,42 @@
 }
 
 .stage-controls {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
   display: flex;
+  align-items: center;
   gap: 8px;
+  margin-top: 10px;
   padding: 6px;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  border: 1px solid var(--line-2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.stage-legend {
+  margin-left: auto;
+  padding-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.stage-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+
+.stage-legend .lg-p {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.stage-legend .lg-s {
+  background: var(--accent-hi);
+  opacity: 0.55;
 }
 
 .stage-btn {

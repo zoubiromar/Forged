@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useStore } from "./store/store";
 import { applyTheme } from "./theme/themes";
 import { Toaster } from "./ui/kit";
+import { Onboarding } from "./ui/Onboarding";
 import { HomePage } from "./pages/HomePage";
 import { TodayPage } from "./pages/TodayPage";
 import { LibraryPage } from "./pages/LibraryPage";
@@ -27,6 +28,11 @@ function ScrollReset() {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
   return null;
+}
+
+function FirstRun() {
+  const onboarded = useStore((s) => s.onboarded);
+  return <AnimatePresence>{!onboarded && <Onboarding key="onb" />}</AnimatePresence>;
 }
 
 function AnimatedRoutes() {
@@ -68,6 +74,7 @@ export default function App() {
       <div className="app">
         <div className="app-bg" />
         <AnimatedRoutes />
+        <FirstRun />
         <Toaster />
       </div>
     </HashRouter>

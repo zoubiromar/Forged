@@ -94,6 +94,15 @@ export function HomePage() {
               <span className="eyebrow">Calendar</span>
               <Icon name="chevron" className="hcard-arrow" />
             </div>
+            <div className="mini-month" aria-hidden>
+              {Array.from({ length: 35 }, (_, i) => {
+                const first = new Date(now.getFullYear(), now.getMonth(), 1);
+                const d = addDays(startOfWeek(first, settings.weekStart), i);
+                const k = dayKey(d);
+                const cls = `${d.getMonth() === now.getMonth() ? "" : "out"} ${trainedDays.has(k) ? "on" : ""} ${k === dayKey(now) ? "today" : ""}`;
+                return <i key={k} className={cls} />;
+              })}
+            </div>
             <div className="hcard-body">
               <h2 className="display hcard-title">Your training log</h2>
               <div className="week-dots">

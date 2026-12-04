@@ -221,6 +221,7 @@ function Stage({ ex }: { ex: Exercise }) {
   const [phase, setPhase] = useState<"hold" | "effort" | "return">("hold");
   const speeds = [0.5, 1, 1.5];
   return (
+    <div className="stage-wrap">
     <div className={`stage ${showPaths ? "" : "no-path"}`}>
       <div className="stage-fig">
         <Figure anim={ex.anim} primary={ex.primary} secondary={ex.secondary} variant="large" playing={playing} speed={speed} onRep={setReps} onPhase={(p) => setPhase(p)} label={`${ex.name} animation`} />
@@ -232,6 +233,7 @@ function Stage({ ex }: { ex: Exercise }) {
           <small>reps</small>
         </div>
       </div>
+    </div>
       <div className="stage-controls">
         <button className="stage-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>
           <Icon name={playing ? "pause" : "play"} size={18} />
@@ -246,6 +248,9 @@ function Stage({ ex }: { ex: Exercise }) {
         <button className={`stage-btn ${showPaths ? "is-on" : ""}`} onClick={() => actions.updateSettings({ showPaths: !showPaths })} aria-label="Toggle movement path">
           <Icon name="path" size={18} />
         </button>
+        <span className="stage-legend">
+          <i className="lg-p" /> working <i className="lg-s" /> assisting
+        </span>
       </div>
     </div>
   );

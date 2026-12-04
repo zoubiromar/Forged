@@ -157,6 +157,12 @@ export function fitCamera(anim: AnimSpec, variant: FigureVariant): [number, numb
     maxY = Math.max(maxY, Math.min(pb.maxY, maxY + 40));
   }
   if (!anim.floorless) minY = Math.min(minY, -4);
+  if (variant === "large") {
+    // Leave room for the HUD across the top of the stage.
+    const span = maxY - minY;
+    minY -= span * 0.05;
+    maxY += span * 0.1;
+  }
   const w = maxX - minX;
   const h = maxY - minY;
   const pad = variant === "thumb" ? 1.08 : variant === "card" ? 1.14 : 1.2;

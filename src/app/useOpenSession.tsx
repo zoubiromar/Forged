@@ -14,8 +14,10 @@ export function useOpenSession(): { open: (s: ActiveSession) => void; dialog: Re
   };
   const open = (s: ActiveSession) => {
     const current = getState().active;
-    if (isInProgress(current) && current && current.templateId !== s.templateId) setPending(s);
-    else if (isInProgress(current) && current && current.templateId === s.templateId) nav("/session");
+    const sameDay = !!current && new Date(current.createdAt).toDateString() === new Date().toDateString();
+    const same = !!current && current.templateId === s.templateId && current.source === s.source && current.length === s.length && (sameDay || isInProgress(current));
+    if (same) nav("/session");
+    else if (isInProgress(current)) setPending(s);
     else go(s);
   };
   const current = getState().active;

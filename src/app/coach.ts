@@ -67,11 +67,15 @@ export function useTodayPlan(lengthOverride?: SessionLength) {
   const length = lengthOverride ?? settings.length;
   const top = coach.recs[0];
   const day = dayKey(coach.now);
-  const session = useMemo(
+  const active = useStore((s) => s.active);
+  const generated = useMemo(
     () => createSession(top.template.id, "coach", { length, reasons: top.reasons, now: coach.now }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [top.template.id, length, day, logs.length, settings.level, settings.equipment],
   );
+  // Show the user's own edits (rerolls) when today's pick is already open.
+  const fresh = !!active && new Date(active.createdAt).toDateString() === coach.now.toDateString();
+  const session = active && fresh && active.source === "coach" && active.templateId === top.template.id && active.length === length ? active : generated;
   return { ...coach, top, session, length };
 }
 
