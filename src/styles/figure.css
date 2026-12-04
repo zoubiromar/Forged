@@ -1,0 +1,217 @@
+.fig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fig-limb--far path,
+.fig-limb--far circle {
+  fill: var(--fig-far);
+}
+
+.fig-limb--near path,
+.fig-limb--near circle,
+.fig-limb--front-far path,
+.fig-limb--front-far circle,
+.fig-body path,
+.fig-body circle {
+  stroke: var(--fig-cut);
+  stroke-width: 1.5;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.fig-limb--near path,
+.fig-limb--near circle {
+  fill: var(--fig-near);
+}
+
+.fig-limb--front-far path,
+.fig-limb--front-far circle {
+  fill: color-mix(in srgb, var(--fig-near) 82%, var(--fig-far));
+}
+
+.fig-body path,
+.fig-body circle {
+  fill: var(--fig-torso);
+}
+
+.fig-body path.fig-headband {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  paint-order: normal;
+}
+
+.fig-hl ellipse {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.fig-hl--s ellipse {
+  fill: var(--accent-hi);
+}
+
+.fig-limb--far .fig-hl ellipse {
+  fill: var(--accent-lo);
+}
+
+.fig-band path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.fig-band--mini path {
+  stroke: var(--band);
+  stroke-width: 2.8;
+}
+
+.fig-band--fabric path {
+  stroke: var(--band-fabric);
+  stroke-width: 4.6;
+}
+
+.fig-band path.fig-band-wrap {
+  stroke-width: 3.6;
+}
+
+.fig-band--fabric path.fig-band-wrap {
+  stroke-width: 5.4;
+}
+
+.fig-trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  stroke-dasharray: 1.5 3.2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.fig-trace-dot {
+  fill: var(--accent-hi);
+  filter: drop-shadow(0 0 2px var(--glow));
+}
+
+.fig-floor {
+  stroke-width: 1.3;
+}
+
+.fig-floor-0 {
+  stop-color: var(--floor);
+  stop-opacity: 0;
+}
+
+.fig-floor-1 {
+  stop-color: var(--floor);
+  stop-opacity: 1;
+}
+
+.fig-floor-glow {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.fig-shadow {
+  fill: #000;
+}
+
+.fig-spot-a {
+  stop-color: var(--stage-spot);
+}
+
+.fig-spot-b {
+  stop-color: var(--stage-spot);
+  stop-opacity: 0;
+}
+
+.fig-grid line {
+  stroke: var(--grid);
+  stroke-width: 0.6;
+}
+
+/* Equipment */
+.p-frame {
+  fill: var(--equip);
+}
+
+.p-frame-hi {
+  stroke: var(--equip-hi);
+}
+
+.p-frame-line {
+  stroke: var(--equip);
+  fill: none;
+}
+
+.p-frame-dot {
+  fill: var(--equip-hi);
+}
+
+.p-pad {
+  fill: var(--pad);
+  stroke: var(--pad);
+}
+
+.p-trim {
+  stroke: var(--trim);
+}
+
+.p-trimfill {
+  fill: var(--trim);
+  stroke: var(--trim);
+}
+
+.p-foam {
+  fill: var(--foam);
+}
+
+.p-foam-hi {
+  fill: var(--foam-hi);
+}
+
+.p-cap {
+  fill: var(--cap);
+}
+
+.p-bar {
+  fill: var(--equip-hi);
+}
+
+.p-bar-line {
+  stroke: var(--equip-hi);
+  fill: none;
+}
+
+.p-stripe {
+  stroke: var(--text-3);
+  opacity: 0.45;
+}
+
+.p-bar-hi {
+  fill: var(--text-3);
+}
+
+.db-body {
+  fill: var(--db);
+}
+
+.db-edge,
+.db-ring {
+  stroke: var(--db-edge);
+}
+
+.db-slot {
+  fill: var(--bg);
+}
+
+.db-face {
+  fill: var(--db-face);
+}
+
+.db-handle {
+  fill: var(--db-handle);
+}
