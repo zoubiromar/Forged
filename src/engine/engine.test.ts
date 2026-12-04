@@ -284,3 +284,38 @@ describe("limited gear", () => {
     expect(templateFit(TEMPLATE_MAP.grip, new Set()).ratio).toBe(0);
   });
 });
+
+describe("coach judgement", () => {
+  const base = { level: 2 as const, length: "standard" as const, equipment: ALL };
+
+  it("waits 48 hours before hitting the legs again on a body-part split", () => {
+    const logs: WorkoutLog[] = [];
+    logs.push(train("chest-tris", new Date(2026, 10, 2, 18), logs));
+    logs.push(train("back-bis", new Date(2026, 10, 3, 18), logs));
+    logs.push(train("legs-shoulders", new Date(2026, 10, 5, 18), logs));
+    const top = rankTemplates({ ...base, logs, now: new Date(2026, 10, 7, 10) })[0];
+    expect(["legs", "lower", "glutes-hams", "legs-shoulders"]).not.toContain(top.template.id);
+  });
+
+  it("brings you back with full body after a week or more off", () => {
+    const logs = [train("upper", new Date(2026, 10, 1, 18), [])];
+    const top = rankTemplates({ ...base, logs, now: new Date(2026, 10, 13, 17) })[0];
+    expect(top.template.id).toBe("full");
+    expect(top.reasons[0]).toMatch(/12 days/);
+  });
+
+  it("keeps the rest of the day light after you've trained", () => {
+    const logs = [train("legs", new Date(2026, 10, 5, 8), [])];
+    const top = rankTemplates({ ...base, logs, now: new Date(2026, 10, 5, 19) })[0];
+    expect(top.template.id).toBe("recovery");
+    expect(top.reasons[0]).toMatch(/already trained today/);
+  });
+
+  it("runs push / pull / legs in order", () => {
+    const logs: WorkoutLog[] = [];
+    logs.push(train("push", new Date(2026, 10, 2, 18), logs));
+    expect(["legs", "lower", "glutes-hams", "pull", "back-bis"]).toContain(rankTemplates({ ...base, logs, now: new Date(2026, 10, 3, 17) })[0].template.id);
+    logs.push(train("pull", new Date(2026, 10, 3, 18), logs));
+    expect(["legs", "lower", "glutes-hams"]).toContain(rankTemplates({ ...base, logs, now: new Date(2026, 10, 4, 17) })[0].template.id);
+  });
+});

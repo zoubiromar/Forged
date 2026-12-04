@@ -60,7 +60,7 @@ function focusLine(g: GroupState, now: Date): string {
   const be = info.plural ? "are" : "is";
   const have = info.plural ? "haven't" : "hasn't";
   if (g.daysSince === null) return `${name} ${have} been trained yet — top of the list today.`;
-  const days = Math.floor(g.daysSince);
+  const days = Math.round(g.daysSince);
   if (days >= 3) {
     const when = relativeDay(now, new Date(now.getTime() - g.daysSince * 86400000));
     return `${name} last trained ${when} — ${days} days of rest, fully recharged.`;
@@ -69,6 +69,8 @@ function focusLine(g: GroupState, now: Date): string {
   return `${name} ${be} ${pct(g.readiness)} recovered and ready.`;
 }
 
+const BIG_MUSCLES = new Set<MuscleId>(["quads", "hamstrings", "glutes", "chest", "lats"]);
+
 export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleStates(ctx.logs, ctx.now.getTime())): Recommendation[] {
   const groups = groupStates(states);
   const todayKey = dayKey(ctx.now);
@@ -76,6 +78,8 @@ export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleSt
   const last = ctx.logs[ctx.logs.length - 1];
   const fresh = ctx.logs.length === 0;
   const avgReadiness = MUSCLE_IDS.reduce((a, m) => a + states[m].readiness, 0) / MUSCLE_IDS.length;
+  const trainedToday = ctx.logs.some((l) => l.date === todayKey);
+  const daysOff = last ? (ctx.now.getTime() - last.finishedAt) / 86400000 : 0;
   const maxPriority = Math.max(...MUSCLE_IDS.map((m) => states[m].priority));
 
   // Only suggest workouts the athlete's current gear can actually deliver.
@@ -93,15 +97,21 @@ export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleSt
       avgPriority += e * st.priority;
       readiness += e * st.readiness;
       penalty += e * Math.max(0, 0.8 - st.readiness) * 2.4;
+      // Big muscles get a full 48 hours between hard sessions, even when the numbers say "nearly ready".
+      if (BIG_MUSCLES.has(m) && st.daysSince !== null && st.daysSince < 2) penalty += e * Math.min(1, 2 - st.daysSince) * 2;
       if (e >= 0.03) coverage += st.priority / MUSCLE_IDS.length;
     }
     let score = avgPriority + 0.35 * coverage - penalty;
     if (t.id === "recovery") {
-      score = 0.12 + (streak >= 3 ? 0.55 : 0) + Math.max(0, 0.72 - avgReadiness) * 1.6 + (maxPriority < 0.25 ? 0.35 : 0);
+      score = 0.12 + (streak >= 3 ? 0.55 : 0) + Math.max(0, 0.72 - avgReadiness) * 1.6 + (maxPriority < 0.25 ? 0.35 : 0) + (trainedToday ? 0.5 : 0);
       readiness = avgReadiness;
     } else if (t.id === "conditioning") {
       score *= 0.82;
     }
+    // After a week or more off, ease back in through every pattern rather than one split.
+    if (t.id === "full" && daysOff >= 7) score += 0.35;
+    // A second hard session on the same day is the exception, not the default.
+    if (trainedToday && t.id !== "recovery") score *= 0.55;
     if (last && last.templateId === t.id) score -= 0.22;
     return { template: t, score, emphasis, reasons: [], headline: "", readiness };
   });
@@ -114,7 +124,11 @@ export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleSt
       reasons.push("No sessions logged yet — every muscle is 100% fresh.");
       if (r.template.id === "full") reasons.push("A full-body session is the smartest place to start: one big move per pattern.");
     }
+    if (r.template.id === "full" && daysOff >= 7) {
+      reasons.push(`It's been ${Math.round(daysOff)} days since your last session — full body eases you back into every pattern.`);
+    }
     if (r.template.id === "recovery") {
+      if (trainedToday) reasons.push("You've already trained today — keep the rest of the day light and let it sink in.");
       if (streak >= 3) reasons.push(`You've trained ${streak} days in a row — today the muscles rebuild.`);
       if (avgReadiness < 0.72) reasons.push(`Overall recovery is at ${pct(avgReadiness)}. Move, stretch and breathe — no hard sets.`);
       if (reasons.length === 0) reasons.push("A light mobility day keeps the joints happy between hard sessions.");
