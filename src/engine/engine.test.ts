@@ -199,3 +199,16 @@ describe("trophies", () => {
     expect(earnedBadges(logs, settings).has("maxed")).toBe(true);
   });
 });
+
+describe("logging", () => {
+  it("re-estimates the duration of a session left open overnight", () => {
+    const session = buildSession(TEMPLATE_MAP.push, ctx(), "library");
+    const finished = new Date(2026, 10, 3, 9).getTime();
+    session.startedAt = finished - 20 * 3600 * 1000;
+    for (const it of session.items) it.done = true;
+    const log = sessionToLog(session, finished, []);
+    const minutes = (log.finishedAt - log.startedAt) / 60000;
+    expect(minutes).toBeGreaterThan(10);
+    expect(minutes).toBeLessThanOrEqual(180);
+  });
+});

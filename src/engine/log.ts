@@ -2,6 +2,7 @@ import { EXERCISE_MAP } from "../data/exercises";
 import type { MuscleId } from "../data/muscles";
 import { dayKey } from "../lib/dates";
 import type { ActiveSession, LoggedExercise, SetLog, WorkoutLog } from "../store/types";
+import { estimateSeconds } from "./generate";
 import { exerciseLoad, mergeLoad } from "./recovery";
 import { uid } from "./rng";
 
@@ -25,6 +26,9 @@ export function performedSets(item: ActiveSession["items"][number], at: number):
   if (!item.done) return [];
   return Array.from({ length: item.rx.sets }, () => ({ reps: item.rx.reps[0], weight: item.rx.weight, at }));
 }
+
+/** Longest believable session; anything longer was left open and is re-estimated. */
+export const MAX_SESSION_MS = 3 * 3600 * 1000;
 
 export function sessionToLog(session: ActiveSession, finishedAt: number, history: WorkoutLog[], feel?: WorkoutLog["feel"]): WorkoutLog {
   const exercises: LoggedExercise[] = [];
@@ -60,7 +64,10 @@ export function sessionToLog(session: ActiveSession, finishedAt: number, history
       if (prev > 0 && now > prev + 0.01) prs.push(ex.id);
     }
   }
-  const startedAt = session.startedAt ?? Math.min(finishedAt, session.createdAt);
+  let startedAt = session.startedAt ?? Math.min(finishedAt, session.createdAt);
+  if (finishedAt - startedAt > MAX_SESSION_MS) {
+    startedAt = finishedAt - Math.min(MAX_SESSION_MS, Math.max(10 * 60, estimateSeconds(session.items)) * 1000);
+  }
   return {
     id: uid(),
     date: dayKey(new Date(finishedAt)),

@@ -8,6 +8,7 @@ import { GROUPS } from "../data/muscles";
 import type { Role } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
 import { estimateSeconds, reroll, rerollOptions, totalSets } from "../engine/generate";
+import { MAX_SESSION_MS } from "../engine/log";
 import { toUnits } from "../engine/progression";
 import { clock } from "../lib/dates";
 import { haptic, sound } from "../lib/feedback";
@@ -36,7 +37,9 @@ export function Elapsed({ since }: { since?: number }) {
     const t = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(t);
   }, [since]);
-  return <>{since ? clock((Date.now() - since) / 1000) : "0:00"}</>;
+  if (!since) return <>0:00</>;
+  const ms = Date.now() - since;
+  return <>{ms > MAX_SESSION_MS ? "3h+" : clock(ms / 1000)}</>;
 }
 
 export function SessionPage() {

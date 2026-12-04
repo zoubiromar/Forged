@@ -6,7 +6,7 @@ import { EXERCISES, EXERCISE_MAP } from "../data/exercises";
 import { ALL_TEMPLATES } from "../data/workouts";
 import { estimateSeconds } from "../engine/generate";
 import { weekStreak, workoutsThisWeek } from "../engine/stats";
-import { addDays, dayKey, greeting, MONTHS, startOfWeek, WEEKDAYS_LONG, WEEKDAYS_SHORT } from "../lib/dates";
+import { addDays, dayKey, greeting, MONTHS, relativeDay, startOfWeek, WEEKDAYS_LONG, WEEKDAYS_SHORT } from "../lib/dates";
 import { isInProgress, useStore } from "../store/store";
 import { Icon, Logo } from "../ui/Icon";
 import { Embers, ProgressRing, Stripes } from "../ui/kit";
@@ -74,7 +74,7 @@ export function HomePage() {
         <motion.button className="resume" onClick={() => nav("/session")} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
           <span className="resume-pulse" />
           <span className="resume-text">
-            <span className="eyebrow">In progress</span>
+            <span className="eyebrow">{active.startedAt && Date.now() - active.startedAt > 12 * 3600 * 1000 ? `Unfinished · started ${relativeDay(new Date(), new Date(active.startedAt))}` : "In progress"}</span>
             <strong>{active.title}</strong>
           </span>
           <span className="resume-count display">

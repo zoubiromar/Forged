@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useStore } from "./store/store";
@@ -69,16 +69,18 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <HashRouter>
-      <ThemeSync />
-      <ScrollReset />
-      <div className="app">
-        <div className="app-bg" />
-        <AnimatedRoutes />
-        <FirstRun />
-        <GlobalRestTimer />
-        <Toaster />
-      </div>
-    </HashRouter>
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <ThemeSync />
+        <ScrollReset />
+        <div className="app">
+          <div className="app-bg" />
+          <AnimatedRoutes />
+          <FirstRun />
+          <GlobalRestTimer />
+          <Toaster />
+        </div>
+      </HashRouter>
+    </MotionConfig>
   );
 }
