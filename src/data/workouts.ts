@@ -273,7 +273,7 @@ export const COACH_TEMPLATES: WorkoutTemplate[] = [
       s.vPull,
       at(s.overhead2, quick),
       s.hRow,
-      s.sideDelt,
+      at(s.sideDelt, long),
       at(s.curl, { group: "C" }),
       at(s.triExt, { ...quick, group: "C" }),
       s.coolUpper,
@@ -531,7 +531,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       slot("secondary", "Legs on the tower", ["squat", "leg-ext"], {
         prefer: ["tower-pistol", "tower-sissy-squat"],
         targets: ["quads", "glutes"],
-        min: "standard",
+        min: "long",
       }),
       at(s.coreLift, { prefer: ["vkr", "vkr-straight", "hanging-knee-raise", "toes-to-bar"] }),
       at(s.coreTwist, { prefer: ["vkr-oblique"], min: "standard" }),
@@ -1005,8 +1005,8 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       at(s.chestPress, { reps: [5, 8], sets: 4, rest: 150 }),
       at(s.vPull, { role: "secondary", prefer: ["weighted-pullup", "pullup", "chinup", "pullup-negative"], reps: [4, 6], sets: 4, rest: 150 }),
       at(s.triPress, { prefer: ["weighted-dip", "dip-upright", "db-close-press"], reps: [5, 8], sets: 3, rest: 120, min: "long" }),
-      at(s.hinge, { prefer: ["db-sl-rdl", "db-rdl"], reps: [6, 8], sets: 3, rest: 120 }),
-      at(s.coreLift, { prefer: ["hanging-leg-raise", "l-sit", "vkr-straight"] }),
+      at(s.hinge, { prefer: ["db-sl-rdl", "db-rdl"], reps: [6, 8], sets: 3, rest: 120, min: "standard" }),
+      at(s.coreLift, { prefer: ["hanging-leg-raise", "l-sit", "vkr-straight"], min: "standard" }),
     ],
   },
   {
