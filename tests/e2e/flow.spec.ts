@@ -102,7 +102,8 @@ test("themes recolour the whole app", async ({ page }) => {
   const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
   expect(await accent()).toBe("#e8132e");
   await page.locator(".theme").filter({ hasText: "Glacier" }).click();
-  expect(await accent()).toBe("#2fb8f5");
+  // The theme lands inside a view transition, a frame after the click.
+  await expect.poll(accent).toBe("#2fb8f5");
   await page.reload();
   expect(await accent()).toBe("#2fb8f5");
 });
