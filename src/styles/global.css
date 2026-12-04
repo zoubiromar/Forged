@@ -135,6 +135,7 @@ p {
   position: relative;
   min-height: 100dvh;
   isolation: isolate;
+  overflow-x: clip;
 }
 
 .app-bg {

@@ -1,19 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/global.css";
+import App from "./App";
+import { getState } from "./store/store";
 import { applyTheme } from "./theme/themes";
-import { Gallery } from "./dev/Gallery";
-import { CORE } from "./data/exercises/core";
-import { CONDITIONING } from "./data/exercises/conditioning";
-import { MOBILITY } from "./data/exercises/mobility";
+import { registerServiceWorker } from "./lib/sw";
 
-applyTheme("crimson");
+applyTheme(getState().settings.theme);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <div className="app">
-      <div className="app-bg" />
-      <Gallery items={[...CORE, ...CONDITIONING, ...MOBILITY].map((e) => ({ name: e.name, anim: e.anim, primary: e.primary, secondary: e.secondary }))} />
-    </div>
+    <App />
   </StrictMode>,
 );
+
+registerServiceWorker();

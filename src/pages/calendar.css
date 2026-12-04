@@ -1,0 +1,411 @@
+.cal-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 16px 12px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.cal-stats .stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 32px;
+}
+
+.cal-stats .stat-value svg {
+  color: var(--accent);
+}
+
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 980px) {
+  .cal-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas:
+      "cal day"
+      "mix day";
+    align-items: start;
+  }
+  .cal {
+    grid-area: cal;
+  }
+  .day {
+    grid-area: day;
+  }
+  .month-mix {
+    grid-area: mix;
+  }
+}
+
+.cal {
+  padding: 14px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cal-month {
+  font-size: 34px;
+}
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  padding: 6px 7px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    transform 0.15s var(--ease-out);
+}
+
+@media (min-width: 720px) {
+  .cell {
+    aspect-ratio: 1.08;
+    padding: 8px 9px;
+  }
+}
+
+.cell:active {
+  transform: scale(0.94);
+}
+
+.cell-n {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.cell.is-on {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent-hi) calc(var(--int) * 100%), var(--surface-2)), color-mix(in srgb, var(--accent-lo) calc(var(--int) * 100%), var(--surface-2)));
+  box-shadow: 0 8px 22px -12px var(--glow);
+}
+
+.cell.is-on .cell-n {
+  color: var(--accent-ink);
+}
+
+.cell-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--accent-ink);
+  opacity: 0.9;
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .cell-label {
+    display: block;
+  }
+}
+
+.cell-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cell-pr {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  color: var(--accent-ink);
+}
+
+.cell.is-today {
+  border-color: var(--accent);
+}
+
+.cell.is-sel {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.cal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cal-foot .chip {
+  cursor: pointer;
+}
+
+.cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.cal-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-left: 6px;
+  background: color-mix(in srgb, var(--accent) calc(var(--int) * 100%), var(--surface-2));
+}
+
+.cal-legend svg {
+  margin-left: 6px;
+  color: var(--accent);
+}
+
+/* Day panel */
+.day {
+  padding: 16px;
+}
+
+.day-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.day-title {
+  font-size: 36px;
+  margin-top: 4px;
+}
+
+.rest-day {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.rest-day svg {
+  flex: none;
+  color: var(--accent-hi);
+}
+
+.rest-day strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.rest-day p {
+  margin-top: 4px;
+}
+
+.log {
+  margin-top: 10px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.log-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px 10px 10px;
+  text-align: left;
+  color: var(--text-3);
+}
+
+.log-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-title strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.log-title small {
+  font-size: 12.5px;
+}
+
+.log-body {
+  padding: 0 14px 14px;
+  overflow: hidden;
+}
+
+.log-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.log-stats strong {
+  color: var(--text);
+}
+
+.log-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: start;
+}
+
+.log-ex {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.log-ex li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+
+.log-dot.on {
+  background: var(--accent);
+}
+
+.log-ex-name {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+}
+
+.log-ex-sets {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.log-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.log-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.log-actions .chip {
+  cursor: pointer;
+}
+
+.month-mix {
+  padding: 16px;
+}
+
+.mix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.mix-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.mix-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.mix-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-lo), var(--accent-hi));
+}
+
+.mix-n {
+  text-align: right;
+  font-weight: 800;
+  color: var(--text);
+}

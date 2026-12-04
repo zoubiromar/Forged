@@ -1,0 +1,445 @@
+.home {
+  position: relative;
+}
+
+.home-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+}
+
+.home > *:not(.home-fx) {
+  position: relative;
+  z-index: 1;
+}
+
+.home-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 30px;
+  letter-spacing: 0.16em;
+  padding-top: 3px;
+}
+
+.logo-mark {
+  filter: drop-shadow(0 6px 16px var(--glow));
+}
+
+.home-hello {
+  margin: 26px 2px 20px;
+}
+
+.home-title {
+  margin-top: 8px;
+  font-size: clamp(42px, 10.5vw, 76px);
+}
+
+.home-sub {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 15.5px;
+  max-width: 560px;
+}
+
+.home-sub strong {
+  color: var(--text);
+}
+
+.resume {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent-deep), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  text-align: left;
+}
+
+.resume-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.resume-text .eyebrow {
+  color: var(--accent-hi);
+}
+
+.resume-count {
+  font-size: 28px;
+}
+
+.resume-pulse {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--glow);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--glow);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 980px) {
+  .home-cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .home-cards > div {
+    display: flex;
+  }
+  .home-cards .hcard {
+    flex: 1;
+  }
+}
+
+.hcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 210px;
+  padding: 18px 18px 16px;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--glow-faint), transparent 60%),
+    linear-gradient(170deg, var(--surface-2), var(--surface) 60%, color-mix(in srgb, var(--surface) 70%, var(--bg)));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+
+.hcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 40%, color-mix(in srgb, var(--text) 6%, transparent) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.hcard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow:
+    var(--shadow-2),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.hcard:hover::after {
+  transform: translateX(120%);
+}
+
+.hcard:active {
+  transform: scale(0.985);
+}
+
+.hcard-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hcard-top .eyebrow {
+  flex: 1;
+  color: var(--text-2);
+}
+
+.hcard-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--accent-hi);
+}
+
+.hcard-arrow {
+  color: var(--text-3);
+  transition:
+    transform 0.3s var(--ease-out),
+    color 0.3s;
+}
+
+.hcard:hover .hcard-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+.hcard-body {
+  margin-top: auto;
+}
+
+.hcard-title {
+  font-size: 34px;
+}
+
+.hcard-title--xl {
+  font-size: clamp(40px, 9vw, 56px);
+}
+
+.hcard-desc {
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.hcard-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.hcard-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hcard-meta strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.hcard-meta svg {
+  color: var(--accent);
+}
+
+/* Today hero */
+.hcard--today {
+  min-height: 420px;
+  background:
+    radial-gradient(110% 70% at 50% 38%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%),
+    linear-gradient(175deg, color-mix(in srgb, var(--accent-deep) 85%, var(--surface)), var(--surface) 70%);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  --fig-cut: color-mix(in srgb, var(--accent-deep) 60%, var(--surface));
+  --stage-spot: transparent;
+}
+
+.hcard--today .hcard-icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 20px -8px var(--glow);
+}
+
+.hcard--today .hcard-top .eyebrow {
+  color: var(--text);
+}
+
+.hcard-glow {
+  position: absolute;
+  inset: auto -20% -40% -20%;
+  height: 60%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 50% 50%, var(--glow-soft), transparent 70%);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.today-stage {
+  position: relative;
+  height: 230px;
+  margin: -6px -10px -10px;
+}
+
+.today-stage .fig {
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 980px) {
+  .today-stage {
+    height: 300px;
+  }
+}
+
+.today-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ring-num {
+  font-size: 22px;
+}
+
+.hcard-cta {
+  margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  font-weight: 800;
+}
+
+.hcard-cta svg {
+  color: var(--accent-ink) !important;
+}
+
+.hcard--today.is-done .hcard-cta {
+  background: var(--surface-3);
+  color: var(--text) !important;
+}
+
+/* Calendar card */
+.week-dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.wd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wd-dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 40px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--accent-ink);
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.wd.is-on .wd-dot {
+  background: linear-gradient(160deg, var(--accent-hi), var(--accent-lo));
+  box-shadow: 0 6px 16px -8px var(--glow);
+}
+
+.wd.is-today .wd-dot {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wd-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.wd.is-today .wd-label {
+  color: var(--accent-hi);
+}
+
+/* Library fan */
+.fan {
+  position: relative;
+  height: 120px;
+  margin: 2px 0 -4px;
+}
+
+.fan-card {
+  position: absolute;
+  top: 6px;
+  width: 104px;
+  height: 104px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--surface-3), var(--surface-2));
+  border: 1px solid var(--line-2);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.7);
+  --fig-cut: var(--surface-2);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.fan-0 {
+  left: 0;
+  transform: rotate(-8deg);
+}
+
+.fan-1 {
+  left: calc(50% - 52px);
+  top: 0;
+  z-index: 2;
+}
+
+.fan-2 {
+  right: 0;
+  transform: rotate(8deg);
+}
+
+.hcard--library:hover .fan-0 {
+  transform: rotate(-14deg) translateX(-6px);
+}
+
+.hcard--library:hover .fan-2 {
+  transform: rotate(14deg) translateX(6px);
+}
+
+.hcard--library:hover .fan-1 {
+  transform: translateY(-6px);
+}
+
+@media (min-width: 980px) {
+  .fan {
+    height: 160px;
+  }
+  .fan-card {
+    width: 132px;
+    height: 132px;
+  }
+  .fan-1 {
+    left: calc(50% - 66px);
+  }
+}

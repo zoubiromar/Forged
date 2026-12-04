@@ -87,9 +87,11 @@ export function joint(sk: Skeleton, name: JointName): Vec {
   return sk[name] as Vec;
 }
 
+const isVec = (a: Anchor): a is Vec => Array.isArray(a);
+
 /** Axis of the limb a band anchor wraps around. */
 function anchorAxis(sk: Skeleton, a: Anchor): Vec {
-  if (Array.isArray(a)) return [0, 1];
+  if (isVec(a)) return [0, 1];
   const name: JointName = typeof a === "string" ? a : a.j;
   const pair: Partial<Record<JointName, [JointName, JointName]>> = {
     kneeN: ["hipN", "kneeN"],
@@ -105,7 +107,7 @@ function anchorAxis(sk: Skeleton, a: Anchor): Vec {
     toeN: ["ankleN", "toeN"],
     toeF: ["ankleF", "toeF"],
   };
-  if (typeof a !== "string" && !Array.isArray(a)) {
+  if (typeof a !== "string") {
     return norm(sub(joint(sk, a.to), joint(sk, a.j)));
   }
   const p = pair[name];
@@ -114,13 +116,13 @@ function anchorAxis(sk: Skeleton, a: Anchor): Vec {
 }
 
 export function anchorPos(sk: Skeleton, a: Anchor): Vec {
-  if (Array.isArray(a)) return a as Vec;
+  if (isVec(a)) return a;
   if (typeof a === "string") return joint(sk, a);
   return lerpV(joint(sk, a.j), joint(sk, a.to), a.t);
 }
 
 function anchorRadius(a: Anchor): number {
-  if (Array.isArray(a)) return 2;
+  if (isVec(a)) return 2;
   const name = typeof a === "string" ? a : a.j;
   if (name.startsWith("knee") || name.startsWith("hip")) return 8.2;
   if (name.startsWith("ankle")) return 5.4;

@@ -33,6 +33,7 @@ export interface ActiveSession {
   startedAt?: number;
   items: SessionItem[];
   reasons?: string[];
+  seed?: number;
 }
 
 export interface LoggedExercise {

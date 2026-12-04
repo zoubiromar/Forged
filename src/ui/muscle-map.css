@@ -1,0 +1,106 @@
+.mm {
+  position: relative;
+  width: 100%;
+}
+
+.mm svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mm-r {
+  fill: var(--muscle-base);
+  stroke: var(--bg);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  transition:
+    fill 0.45s var(--ease-out),
+    opacity 0.45s;
+}
+
+.mm-neutral,
+.mm-head {
+  fill: color-mix(in srgb, var(--muscle-base) 70%, var(--surface-3));
+  stroke: var(--bg);
+  stroke-width: 0.7;
+}
+
+.mm-heat {
+  fill: var(--muscle-ready);
+}
+
+.mm-heat-fill {
+  fill: var(--accent);
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.mm-p {
+  fill: var(--accent);
+  animation: mm-pulse 2.4s ease-in-out infinite;
+}
+
+.mm-s {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--muscle-base));
+}
+
+.mm-focus {
+  stroke: var(--text);
+  stroke-width: 1.1;
+}
+
+.mm-glow polygon {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+
+.mm-labels text {
+  font-family: var(--font-body);
+  font-size: 5.4px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  fill: var(--text-3);
+}
+
+.mm polygon[class*="mm-"] {
+  cursor: default;
+}
+
+.mm-tip {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: opacity 0.3s;
+  opacity: 0.6;
+}
+
+.mm-tip.is-on {
+  opacity: 1;
+}
+
+.mm-tip strong {
+  color: var(--text);
+}
+
+@keyframes mm-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}

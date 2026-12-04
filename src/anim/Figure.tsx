@@ -163,7 +163,7 @@ export function fitCamera(anim: AnimSpec, variant: FigureVariant): [number, numb
   const size = Math.max(w * pad, h * pad, variant === "thumb" ? 150 : 205);
   const cx = (minX + maxX) / 2;
   // Keep the floor near the bottom edge so every scene shares a horizon.
-  const floorMargin = size * (variant === "thumb" ? 0.06 : 0.1);
+  const floorMargin = size * (variant === "thumb" ? 0.06 : variant === "large" ? 0.16 : 0.1);
   const cy = anim.floorless ? (minY + maxY) / 2 : Math.max((minY + maxY) / 2, -floorMargin + size / 2 - 4);
   return [cx, cy, size];
 }
