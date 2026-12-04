@@ -1,0 +1,143 @@
+.repl {
+  margin: 16px 0 4px;
+  border-radius: 22px;
+  transition:
+    box-shadow 0.4s,
+    background 0.4s;
+}
+
+.repl.is-highlight {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.repl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.repl-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.repl-head h3 svg {
+  color: var(--accent-hi);
+}
+
+.repl-head .faint {
+  font-size: 12px;
+  text-align: right;
+}
+
+.repl-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 148px;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.repl-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.repl-card:hover,
+.repl-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.repl-thumb {
+  width: 100% !important;
+  height: 112px !important;
+  border-radius: 13px;
+}
+
+.repl-best {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.repl-name {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.repl-muscles {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.repl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.repl-level {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.repl-level--easier {
+  color: var(--text-2);
+}
+
+.repl-level--harder {
+  color: var(--accent-hi);
+}
+
+.repl-gear {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--text-3);
+}
+
+@media (min-width: 980px) {
+  .repl-row {
+    grid-auto-columns: 160px;
+  }
+}

@@ -1,2 +1,124 @@
-# Forged
-Forged app repository with GitHub Actions enabled for hosting workflows.
+# Forge — home strength coach
+
+A personal workout app built around one specific home gym:
+
+| Gear | What the app uses it for |
+| --- | --- |
+| **Yoleo adjustable bench** (7 back · 4 seat · 3 leg positions) | Flat, incline, decline and upright pressing, rows, curls, hip thrusts, decline sit-ups |
+| **Eisenlink adjustable dumbbell** — one dumbbell: 10, 15, 20 … 50 lb (5 lb steps) | Every dumbbell move is a single-dumbbell move: goblet, single-arm, or both hands on one bell |
+| **RELIFE power tower** | Pull-ups, chin-ups, dips, vertical knee raises, L-sits, inverted rows, deep push-ups on the handles |
+| **Gritin mini loop bands** (Light → XX-Heavy) | Pull-aparts, external rotations, pushdowns, lateral walks, hamstring curls |
+| **Polygon fabric hip bands** (Light · Medium · Heavy) | Squats, bridges, clamshells, kickbacks, abductions |
+| Bodyweight | Push-ups, squats, lunges, core, conditioning, mobility |
+
+Nothing else is ever programmed. Switch any piece off in **Settings → My gym** (e.g. when travelling) and every
+workout, coach suggestion and reroll adapts.
+
+## Run it
+
+```bash
+cd forge
+npm install
+npm run dev            # http://localhost:5180
+```
+
+### On your phone
+
+Phone and computer on the same Wi-Fi:
+
+```bash
+npm run dev:phone      # prints a "Network" URL, e.g. http://192.168.1.20:5180
+```
+
+Open that URL on the phone. For the installed, offline-capable version:
+
+```bash
+npm run build
+npm run preview:phone  # serves the production build on the network
+```
+
+Then use **Share → Add to Home Screen** (iOS) or **Install app** (Android). The build uses relative paths and a
+hash router, so `dist/` can also be dropped onto any static host later.
+
+## What's inside
+
+- **Home** — three buttons: Calendar, Today's Workout, Select a Workout.
+- **Today** — the coach's pick with plain-language reasons, a live recovery heat map, readiness per muscle group,
+  Quick / Standard / Long sessions and alternatives.
+- **Select a workout** — 41 programmes (splits, full body, upper/lower, arms, core, HIIT, EMOM, bands-only,
+  bodyweight, mobility, prehab) plus a browser for all 177 exercises. Workouts that promise specific gear ("bands only", "no equipment", "one dumbbell") never leave it, even when you reroll.
+- **Workout session** — exercises grouped Warm-up → Main work → Accessories → Core → Cool-down, each row with an
+  animated image, sets × reps, suggested dumbbell weight or band level, a **reroll** button and a checkbox.
+  Supersets are bracketed, circuits show rounds. **Start** plays a 3-2-1-GO countdown; the screen stays awake while
+  you train. Finish logs the session to the calendar.
+- **Exercise page** — looping animation with play/pause, slow motion, a traced movement path and working-muscle
+  glow; set tracker with reps/weight steppers, timed holds, progression advice and your best set. The rest timer
+  (beeps + vibration) keeps counting if you go back to the list, and taps through to the exercise.
+- **Calendar** — month view with trained days lit by session size, PR markers, day details, a coach forecast for
+  future days, an 8-week chart against your weekly goal, personal bests, a monthly muscle-group breakdown and a
+  shelf of 20 trophies.
+- **Summary** — confetti, stats, personal records, trophies unlocked, how-did-it-feel rating (it feeds the coach's
+  fatigue estimate) and the muscles hit.
+- **Settings** — 10 themes (Crimson is the red/black/white default; every theme recolours the UI *and* the
+  animations), profile, units, weekly goal, equipment, sound/vibration, backup export/import.
+
+## How the coach decides
+
+1. Every logged set adds load to the muscles it trains (primary 1×, secondary 0.5×, scaled by how demanding the
+   exercise is).
+2. Load decays per muscle on its own recovery clock (calves/abs ~36–40 h, quads/hamstrings ~72 h), giving a
+   readiness score.
+3. Weekly volume vs. a target per muscle and days since last trained give a "need" score; need × readiness is the
+   priority.
+4. Each session template is measured by the exercises it would actually generate, then scored on how much
+   high-priority muscle it hits, minus a penalty for anything still recovering. Three hard days in a row, or
+   everything fatigued, makes Active Recovery win.
+5. Coaching rules on top: quads, hamstrings, glutes, chest and lats get a full 48 hours before being trained hard
+   again; after a week or more off you come back with full body; once you've trained today the suggestion is
+   recovery; workouts your switched-on gear can't really deliver are never suggested. How a session *felt*
+   (Easy → Brutal) scales its fatigue.
+
+Example covered by the tests: legs + shoulders on Monday and chest + biceps on Wednesday → Friday's pick is
+**Back & Triceps**.
+
+### Ordered slots and rerolls
+
+Workouts are lists of *slots* (role + movement pattern + target muscles), e.g. "Main · vertical pull" or
+"Isolation · triceps extension". A reroll only swaps within the same slot, so a heavy compound stays first and
+isolation work stays late. Rerolls cycle through fresh options before repeating. Superset pairs hand over with a
+15-second switch — the rest timer points you to the partner move, then back for the next round.
+
+## Animation engine
+
+`src/anim/` is a small 2D skeletal system: segment lengths for a ~178 cm athlete, two-bone IK for hands and feet,
+keyframed poses with easing, and SVG props drawn after the real equipment (square-plate dumbbell, red-trim bench,
+red-pad tower, both band types). Colours are CSS variables, so themes restyle everything. A single shared
+`requestAnimationFrame` loop drives every figure and pauses off-screen ones.
+
+`/#/dev/gallery` shows every animation in a grid (`?only=curl`, `?page=0`, `?size=400`, `?freeze=0.5`).
+
+## Data
+
+Everything is stored locally in the browser (`localStorage`). Use **Settings → Export backup** before clearing
+the browser or changing phones. **Import backup** checks the file really is a Forge backup and asks before
+replacing anything; on a new phone the first-run screen has **Restore a backup** too.
+
+## Tests
+
+```bash
+npm test                                         # library integrity, coach, generator, reroll, progression
+CHROME_PATH=/path/to/chrome npm run test:e2e      # phone + desktop user flows (needs the dev server port free or running)
+```
+
+## Layout
+
+```
+src/
+  anim/        skeleton, IK, timeline, SVG renderer, equipment props
+  data/        muscles, 177 exercises (push, pull, legs, core, conditioning, mobility), workout templates
+  engine/      recovery model, coach ranking, slot generator + reroll, progression, logging, stats
+  store/       local persistence and actions
+  pages/       Home, Today, Library, Session, Exercise, Summary, Calendar, Settings
+  ui/          shared components, muscle map, icons, onboarding
+  theme/       theme palettes
+```
