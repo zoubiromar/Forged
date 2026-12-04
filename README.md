@@ -46,7 +46,7 @@ hash router, so `dist/` can also be dropped onto any static host later.
 - **Today** — the coach's pick with plain-language reasons, a live recovery heat map, readiness per muscle group,
   Quick / Standard / Long sessions and alternatives.
 - **Select a workout** — 41 programmes (splits, full body, upper/lower, arms, core, HIIT, EMOM, bands-only,
-  bodyweight, mobility, prehab) plus a browser for all 147 exercises.
+  bodyweight, mobility, prehab) plus a browser for all 177 exercises. Workouts that promise specific gear ("bands only", "no equipment", "one dumbbell") never leave it, even when you reroll.
 - **Workout session** — exercises grouped Warm-up → Main work → Accessories → Core → Cool-down, each row with an
   animated image, sets × reps, suggested dumbbell weight or band level, a **reroll** button and a checkbox.
   Supersets are bracketed, circuits show rounds. **Start** plays a 3-2-1-GO countdown; the screen stays awake while
@@ -109,7 +109,7 @@ CHROME_PATH=/path/to/chrome npm run test:e2e      # phone + desktop user flows (
 ```
 src/
   anim/        skeleton, IK, timeline, SVG renderer, equipment props
-  data/        muscles, 147 exercises (push, pull, legs, core, conditioning, mobility), workout templates
+  data/        muscles, 177 exercises (push, pull, legs, core, conditioning, mobility), workout templates
   engine/      recovery model, coach ranking, slot generator + reroll, progression, logging, stats
   store/       local persistence and actions
   pages/       Home, Today, Library, Session, Exercise, Summary, Calendar, Settings

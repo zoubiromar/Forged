@@ -1,4 +1,5 @@
 import { EXERCISES, EXERCISE_MAP, usesOnly } from "../data/exercises";
+import { TEMPLATE_MAP } from "../data/workouts";
 import type { MuscleId } from "../data/muscles";
 import type { EquipmentId, Exercise, Level, Prescription, Role, SessionLength, SlotSpec, WorkoutTemplate } from "../data/types";
 import type { ActiveSession, SessionItem, WorkoutLog } from "../store/types";
@@ -150,7 +151,15 @@ function makeItem(slot: SlotSpec, ex: Exercise, ctx: GenContext, template: Pick<
   };
 }
 
-export function buildItems(template: WorkoutTemplate, ctx: GenContext): SessionItem[] {
+/** Narrow the athlete's gear to what a workout promises ("bands only", "no equipment"). */
+export function templateGear(template: Pick<WorkoutTemplate, "gear"> | undefined, ctx: GenContext): GenContext {
+  if (!template?.gear) return ctx;
+  const allowed = new Set(template.gear);
+  return { ...ctx, equipment: new Set([...ctx.equipment].filter((q) => allowed.has(q))) };
+}
+
+export function buildItems(template: WorkoutTemplate, base: GenContext): SessionItem[] {
+  const ctx = templateGear(template, base);
   const used = new Set<string>();
   const items: SessionItem[] = [];
   template.slots.forEach((slot, i) => {
@@ -184,7 +193,8 @@ export function buildSession(template: WorkoutTemplate, ctx: GenContext, source:
  * Swap one exercise for the next best fit for the same slot. The slot keeps its
  * role and movement pattern, so the session's intentional order never changes.
  */
-export function rerollOptions(session: ActiveSession, index: number, ctx: GenContext): Exercise[] {
+export function rerollOptions(session: ActiveSession, index: number, base: GenContext): Exercise[] {
+  const ctx = templateGear(TEMPLATE_MAP[session.templateId], base);
   const item = session.items[index];
   const others = new Set(session.items.filter((_, i) => i !== index).map((it) => it.exerciseId));
   others.add(item.exerciseId);

@@ -139,6 +139,7 @@ const ISOLATION_PATTERNS: Pattern[] = [
   "tri-ext",
   "forearm",
   "leg-curl",
+  "leg-ext",
   "calf",
   "abduction",
   "adduction",

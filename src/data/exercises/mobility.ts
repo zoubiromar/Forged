@@ -463,4 +463,34 @@ export const MOBILITY: Exercise[] = [
       trace: "gripN",
     },
   }),
+
+  ex({
+    id: "bench-tspine",
+    name: "Bench T-Spine Stretch",
+    short: "Elbows on the bench, hips back, let the chest sink toward the floor.",
+    equipment: ["bench"],
+    primary: ["upperBack", "lats"],
+    secondary: ["chest", "triceps"],
+    pattern: "stretch",
+    roles: ["cooldown", "warmup"],
+    kind: "time",
+    reps: [30, 45],
+    setup: "Bench flat. Kneel facing the end of the back pad.",
+    steps: [
+      "Rest your elbows on the end of the bench, hands together behind your head.",
+      "Sit your hips back toward your heels.",
+      "Let your chest sink below your elbows and breathe into your upper back.",
+    ],
+    cues: ["Ribs down, chest melts", "Long slow exhales"],
+    mistakes: ["Arching the lower back instead", "Holding the breath"],
+    anim: {
+      props: [bench(0, { x: 60 })],
+      frames: [
+        pose({ hip: [-46, 40], torso: 72, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(164, 272), lF: FK(164, 272) }),
+        pose({ hip: [-50, 36], torso: 88, curve: 12, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(160, 272), lF: FK(160, 272) }),
+      ],
+      seq: SEQ.breathe(2.2),
+      trace: "neck",
+    },
+  }),
 ];

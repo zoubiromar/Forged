@@ -149,8 +149,7 @@ export function ExercisePage() {
                 <div className="band-card card">
                   <BandDots type={ex.band.type} level={ex.band.level} />
                   <span>
-                    Use the <strong>{band.level}</strong> {band.product} <span className="faint">({band.hint})</span>. Go one level up when 20 reps feel
-                    easy.
+                    Use the <strong>{band.level}</strong> {band.product} <span className="faint">({band.hint})</span>. Go one level up when 20 reps feel easy.
                   </span>
                 </div>
               )}

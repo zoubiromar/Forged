@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { EXERCISES, EXERCISE_MAP } from "./exercises";
+import { EXERCISES, EXERCISE_MAP, usesOnly } from "./exercises";
 import { MUSCLES } from "./muscles";
 import { ALL_TEMPLATES } from "./workouts";
-import { candidates, slotActive } from "../engine/generate";
+import { buildSession, candidates, reroll, slotActive, templateGear } from "../engine/generate";
 import type { EquipmentId, Level } from "./types";
 
 const ALL_EQUIPMENT = new Set<EquipmentId>(["bench", "dumbbell", "tower", "miniband", "hipband"]);
@@ -62,11 +62,28 @@ describe("workout templates", () => {
   it.each(ALL_TEMPLATES.map((t) => [t.id, t] as const))("%s fills every slot at every level", (_, t) => {
     for (const level of [1, 2, 3] as Level[]) {
       const used = new Set<string>();
+      const ctx = templateGear(t, { level, length: "long", equipment: ALL_EQUIPMENT, seed: 1, jitter: 0 });
       for (const s of t.slots) {
         if (!slotActive(s, "long")) continue;
-        const pick = candidates(s, { level, length: "long", equipment: ALL_EQUIPMENT, seed: 1, jitter: 0 }, used)[0];
+        const pick = candidates(s, ctx, used)[0];
         expect(pick, `${t.id} / ${s.label} @ level ${level}`).toBeDefined();
         used.add(pick.id);
+      }
+    }
+  });
+
+  it.each(ALL_TEMPLATES.filter((t) => t.gear).map((t) => [t.id, t] as const))("%s never leaves its promised gear, even after rerolls", (_, t) => {
+    const allowed = new Set<EquipmentId>(t.gear);
+    for (const level of [1, 2, 3] as Level[]) {
+      for (const length of ["quick", "standard", "long"] as const) {
+        const ctx = { level, length, equipment: ALL_EQUIPMENT, seed: 7, jitter: 0 };
+        let session = buildSession(t, ctx, "library");
+        for (let round = 0; round < 4; round++) {
+          for (let i = 0; i < session.items.length; i++) session = reroll(session, i, ctx);
+          for (const it of session.items) {
+            expect(usesOnly(EXERCISE_MAP[it.exerciseId], allowed), `${t.id} L${level} ${length}: ${it.exerciseId}`).toBe(true);
+          }
+        }
       }
     }
   });

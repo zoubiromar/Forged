@@ -29,6 +29,7 @@ export type Pattern =
   | "hinge"
   | "bridge"
   | "leg-curl"
+  | "leg-ext"
   | "calf"
   | "abduction"
   | "adduction"
@@ -138,6 +139,8 @@ export interface WorkoutTemplate {
   cover: string;
   slots: SlotSpec[];
   tags: string[];
+  /** Gear this workout promises to stay within (e.g. bands only). Omitted = anything the athlete owns. */
+  gear?: EquipmentId[];
 }
 
 export type WorkoutCategory = "split" | "full" | "upper" | "lower" | "arms" | "core" | "conditioning" | "bands" | "recovery";

@@ -13,7 +13,7 @@ const LOWER_WARM: MuscleId[] = ["glutes", "abductors", "quads", "hamstrings", "c
 export const SLOTS = {
   warmShoulders: slot("warmup", "Shoulder prep", ["activation", "rear-delt", "mobility"], {
     targets: UPPER_WARM,
-    prefer: ["band-pull-apart", "arm-circles", "band-external-rotation", "scap-pullup", "band-pulldown"],
+    prefer: ["band-pull-apart", "arm-circles", "band-external-rotation", "scap-pullup", "band-pulldown", "db-halo", "scap-dip"],
   }),
   warmBack: slot("warmup", "Back activation", ["activation", "rear-delt", "mobility"], {
     targets: ["lats", "upperBack", "traps", "rearDelts"],
@@ -32,7 +32,7 @@ export const SLOTS = {
 
   chestPress: slot("main", "Chest press", ["h-push", "incline-push"], {
     targets: ["chest"],
-    prefer: ["db-bench-press", "pushup-handles", "db-incline-press", "pushup-decline"],
+    prefer: ["db-bench-press", "pushup-handles", "db-incline-press", "pushup-decline", "db-floor-press"],
     avoid: ["pushup-knee", "pushup-incline"],
   }),
   chestIncline: slot("secondary", "Upper-chest press", ["incline-push", "h-push", "dip"], {
@@ -41,7 +41,7 @@ export const SLOTS = {
   }),
   chestDip: slot("secondary", "Dip or push-up", ["dip", "h-push"], {
     targets: ["chest", "triceps"],
-    prefer: ["dip-chest", "pushup", "pushup-dive", "dip-negative"],
+    prefer: ["dip-chest", "pushup", "pushup-dive", "dip-negative", "weighted-dip"],
   }),
   chestIso: slot("isolation", "Chest isolation", ["fly", "pullover", "h-push"], {
     targets: ["chest"],
@@ -49,14 +49,14 @@ export const SLOTS = {
   }),
   pushFinisher: slot("finisher", "Push-up burnout", ["h-push", "tri-press"], {
     targets: ["chest", "triceps"],
-    prefer: ["pushup", "pushup-wide", "pushup-incline", "pushup-diamond"],
+    prefer: ["pushup", "pushup-wide", "pushup-incline", "pushup-diamond", "spiderman-pushup"],
     reps: [10, 20],
     sets: 2,
   }),
 
   vPull: slot("main", "Vertical pull", ["v-pull"], {
     targets: ["lats"],
-    prefer: ["pullup", "chinup", "pullup-negative", "pullup-wide"],
+    prefer: ["pullup", "chinup", "pullup-negative", "pullup-wide", "weighted-pullup"],
     avoid: ["flexed-hang"],
   }),
   hRow: slot("secondary", "Horizontal row", ["h-pull"], {
@@ -90,7 +90,7 @@ export const SLOTS = {
   }),
   sideDelt: slot("isolation", "Side delts", ["lateral-raise", "upright-row"], {
     targets: ["sideDelts"],
-    prefer: ["db-lateral-raise", "db-upright-row"],
+    prefer: ["db-lateral-raise", "db-lean-lateral", "db-upright-row"],
   }),
   frontDelt: slot("isolation", "Front delts", ["front-raise"], {
     targets: ["frontDelts"],
@@ -99,7 +99,7 @@ export const SLOTS = {
 
   triPress: slot("secondary", "Triceps press", ["tri-press", "dip"], {
     targets: ["triceps"],
-    prefer: ["dip-upright", "db-close-press", "pushup-diamond", "bench-dip"],
+    prefer: ["dip-upright", "db-close-press", "pushup-diamond", "bench-dip", "weighted-dip"],
   }),
   triExt: slot("isolation", "Triceps extension", ["tri-ext"], {
     targets: ["triceps"],
@@ -115,7 +115,7 @@ export const SLOTS = {
   }),
   curl2: slot("isolation", "Arm finisher", ["curl", "forearm"], {
     targets: ["biceps", "forearms"],
-    prefer: ["db-hammer-curl", "db-concentration-curl", "db-zottman-curl", "db-reverse-curl"],
+    prefer: ["db-hammer-curl", "db-preacher-curl", "db-concentration-curl", "db-zottman-curl", "db-reverse-curl"],
   }),
   biCompound: slot("secondary", "Biceps-biased pull", ["v-pull", "h-pull"], {
     targets: ["biceps"],
@@ -129,11 +129,11 @@ export const SLOTS = {
   }),
   singleLeg: slot("secondary", "Single-leg strength", ["lunge"], {
     targets: ["quads", "glutes"],
-    prefer: ["bulgarian-split-squat", "reverse-lunge", "step-up", "split-squat"],
+    prefer: ["bulgarian-split-squat", "reverse-lunge", "step-up", "split-squat", "bw-bulgarian", "bw-reverse-lunge", "bench-step-up"],
   }),
   singleLegMain: slot("main", "Single-leg strength", ["lunge", "squat"], {
     targets: ["quads", "glutes"],
-    prefer: ["bulgarian-split-squat", "pistol-box", "step-up"],
+    prefer: ["bulgarian-split-squat", "pistol-box", "step-up", "tower-pistol"],
   }),
   hinge: slot("secondary", "Hip hinge", ["hinge"], {
     targets: ["hamstrings", "glutes"],
@@ -145,7 +145,7 @@ export const SLOTS = {
   }),
   thrust: slot("secondary", "Glute bridge", ["bridge"], {
     targets: ["glutes"],
-    prefer: ["hip-thrust", "hip-thrust-sl", "glute-bridge-band"],
+    prefer: ["hip-thrust", "hip-thrust-sl", "glute-bridge-band", "glute-bridge"],
   }),
   thrustMain: slot("main", "Hip thrust", ["bridge"], {
     targets: ["glutes"],
@@ -157,11 +157,15 @@ export const SLOTS = {
   }),
   gluteMed: slot("isolation", "Glute med", ["abduction", "kickback"], {
     targets: ["abductors", "glutes"],
-    prefer: ["seated-abduction", "band-lateral-walk", "clamshell", "fire-hydrant", "band-monster-walk"],
+    prefer: ["seated-abduction", "band-lateral-walk", "clamshell", "fire-hydrant", "band-monster-walk", "band-standing-abduction"],
   }),
   kickback: slot("finisher", "Glute burnout", ["kickback", "abduction", "bridge"], {
     targets: ["glutes"],
     prefer: ["donkey-kick", "frog-pump", "standing-kickback", "fire-hydrant"],
+  }),
+  quadIso: slot("isolation", "Quad isolation", ["leg-ext"], {
+    targets: ["quads"],
+    prefer: ["band-leg-extension", "tower-sissy-squat"],
   }),
   calves: slot("isolation", "Calves", ["calf"], {
     targets: ["calves"],
@@ -174,20 +178,20 @@ export const SLOTS = {
 
   coreLift: slot("core", "Core: leg raise", ["leg-raise", "core-flex"], {
     targets: ["abs"],
-    prefer: ["vkr", "hanging-knee-raise", "decline-situp", "bench-leg-raise", "vkr-straight"],
+    prefer: ["vkr", "hanging-knee-raise", "decline-situp", "situp", "bench-leg-raise", "vkr-straight", "toes-to-bar", "bench-knee-tuck"],
   }),
   coreHold: slot("core", "Core: stability", ["anti-ext", "anti-rot", "lateral-core", "carry"], {
     targets: ["abs", "obliques"],
-    prefer: ["plank", "dead-bug", "side-plank", "suitcase-carry", "plank-shoulder-tap"],
+    prefer: ["plank", "dead-bug", "side-plank", "suitcase-carry", "plank-shoulder-tap", "plank-up-down", "bear-crawl"],
   }),
   coreTwist: slot("core", "Core: rotation", ["rotation", "lateral-core"], {
     targets: ["obliques"],
-    prefer: ["vkr-oblique", "russian-twist", "bicycle-crunch", "db-woodchop", "db-side-bend"],
+    prefer: ["vkr-oblique", "russian-twist", "bicycle-crunch", "db-woodchop", "db-side-bend", "db-windmill"],
   }),
 
   coolUpper: slot("cooldown", "Cool-down", ["stretch"], {
     targets: ["lats", "chest", "triceps", "rearDelts"],
-    prefer: ["tower-lat-stretch", "tower-pec-stretch", "childs-pose", "cross-body-stretch"],
+    prefer: ["tower-lat-stretch", "tower-pec-stretch", "childs-pose", "cross-body-stretch", "bench-tspine"],
   }),
   coolChest: slot("cooldown", "Cool-down", ["stretch"], {
     targets: ["chest", "triceps", "frontDelts"],
@@ -195,7 +199,7 @@ export const SLOTS = {
   }),
   coolBack: slot("cooldown", "Cool-down", ["stretch"], {
     targets: ["lats", "rearDelts", "lowerBack"],
-    prefer: ["tower-lat-stretch", "childs-pose", "cross-body-stretch"],
+    prefer: ["tower-lat-stretch", "childs-pose", "cross-body-stretch", "bench-tspine"],
   }),
   coolLower: slot("cooldown", "Cool-down", ["stretch"], {
     targets: ["glutes", "hamstrings", "quads", "calves"],
@@ -250,7 +254,7 @@ export const COACH_TEMPLATES: WorkoutTemplate[] = [
     level: 1,
     cover: "goblet-squat",
     tags: ["split", "lower"],
-    slots: [s.warmHips, s.squat, s.hinge, s.singleLeg, at(s.hamCurl, quick), s.calves, at(s.gluteMed, long), s.coolLower],
+    slots: [s.warmHips, s.squat, s.hinge, s.singleLeg, at(s.hamCurl, quick), at(s.quadIso, long), s.calves, at(s.gluteMed, long), s.coolLower],
   },
   {
     id: "upper",
@@ -462,7 +466,9 @@ export const COACH_TEMPLATES: WorkoutTemplate[] = [
     slots: [
       s.warmPulse,
       slot("conditioning", "Lower-body power", ["plyo", "complex", "hinge"], { prefer: ["db-swing", "jump-squat", "skater-hop", "db-thruster"] }),
-      slot("conditioning", "Full-body burner", ["cardio", "complex"], { prefer: ["burpee", "mountain-climber", "db-thruster", "high-knees"] }),
+      slot("conditioning", "Full-body burner", ["cardio", "complex"], {
+        prefer: ["burpee", "mountain-climber", "db-thruster", "high-knees", "db-devil-press", "bear-crawl"],
+      }),
       slot("conditioning", "Upper-body push", ["h-push", "complex"], { prefer: ["pushup", "pushup-plyo", "db-clean-press"], targets: ["chest", "frontDelts"] }),
       at(s.coreLift, { role: "core" }),
       at(s.coreTwist, quick),
@@ -484,9 +490,9 @@ export const COACH_TEMPLATES: WorkoutTemplate[] = [
       slot("warmup", "Spine mobility", ["mobility"], { prefer: ["cat-cow", "inchworm"] }),
       slot("warmup", "Hip mobility", ["mobility"], { prefer: ["worlds-greatest", "leg-swings", "deep-squat-hold"] }),
       slot("accessory", "Light activation", ["activation", "rear-delt", "abduction"], { prefer: ["band-pull-apart", "band-external-rotation", "clamshell"] }),
-      slot("core", "Gentle core", ["anti-ext", "anti-rot"], { prefer: ["bird-dog", "dead-bug"] }),
+      slot("core", "Gentle core", ["anti-ext", "anti-rot"], { prefer: ["bird-dog", "dead-bug", "band-hip-march"] }),
       slot("cooldown", "Hips & back", ["stretch"], { prefer: ["pigeon", "childs-pose", "couch-stretch"] }),
-      slot("cooldown", "Upper body", ["stretch"], { prefer: ["tower-lat-stretch", "tower-pec-stretch", "cross-body-stretch"] }),
+      slot("cooldown", "Upper body", ["stretch"], { prefer: ["tower-lat-stretch", "tower-pec-stretch", "cross-body-stretch", "bench-tspine"] }),
       slot("cooldown", "Decompress", ["activation", "stretch"], { prefer: ["dead-hang", "down-dog", "cobra"], min: "standard" }),
     ],
   },
@@ -505,13 +511,19 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 2,
     cover: "dip-chest",
     tags: ["tower", "calisthenics", "bodyweight"],
+    gear: ["tower"],
     slots: [
       at(s.warmBack, { prefer: ["scap-pullup", "dead-hang"] }),
       at(s.vPull, { prefer: ["pullup", "chinup", "pullup-negative"] }),
       at(s.chestDip, { role: "main", prefer: ["dip-chest", "dip-negative", "dip-upright"] }),
       at(s.hRow, { prefer: ["inverted-row", "inverted-row-chin"] }),
       at(s.chestPress, { role: "secondary", prefer: ["pushup-handles", "pushup"] }),
-      at(s.coreLift, { prefer: ["vkr", "vkr-straight", "hanging-knee-raise"] }),
+      slot("secondary", "Legs on the tower", ["squat", "leg-ext"], {
+        prefer: ["tower-pistol", "tower-sissy-squat"],
+        targets: ["quads", "glutes"],
+        min: "standard",
+      }),
+      at(s.coreLift, { prefer: ["vkr", "vkr-straight", "hanging-knee-raise", "toes-to-bar"] }),
       at(s.coreTwist, { prefer: ["vkr-oblique"], min: "standard" }),
       at(s.coolBack, { prefer: ["dead-hang", "tower-lat-stretch", "tower-pec-stretch"] }),
     ],
@@ -527,14 +539,17 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 1,
     cover: "db-swing",
     tags: ["dumbbell"],
+    gear: ["dumbbell"],
     slots: [
       s.warmFull,
       at(s.squat, { prefer: ["goblet-squat", "db-sumo-squat"] }),
+      at(s.chestPress, { role: "secondary", prefer: ["db-floor-press", "pushup"] }),
       at(s.overhead, { role: "secondary", prefer: ["db-push-press", "db-clean-press"] }),
       at(s.hRow, { prefer: ["db-renegade-row"] }),
       at(s.hinge, { prefer: ["db-rdl", "db-swing", "db-sl-rdl"] }),
       at(s.singleLeg, { prefer: ["reverse-lunge", "split-squat", "lateral-lunge"], min: "standard" }),
-      at(s.coreTwist, { prefer: ["russian-twist", "db-woodchop", "db-side-bend"] }),
+      at(s.coreTwist, { prefer: ["russian-twist", "db-woodchop", "db-side-bend", "db-windmill"] }),
+      slot("core", "Get-up", ["complex"], { prefer: ["db-tgu"], targets: ["abs"], min: "long" }),
       s.coolFull,
     ],
   },
@@ -549,6 +564,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 1,
     cover: "db-decline-press",
     tags: ["bench", "dumbbell"],
+    gear: ["bench", "dumbbell"],
     slots: [
       s.warmShoulders,
       at(s.chestPress, { prefer: ["db-incline-press", "db-bench-press"] }),
@@ -572,6 +588,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 1,
     cover: "band-pull-apart",
     tags: ["bands", "travel"],
+    gear: ["miniband", "hipband"],
     slots: [
       at(s.warmHips, { prefer: ["band-lateral-walk"] }),
       slot("accessory", "Squat with band", ["squat"], { prefer: ["banded-squat"], targets: ["quads", "glutes"] }),
@@ -580,7 +597,8 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       slot("accessory", "Lat pull", ["activation", "v-pull"], { prefer: ["band-pulldown"], targets: ["lats"] }),
       at(s.hamCurl, { prefer: ["band-ham-curl"] }),
       at(s.triFinisher, { prefer: ["band-pushdown"] }),
-      at(s.gluteMed, { prefer: ["clamshell", "fire-hydrant", "band-monster-walk"], min: "standard" }),
+      at(s.gluteMed, { prefer: ["clamshell", "fire-hydrant", "band-monster-walk", "band-standing-abduction"], min: "standard" }),
+      slot("core", "Banded core", ["anti-ext"], { prefer: ["band-hip-march"], targets: ["abs"], min: "long" }),
       s.coolFull,
     ],
   },
@@ -600,7 +618,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       s.thrustMain,
       at(s.singleLeg, { prefer: ["bulgarian-split-squat", "curtsy-lunge", "step-up"] }),
       at(s.hinge, { prefer: ["db-sl-rdl", "db-rdl"] }),
-      at(s.gluteMed, { prefer: ["seated-abduction", "fire-hydrant"] }),
+      at(s.gluteMed, { prefer: ["seated-abduction", "fire-hydrant", "band-standing-abduction"] }),
       at(s.kickback, { prefer: ["donkey-kick", "frog-pump"] }),
       at(s.coreHold, { prefer: ["side-plank", "bird-dog"], min: "long" }),
       at(s.coolLower, { prefer: ["pigeon", "couch-stretch"] }),
@@ -618,6 +636,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 1,
     cover: "pushup",
     tags: ["bodyweight", "travel"],
+    gear: [],
     slots: [
       at(s.warmPulse, { prefer: ["jumping-jack", "high-knees"] }),
       slot("accessory", "Squat", ["squat", "plyo"], { prefer: ["bw-squat", "jump-squat"], targets: ["quads"] }),
@@ -625,10 +644,11 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
         prefer: ["pushup", "pike-pushup", "pushup-wide"],
         targets: ["chest", "frontDelts", "triceps"],
       }),
-      slot("accessory", "Lunge", ["lunge"], { prefer: ["walking-lunge", "cossack-squat"], targets: ["quads", "glutes"] }),
-      slot("accessory", "Posterior chain", ["back-ext", "bridge"], { prefer: ["superman", "frog-pump"], targets: ["lowerBack", "glutes"] }),
-      at(s.coreHold, { prefer: ["plank", "plank-shoulder-tap", "hollow-hold"] }),
-      slot("conditioning", "Finisher", ["cardio"], { prefer: ["burpee", "mountain-climber"], min: "standard" }),
+      slot("accessory", "Lunge", ["lunge"], { prefer: ["walking-lunge", "bw-reverse-lunge", "cossack-squat"], targets: ["quads", "glutes"] }),
+      slot("accessory", "Posterior chain", ["back-ext", "bridge"], { prefer: ["superman", "glute-bridge", "frog-pump"], targets: ["lowerBack", "glutes"] }),
+      slot("core", "Sit-ups", ["core-flex"], { prefer: ["situp", "crunch"], targets: ["abs"] }),
+      at(s.coreHold, { prefer: ["plank", "plank-shoulder-tap", "hollow-hold", "bear-crawl"], min: "standard" }),
+      slot("conditioning", "Finisher", ["cardio", "plyo"], { prefer: ["burpee", "mountain-climber", "tuck-jump"], min: "standard" }),
       s.coolFull,
     ],
   },
@@ -646,7 +666,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     tags: ["core", "quick"],
     slots: [
       slot("core", "Lower abs", ["leg-raise"], { prefer: ["reverse-crunch", "flutter-kicks", "bench-leg-raise"], targets: ["abs"] }),
-      slot("core", "Upper abs", ["core-flex"], { prefer: ["crunch", "v-up", "decline-situp"], targets: ["abs"] }),
+      slot("core", "Upper abs", ["core-flex"], { prefer: ["crunch", "situp", "v-up", "decline-situp"], targets: ["abs"] }),
       at(s.coreTwist, { prefer: ["bicycle-crunch", "russian-twist"] }),
       at(s.coreHold, { prefer: ["hollow-hold", "plank"] }),
       slot("core", "Burnout", ["cardio", "anti-rot"], { prefer: ["mountain-climber", "plank-shoulder-tap"], targets: ["abs"] }),
@@ -665,8 +685,8 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     tags: ["core", "tower"],
     slots: [
       at(s.warmFull, { prefer: ["cat-cow", "dead-bug"] }),
-      at(s.coreLift, { prefer: ["hanging-knee-raise", "vkr-straight", "hanging-leg-raise"], role: "core" }),
-      slot("core", "Weighted flexion", ["core-flex"], { prefer: ["decline-situp", "v-up"], targets: ["abs"] }),
+      at(s.coreLift, { prefer: ["hanging-knee-raise", "vkr-straight", "hanging-leg-raise", "toes-to-bar"], role: "core" }),
+      slot("core", "Weighted flexion", ["core-flex"], { prefer: ["db-situp", "decline-situp", "v-up"], targets: ["abs"] }),
       at(s.coreTwist, { prefer: ["db-woodchop", "vkr-oblique", "russian-twist"] }),
       slot("core", "Anti-extension", ["anti-ext"], { prefer: ["l-sit", "hollow-hold", "plank"], targets: ["abs"] }),
       slot("core", "Loaded carry", ["carry", "lateral-core"], {
@@ -691,11 +711,11 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     tags: ["conditioning", "hiit"],
     slots: [
       at(s.warmPulse, { prefer: ["jumping-jack"] }),
-      slot("conditioning", "Plyo legs", ["plyo"], { prefer: ["jump-squat", "jump-lunge", "skater-hop"], reps: [40, 40] }),
+      slot("conditioning", "Plyo legs", ["plyo"], { prefer: ["jump-squat", "tuck-jump", "jump-lunge", "skater-hop"], reps: [40, 40] }),
       slot("conditioning", "Burpee", ["cardio"], { prefer: ["burpee"], reps: [40, 40] }),
-      slot("conditioning", "Swing", ["hinge", "complex"], { prefer: ["db-swing", "db-snatch"], reps: [15, 15] }),
+      slot("conditioning", "Swing", ["hinge", "complex"], { prefer: ["db-swing", "db-snatch", "db-devil-press"], reps: [15, 15] }),
       slot("conditioning", "Push power", ["h-push"], { prefer: ["pushup-plyo", "pushup"], targets: ["chest"] }),
-      slot("conditioning", "Climbers", ["cardio"], { prefer: ["mountain-climber", "high-knees"], reps: [40, 40] }),
+      slot("conditioning", "Climbers", ["cardio"], { prefer: ["mountain-climber", "high-knees", "butt-kicks"], reps: [40, 40] }),
       slot("conditioning", "Skaters", ["plyo"], { prefer: ["skater-hop", "pogo-hops"], min: "standard" }),
       s.coolFull,
     ],
@@ -712,12 +732,14 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 2,
     cover: "db-thruster",
     tags: ["conditioning", "dumbbell"],
+    gear: ["dumbbell"],
     slots: [
       s.warmFull,
       slot("conditioning", "Minute 1", ["complex"], { prefer: ["db-thruster"], reps: [10, 10] }),
       slot("conditioning", "Minute 2", ["h-pull"], { prefer: ["db-renegade-row"], reps: [8, 8] }),
       slot("conditioning", "Minute 3", ["hinge"], { prefer: ["db-swing"], reps: [15, 15] }),
       slot("conditioning", "Minute 4", ["complex", "v-push"], { prefer: ["db-clean-press", "db-push-press"], reps: [6, 6] }),
+      slot("conditioning", "Minute 5", ["complex"], { prefer: ["db-devil-press", "db-snatch"], reps: [5, 5], min: "long" }),
       s.coolFull,
     ],
   },
@@ -756,7 +778,8 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       slot("warmup", "Hamstrings", ["mobility"], { prefer: ["inchworm"] }),
       slot("warmup", "Hips", ["mobility"], { prefer: ["worlds-greatest"] }),
       slot("warmup", "Deep squat", ["mobility"], { prefer: ["deep-squat-hold"] }),
-      slot("warmup", "Shoulders", ["mobility", "activation"], { prefer: ["arm-circles", "band-external-rotation"] }),
+      slot("warmup", "Shoulders", ["mobility", "activation"], { prefer: ["arm-circles", "db-halo", "band-external-rotation"] }),
+      slot("cooldown", "Upper back", ["stretch"], { prefer: ["bench-tspine", "childs-pose"], min: "standard" }),
       slot("cooldown", "Hip flexors", ["stretch"], { prefer: ["couch-stretch"] }),
       slot("cooldown", "Glutes", ["stretch"], { prefer: ["pigeon"] }),
       slot("cooldown", "Lats", ["stretch"], { prefer: ["tower-lat-stretch"] }),
@@ -775,11 +798,13 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     cover: "band-external-rotation",
     tags: ["prehab", "bands"],
     slots: [
-      slot("warmup", "Scapular control", ["activation"], { prefer: ["scap-pullup"] }),
+      slot("warmup", "Scapular control", ["activation"], { prefer: ["scap-pullup", "scap-dip"] }),
       slot("accessory", "Rotator cuff", ["activation"], { prefer: ["band-external-rotation"], targets: ["rearDelts"] }),
       slot("accessory", "Rear delts", ["rear-delt"], { prefer: ["band-pull-apart", "db-reverse-fly"], targets: ["rearDelts"] }),
       slot("accessory", "Lower traps", ["rear-delt"], { prefer: ["incline-y-raise"], targets: ["upperBack"] }),
       slot("accessory", "Lat activation", ["activation"], { prefer: ["band-pulldown"], targets: ["lats"] }),
+      slot("accessory", "Depression", ["activation"], { prefer: ["scap-dip"], targets: ["traps"], min: "standard" }),
+      slot("accessory", "Overhead mobility", ["mobility"], { prefer: ["db-halo"], targets: ["frontDelts", "sideDelts"], min: "long" }),
       slot("cooldown", "Stretch", ["stretch", "activation"], { prefer: ["cross-body-stretch", "dead-hang", "tower-pec-stretch"] }),
     ],
   },
@@ -905,6 +930,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       at(s.singleLegMain, { prefer: ["bulgarian-split-squat"] }),
       at(s.squat, { role: "secondary", prefer: ["goblet-squat", "db-sumo-squat"] }),
       at(s.hamCurl, { prefer: ["db-prone-leg-curl", "bench-ham-bridge"] }),
+      s.quadIso,
       slot("finisher", "Band squat burnout", ["squat"], { prefer: ["banded-squat", "bw-squat"], targets: ["quads"], reps: [20, 25] }),
       at(s.kickback, { prefer: ["frog-pump", "fire-hydrant"] }),
       s.coolLower,
@@ -967,7 +993,8 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       s.warmFull,
       at(s.singleLegMain, { prefer: ["bulgarian-split-squat", "pistol-box"], reps: [5, 8], sets: 4, rest: 150 }),
       at(s.chestPress, { reps: [5, 8], sets: 4, rest: 150 }),
-      at(s.vPull, { role: "secondary", reps: [4, 6], sets: 4, rest: 150 }),
+      at(s.vPull, { role: "secondary", prefer: ["weighted-pullup", "pullup", "chinup", "pullup-negative"], reps: [4, 6], sets: 4, rest: 150 }),
+      at(s.triPress, { prefer: ["weighted-dip", "dip-upright", "db-close-press"], reps: [5, 8], sets: 3, rest: 120, min: "standard" }),
       at(s.hinge, { prefer: ["db-sl-rdl", "db-rdl"], reps: [6, 8], sets: 3, rest: 120 }),
       at(s.coreLift, { prefer: ["hanging-leg-raise", "l-sit", "vkr-straight"] }),
     ],
@@ -984,6 +1011,7 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     level: 3,
     cover: "burpee",
     tags: ["challenge", "tower"],
+    gear: ["tower", "dumbbell"],
     slots: [
       slot("conditioning", "Pull-ups", ["v-pull"], { prefer: ["pullup"], reps: [12, 12], targets: ["lats"] }),
       slot("conditioning", "Swings", ["hinge"], { prefer: ["db-swing"], reps: [25, 25], targets: ["glutes"] }),

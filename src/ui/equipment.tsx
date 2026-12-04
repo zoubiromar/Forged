@@ -85,10 +85,7 @@ export function bandName(type: "mini" | "fabric", level: number): { level: strin
 export function BandDots({ type, level }: { type: "mini" | "fabric"; level: number }) {
   const total = type === "mini" ? 5 : 3;
   return (
-    <span
-      className="band-dots"
-      title={`${bandName(type, level).level} (${bandName(type, level).hint}) ${type === "mini" ? "mini loop" : "hip band"}`}
-    >
+    <span className="band-dots" title={`${bandName(type, level).level} (${bandName(type, level).hint}) ${type === "mini" ? "mini loop" : "hip band"}`}>
       {Array.from({ length: total }, (_, i) => (
         <i key={i} className={i < level ? "on" : ""} />
       ))}
