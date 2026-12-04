@@ -29,13 +29,7 @@ export function Gallery({ items, variant = "large" }: { items: GalleryItem[]; va
         {items.map((s) => (
           <div key={s.name} className="card" style={{ padding: 10 }}>
             <div style={{ aspectRatio: "1 / 1", background: "var(--stage)", borderRadius: 14, overflow: "hidden" }}>
-              <Figure
-                anim={s.anim}
-                primary={s.primary as MuscleId[]}
-                secondary={s.secondary as MuscleId[]}
-                variant={variant}
-                label={s.name}
-              />
+              <Figure anim={s.anim} primary={s.primary as MuscleId[]} secondary={s.secondary as MuscleId[]} variant={variant} label={s.name} />
             </div>
             <div style={{ fontWeight: 700, marginTop: 8, fontSize: 13 }}>{s.name}</div>
           </div>

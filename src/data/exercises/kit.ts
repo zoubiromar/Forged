@@ -43,7 +43,11 @@ export const bench = (back = 0, extra: Partial<Extract<PropSpec, { kind: "bench"
   ...extra,
 });
 
-export const db = (at: Extract<PropSpec, { kind: "db" }>["at"], look: "face" | "side" = "face", extra: Partial<Extract<PropSpec, { kind: "db" }>> = {}): PropSpec => ({
+export const db = (
+  at: Extract<PropSpec, { kind: "db" }>["at"],
+  look: "face" | "side" = "face",
+  extra: Partial<Extract<PropSpec, { kind: "db" }>> = {},
+): PropSpec => ({
   kind: "db",
   at,
   look,

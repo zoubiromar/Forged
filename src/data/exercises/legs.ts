@@ -28,7 +28,11 @@ export const LEGS: Exercise[] = [
     roles: ["main", "secondary"],
     reps: [8, 12],
     load: [25, 40, 50],
-    steps: ["Hold the dumbbell vertically against your chest, feet shoulder-width.", "Sit down between your heels until your elbows touch your knees.", "Drive up through the whole foot to standing."],
+    steps: [
+      "Hold the dumbbell vertically against your chest, feet shoulder-width.",
+      "Sit down between your heels until your elbows touch your knees.",
+      "Drive up through the whole foot to standing.",
+    ],
     cues: ["Elbows inside the knees", "Chest tall, dumbbell glued to you", "Knees track over toes"],
     mistakes: ["Heels lifting", "Knees caving in", "Rounding the lower back at the bottom"],
     anim: {
@@ -90,7 +94,11 @@ export const LEGS: Exercise[] = [
     reps: [15, 20],
     band: { type: "fabric", level: 2 },
     setup: "Slide a Medium fabric band just above your knees.",
-    steps: ["Stand with the band above the knees and hands at your chest.", "Squat down while pushing your knees out against the band.", "Stand up without letting the knees cave."],
+    steps: [
+      "Stand with the band above the knees and hands at your chest.",
+      "Squat down while pushing your knees out against the band.",
+      "Stand up without letting the knees cave.",
+    ],
     cues: ["Knees push the band apart", "Slow down, quick up"],
     mistakes: ["Knees caving with the band", "Shallow reps"],
     anim: {
@@ -110,7 +118,11 @@ export const LEGS: Exercise[] = [
     roles: ["finisher", "conditioning"],
     level: 2,
     reps: [8, 12],
-    steps: ["Squat to about parallel with arms swung back.", "Explode upward, swinging the arms overhead.", "Land softly through the balls of the feet into the next squat."],
+    steps: [
+      "Squat to about parallel with arms swung back.",
+      "Explode upward, swinging the arms overhead.",
+      "Land softly through the balls of the feet into the next squat.",
+    ],
     cues: ["Quiet landings", "Full hip extension in the air"],
     mistakes: ["Landing stiff-legged", "Knees caving on landing"],
     anim: {
@@ -119,7 +131,14 @@ export const LEGS: Exercise[] = [
         pose({ hip: [-18, 50], torso: 32, aN: FK(205, 200), aF: FK(205, 200), ...flatFeet }),
         pose({ hip: [0, 113], torso: -2, aN: FK(20, 15), aF: FK(20, 15), lN: IK(0, 27), lF: IK(0, 27) }),
       ],
-      seq: [{ to: 1, dur: 0.55 }, { to: 2, dur: 0.32, effort: true, ease: "snap" }, { hold: 0.06 }, { to: 1, dur: 0.42, ease: "out" }, { to: 0, dur: 0.5 }, { hold: 0.3 }],
+      seq: [
+        { to: 1, dur: 0.55 },
+        { to: 2, dur: 0.32, effort: true, ease: "snap" },
+        { hold: 0.06 },
+        { to: 1, dur: 0.42, ease: "out" },
+        { to: 0, dur: 0.5 },
+        { hold: 0.3 },
+      ],
       trace: "hip",
     },
   }),
@@ -134,7 +153,11 @@ export const LEGS: Exercise[] = [
     roles: ["main", "secondary", "accessory"],
     reps: [10, 15],
     load: [30, 45, 50],
-    steps: ["Stand wide with toes turned out, holding the dumbbell by the top plate.", "Sit straight down, knees tracking over the toes.", "Squeeze the inner thighs and glutes to stand."],
+    steps: [
+      "Stand wide with toes turned out, holding the dumbbell by the top plate.",
+      "Sit straight down, knees tracking over the toes.",
+      "Squeeze the inner thighs and glutes to stand.",
+    ],
     cues: ["Torso stays vertical", "Knees out over toes"],
     mistakes: ["Leaning forward", "Knees caving"],
     anim: {
@@ -159,7 +182,11 @@ export const LEGS: Exercise[] = [
     level: 2,
     reps: [6, 10],
     perSide: true,
-    steps: ["Stand very wide with hands clasped at your chest.", "Shift and sink onto one leg while the other stays straight, toes up.", "Push back through the middle to the other side."],
+    steps: [
+      "Stand very wide with hands clasped at your chest.",
+      "Shift and sink onto one leg while the other stays straight, toes up.",
+      "Push back through the middle to the other side.",
+    ],
     cues: ["Heel of the bent leg stays down", "Chest proud"],
     mistakes: ["Bending forward at the waist", "Lifting the heel"],
     anim: {
@@ -186,7 +213,11 @@ export const LEGS: Exercise[] = [
     reps: [5, 8],
     perSide: true,
     setup: "Stand one step in front of the bench's seat end.",
-    steps: ["Stand on one leg with the other leg and both arms reaching forward.", "Sit back slowly until you touch the bench.", "Drive up on the single leg without rocking."],
+    steps: [
+      "Stand on one leg with the other leg and both arms reaching forward.",
+      "Sit back slowly until you touch the bench.",
+      "Drive up on the single leg without rocking.",
+    ],
     cues: ["Slow down, sit back", "Arms forward for balance"],
     mistakes: ["Collapsing onto the bench", "Knee caving inward"],
     anim: {
@@ -213,7 +244,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     setup: "Laces of the back foot on the seat end. Front foot about a stride ahead.",
     load: [20, 35, 50],
-    steps: ["Hold the dumbbell at your chest, back foot on the bench.", "Drop the back knee straight down toward the floor.", "Drive through the front heel to stand."],
+    steps: [
+      "Hold the dumbbell at your chest, back foot on the bench.",
+      "Drop the back knee straight down toward the floor.",
+      "Drive through the front heel to stand.",
+    ],
     cues: ["Front shin slightly forward", "Torso leans a touch forward for glutes", "Back leg is just a kickstand"],
     mistakes: ["Front foot too close to the bench", "Pushing off the back leg"],
     anim: {
@@ -238,7 +273,11 @@ export const LEGS: Exercise[] = [
     reps: [8, 12],
     perSide: true,
     load: [25, 40, 50],
-    steps: ["Take a long stride and hold the dumbbell in one hand.", "Lower the back knee straight down until it nearly touches the floor.", "Push up through the front foot."],
+    steps: [
+      "Take a long stride and hold the dumbbell in one hand.",
+      "Lower the back knee straight down until it nearly touches the floor.",
+      "Push up through the front foot.",
+    ],
     cues: ["Straight down, straight up", "Hips square"],
     mistakes: ["Stance too narrow", "Front knee collapsing inward"],
     anim: {
@@ -263,7 +302,11 @@ export const LEGS: Exercise[] = [
     reps: [8, 12],
     perSide: true,
     load: [20, 30, 45],
-    steps: ["Stand tall holding the dumbbell at your chest.", "Step one foot back and lower until both knees are near 90°.", "Drive through the front heel to return to standing."],
+    steps: [
+      "Stand tall holding the dumbbell at your chest.",
+      "Step one foot back and lower until both knees are near 90°.",
+      "Drive through the front heel to return to standing.",
+    ],
     cues: ["Long step back", "Front knee stays over the ankle"],
     mistakes: ["Short steps", "Leaning way forward"],
     anim: {
@@ -287,7 +330,11 @@ export const LEGS: Exercise[] = [
     roles: ["secondary", "accessory", "finisher", "conditioning"],
     reps: [10, 16],
     perSide: true,
-    steps: ["Hands on hips, step forward into a long lunge.", "Lower until the back knee hovers above the floor.", "Push hard off the front foot back to standing."],
+    steps: [
+      "Hands on hips, step forward into a long lunge.",
+      "Lower until the back knee hovers above the floor.",
+      "Push hard off the front foot back to standing.",
+    ],
     cues: ["Torso upright", "Push the floor away"],
     mistakes: ["Knee slamming down", "Front heel lifting"],
     anim: {
@@ -313,7 +360,11 @@ export const LEGS: Exercise[] = [
     reps: [8, 10],
     perSide: true,
     load: [15, 25, 40],
-    steps: ["Hold the dumbbell at your chest, feet together.", "Step wide to one side and sit the hips back over that foot.", "Push off to return to the middle."],
+    steps: [
+      "Hold the dumbbell at your chest, feet together.",
+      "Step wide to one side and sit the hips back over that foot.",
+      "Push off to return to the middle.",
+    ],
     cues: ["Trailing leg stays straight", "Sit back, not down"],
     mistakes: ["Knee shooting past the toes", "Rounding the back"],
     anim: {
@@ -341,7 +392,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "fabric", level: 1 },
     setup: "Light fabric band just above the knees.",
-    steps: ["Stand with hands on hips and the band above your knees.", "Step one leg diagonally behind the other and lower into a curtsy.", "Drive back up to standing."],
+    steps: [
+      "Stand with hands on hips and the band above your knees.",
+      "Step one leg diagonally behind the other and lower into a curtsy.",
+      "Drive back up to standing.",
+    ],
     cues: ["Front knee stays over the toes", "Hips square to the front"],
     mistakes: ["Twisting the hips", "Knee caving"],
     anim: {
@@ -369,7 +424,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     setup: "Step onto the centre of the flat seat, never the ends.",
     load: [15, 25, 40],
-    steps: ["Place one whole foot on the bench, dumbbell at your chest.", "Drive through that foot to stand tall on the bench, other knee rising.", "Step down slowly and repeat."],
+    steps: [
+      "Place one whole foot on the bench, dumbbell at your chest.",
+      "Drive through that foot to stand tall on the bench, other knee rising.",
+      "Step down slowly and repeat.",
+    ],
     cues: ["Front leg does the work", "Stand fully tall at the top"],
     mistakes: ["Pushing off the back foot", "Stepping on the bench end"],
     anim: {
@@ -403,7 +462,14 @@ export const LEGS: Exercise[] = [
         pose({ hip: [0, 100], torso: 0, aN: FK(170, 150), aF: FK(170, 150), lN: IK(12, 28, [1, 0.2]), lF: IK(-10, 28, [1, 0.2]) }),
         pose({ hip: [-2, 50], torso: 6, aN: FK(140, 100), aF: FK(200, 190), lN: IK(-34, 12, P.down), lF: IK(32, 7) }),
       ],
-      seq: [{ to: 1, dur: 0.3, effort: true, ease: "snap" }, { to: 2, dur: 0.3, ease: "out" }, { hold: 0.25 }, { to: 1, dur: 0.3, effort: true, ease: "snap" }, { to: 0, dur: 0.3, ease: "out" }, { hold: 0.25 }],
+      seq: [
+        { to: 1, dur: 0.3, effort: true, ease: "snap" },
+        { to: 2, dur: 0.3, ease: "out" },
+        { hold: 0.25 },
+        { to: 1, dur: 0.3, effort: true, ease: "snap" },
+        { to: 0, dur: 0.3, ease: "out" },
+        { hold: 0.25 },
+      ],
       trace: "hip",
     },
   }),
@@ -420,7 +486,11 @@ export const LEGS: Exercise[] = [
     reps: [8, 10],
     perSide: true,
     load: [20, 30, 45],
-    steps: ["Stand on one leg, dumbbell in the opposite hand.", "Hinge forward as the free leg reaches straight back.", "Stop when your torso is near parallel, then stand by squeezing the glute."],
+    steps: [
+      "Stand on one leg, dumbbell in the opposite hand.",
+      "Hinge forward as the free leg reaches straight back.",
+      "Stop when your torso is near parallel, then stand by squeezing the glute.",
+    ],
     cues: ["Body moves like a seesaw", "Hips stay square to the floor"],
     mistakes: ["Opening the hip toward the ceiling", "Rounding the back"],
     anim: {
@@ -445,7 +515,11 @@ export const LEGS: Exercise[] = [
     level: 2,
     reps: [12, 20],
     load: [20, 30, 45],
-    steps: ["Hold the handle with both hands, hinge and hike it between your legs.", "Snap the hips forward so the dumbbell floats to chest height.", "Let it fall back and hinge again — arms are just ropes."],
+    steps: [
+      "Hold the handle with both hands, hinge and hike it between your legs.",
+      "Snap the hips forward so the dumbbell floats to chest height.",
+      "Let it fall back and hinge again — arms are just ropes.",
+    ],
     cues: ["It's a hinge, not a squat", "Glutes snap, arms relax", "Stand tall like a plank at the top"],
     mistakes: ["Lifting with the arms", "Squatting the swing", "Leaning back at the top"],
     anim: {
@@ -470,7 +544,11 @@ export const LEGS: Exercise[] = [
     reps: [10, 15],
     setup: "Shoulder blades on the long edge of the bench. Dumbbell across the hip crease.",
     load: [30, 45, 50],
-    steps: ["Sit with your upper back on the bench edge and the dumbbell on your hips.", "Drive through the heels until your hips are level with your knees and shoulders.", "Pause and squeeze, then lower under control."],
+    steps: [
+      "Sit with your upper back on the bench edge and the dumbbell on your hips.",
+      "Drive through the heels until your hips are level with your knees and shoulders.",
+      "Pause and squeeze, then lower under control.",
+    ],
     cues: ["Chin tucked, eyes forward", "Shins vertical at the top", "Squeeze for a full second"],
     mistakes: ["Arching the lower back to finish", "Feet too far forward"],
     anim: {
@@ -496,7 +574,11 @@ export const LEGS: Exercise[] = [
     reps: [10, 12],
     perSide: true,
     setup: "Shoulder blades on the long edge of the bench.",
-    steps: ["Upper back on the bench, one foot planted, the other knee pulled up.", "Drive through the planted heel to lift the hips level.", "Lower slowly without the hips tilting."],
+    steps: [
+      "Upper back on the bench, one foot planted, the other knee pulled up.",
+      "Drive through the planted heel to lift the hips level.",
+      "Lower slowly without the hips tilting.",
+    ],
     cues: ["Hips stay level", "Drive through the heel"],
     mistakes: ["Rotating the pelvis", "Pushing with the lower back"],
     anim: {
@@ -521,7 +603,11 @@ export const LEGS: Exercise[] = [
     reps: [15, 20],
     band: { type: "fabric", level: 2 },
     setup: "Medium or Heavy fabric band just above the knees.",
-    steps: ["Lie on your back, knees bent, feet flat and hip-width.", "Push your knees out against the band and drive your hips up.", "Hold the squeeze for two seconds, then lower."],
+    steps: [
+      "Lie on your back, knees bent, feet flat and hip-width.",
+      "Push your knees out against the band and drive your hips up.",
+      "Hold the squeeze for two seconds, then lower.",
+    ],
     cues: ["Knees out the whole time", "Ribs down at the top"],
     mistakes: ["Arching instead of squeezing", "Letting the knees collapse"],
     anim: {
@@ -543,13 +629,25 @@ export const LEGS: Exercise[] = [
     pattern: "bridge",
     roles: ["finisher", "accessory", "warmup"],
     reps: [20, 30],
-    steps: ["Lie on your back, soles of the feet together and knees falling out.", "Squeeze the glutes to drive the hips up.", "Lower and repeat at a steady rhythm."],
+    steps: [
+      "Lie on your back, soles of the feet together and knees falling out.",
+      "Squeeze the glutes to drive the hips up.",
+      "Lower and repeat at a steady rhythm.",
+    ],
     cues: ["Squeeze at the top every rep", "Short, quick range"],
     mistakes: ["Pushing with the lower back", "Heels separating"],
     anim: {
       frames: [
         pose({ hip: [0, 12.5], torso: -90, aN: FK(94, 90), aF: FK(94, 90), lN: IK(26, 9, [0.2, 1], [0.74, 0.8]), lF: IK(27, 9, [0.2, 1], [0.74, 0.8]) }),
-        pose({ hip: [2, 32], torso: -113, head: 23, aN: FK(108, 92), aF: FK(108, 92), lN: IK(26, 9, [0.2, 1], [0.74, 0.8]), lF: IK(27, 9, [0.2, 1], [0.74, 0.8]) }),
+        pose({
+          hip: [2, 32],
+          torso: -113,
+          head: 23,
+          aN: FK(108, 92),
+          aF: FK(108, 92),
+          lN: IK(26, 9, [0.2, 1], [0.74, 0.8]),
+          lF: IK(27, 9, [0.2, 1], [0.74, 0.8]),
+        }),
       ],
       seq: SEQ.lift(0.5, 0.6, 0.35),
       trace: "hip",
@@ -568,7 +666,11 @@ export const LEGS: Exercise[] = [
     reps: [8, 12],
     perSide: true,
     setup: "Lie on the floor with one heel on the long edge of the bench.",
-    steps: ["Lie on your back, one heel on the bench and the other leg pointing up.", "Dig the heel in and lift your hips off the floor.", "Lower slowly and repeat."],
+    steps: [
+      "Lie on your back, one heel on the bench and the other leg pointing up.",
+      "Dig the heel in and lift your hips off the floor.",
+      "Lower slowly and repeat.",
+    ],
     cues: ["Pull the heel toward you", "Hips stay level"],
     mistakes: ["Pushing through the toes", "Arching the back"],
     anim: {
@@ -594,7 +696,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "mini", level: 3 },
     setup: "Heavy mini band around both ankles.",
-    steps: ["Lie face down with the band around your ankles.", "Keep one leg pinned down and curl the other heel toward your glutes.", "Lower slowly against the band."],
+    steps: [
+      "Lie face down with the band around your ankles.",
+      "Keep one leg pinned down and curl the other heel toward your glutes.",
+      "Lower slowly against the band.",
+    ],
     cues: ["Hips pressed into the floor", "Slow on the way down"],
     mistakes: ["Lifting the hips", "Kicking quickly"],
     anim: {
@@ -620,7 +726,11 @@ export const LEGS: Exercise[] = [
     reps: [10, 15],
     setup: "Back pad flat. Knees just off the end of the seat. Start light.",
     load: [10, 20, 30],
-    steps: ["Lie face down with the dumbbell squeezed vertically between your feet.", "Curl your heels toward your glutes.", "Lower slowly until the legs are almost straight."],
+    steps: [
+      "Lie face down with the dumbbell squeezed vertically between your feet.",
+      "Curl your heels toward your glutes.",
+      "Lower slowly until the legs are almost straight.",
+    ],
     cues: ["Squeeze the dumbbell hard with your feet", "Hips stay down on the pad"],
     mistakes: ["Arching the back", "Going too heavy"],
     anim: {
@@ -646,7 +756,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "mini", level: 2 },
     setup: "Medium mini band around the ankles (harder) or above the knees (easier).",
-    steps: ["Sink into a quarter squat with the band taut.", "Step sideways with the lead foot, then follow without letting the band go slack.", "Take all the steps one way, then come back."],
+    steps: [
+      "Sink into a quarter squat with the band taut.",
+      "Step sideways with the lead foot, then follow without letting the band go slack.",
+      "Take all the steps one way, then come back.",
+    ],
     cues: ["Stay low the whole time", "Toes point forward"],
     mistakes: ["Standing up between steps", "Feet snapping together"],
     anim: {
@@ -658,14 +772,7 @@ export const LEGS: Exercise[] = [
         pose({ hip: [-22, 82], aN: CH(-6, -24, [-1, -0.4]), aF: CH(6, -24, [1, -0.4]), lN: IK(-38, 7, [-1, 0.3]), lF: IK(-6, 7, [1, 0.3]) }),
         pose({ hip: [-11, 82], aN: CH(-6, -24, [-1, -0.4]), aF: CH(6, -24, [1, -0.4]), lN: IK(-38, 7, [-1, 0.3]), lF: IK(16, 7, [1, 0.3]) }),
       ],
-      seq: [
-        { to: 1, dur: 0.45, effort: true },
-        { to: 2, dur: 0.45 },
-        { hold: 0.1 },
-        { to: 3, dur: 0.45, effort: true },
-        { to: 0, dur: 0.45 },
-        { hold: 0.1 },
-      ],
+      seq: [{ to: 1, dur: 0.45, effort: true }, { to: 2, dur: 0.45 }, { hold: 0.1 }, { to: 3, dur: 0.45, effort: true }, { to: 0, dur: 0.45 }, { hold: 0.1 }],
       trace: "hip",
     },
   }),
@@ -682,7 +789,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "fabric", level: 2 },
     setup: "Medium fabric band just above the knees.",
-    steps: ["Sit into a half squat with the band stretched.", "Step diagonally forward and out, one foot at a time.", "Walk forward 8–10 steps, then walk back the same way."],
+    steps: [
+      "Sit into a half squat with the band stretched.",
+      "Step diagonally forward and out, one foot at a time.",
+      "Walk forward 8–10 steps, then walk back the same way.",
+    ],
     cues: ["Knees push out every step", "Chest up, hips low"],
     mistakes: ["Narrow steps", "Bobbing up and down"],
     anim: {
@@ -709,7 +820,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "fabric", level: 1 },
     setup: "Light or Medium fabric band just above the knees.",
-    steps: ["Lie on your side with hips and knees bent, feet together.", "Keeping the feet touching, open the top knee as far as you can.", "Close slowly against the band."],
+    steps: [
+      "Lie on your side with hips and knees bent, feet together.",
+      "Keeping the feet touching, open the top knee as far as you can.",
+      "Close slowly against the band.",
+    ],
     cues: ["Hips stacked — don't roll back", "Pause at the top"],
     mistakes: ["Rolling the pelvis backward", "Rushing reps"],
     anim: {
@@ -760,7 +875,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "fabric", level: 2 },
     setup: "Medium fabric band just above the knees.",
-    steps: ["Start on hands and knees with the band above the knees.", "Keep the knee bent 90° and press the heel up toward the ceiling.", "Squeeze at the top, lower without touching down."],
+    steps: [
+      "Start on hands and knees with the band above the knees.",
+      "Keep the knee bent 90° and press the heel up toward the ceiling.",
+      "Squeeze at the top, lower without touching down.",
+    ],
     cues: ["Foot flexed, heel leads", "Don't arch — squeeze"],
     mistakes: ["Arching the lower back", "Swinging the leg"],
     anim: {
@@ -783,7 +902,11 @@ export const LEGS: Exercise[] = [
     perSide: true,
     band: { type: "mini", level: 2 },
     setup: "Medium mini band around both ankles.",
-    steps: ["Stand tall with the band around your ankles, hands on hips.", "Kick one leg straight back against the band.", "Squeeze the glute, then return slowly."],
+    steps: [
+      "Stand tall with the band around your ankles, hands on hips.",
+      "Kick one leg straight back against the band.",
+      "Squeeze the glute, then return slowly.",
+    ],
     cues: ["Small lean forward", "Squeeze, don't swing"],
     mistakes: ["Arching the back", "Bending the knee"],
     anim: {
@@ -857,7 +980,11 @@ export const LEGS: Exercise[] = [
     reps: [15, 30],
     perSide: true,
     setup: "Top ankle on the long edge of the bench, forearm on the floor under the shoulder.",
-    steps: ["Lie on your side, top ankle on the bench, forearm under the shoulder.", "Press the top leg into the bench to lift your hips into a straight line.", "Lift the bottom leg up to meet the bench; hold."],
+    steps: [
+      "Lie on your side, top ankle on the bench, forearm under the shoulder.",
+      "Press the top leg into the bench to lift your hips into a straight line.",
+      "Lift the bottom leg up to meet the bench; hold.",
+    ],
     cues: ["Squeeze the bench with the top leg", "Hips forward, body straight"],
     mistakes: ["Hips sagging", "Shoulder shrugging up"],
     anim: {
@@ -883,7 +1010,11 @@ export const LEGS: Exercise[] = [
     reps: [10, 15],
     perSide: true,
     load: [20, 35, 50],
-    steps: ["Stand on one foot, the other hooked behind the ankle, dumbbell at your side.", "Rise onto the ball of the foot as high as you can.", "Pause, then lower slowly all the way."],
+    steps: [
+      "Stand on one foot, the other hooked behind the ankle, dumbbell at your side.",
+      "Rise onto the ball of the foot as high as you can.",
+      "Pause, then lower slowly all the way.",
+    ],
     cues: ["Pause at the top for a second", "Three-second lowering"],
     mistakes: ["Bouncing", "Bending the knee"],
     anim: {
@@ -950,7 +1081,11 @@ export const LEGS: Exercise[] = [
     roles: ["warmup", "finisher", "conditioning"],
     kind: "time",
     reps: [20, 40],
-    steps: ["Stand tall on the balls of your feet.", "Bounce quickly off the floor using mostly your ankles.", "Keep the knees nearly straight and the contacts short."],
+    steps: [
+      "Stand tall on the balls of your feet.",
+      "Bounce quickly off the floor using mostly your ankles.",
+      "Keep the knees nearly straight and the contacts short.",
+    ],
     cues: ["Floor is hot", "Quiet, quick contacts"],
     mistakes: ["Bending deep at the knees", "Landing flat-footed"],
     anim: {

@@ -5,9 +5,7 @@
   display: grid;
   place-items: center;
   padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 12px);
-  background:
-    radial-gradient(80% 60% at 50% 0%, var(--glow-soft), transparent 70%),
-    color-mix(in srgb, var(--bg) 92%, transparent);
+  background: radial-gradient(80% 60% at 50% 0%, var(--glow-soft), transparent 70%), color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

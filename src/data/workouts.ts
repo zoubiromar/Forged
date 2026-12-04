@@ -621,7 +621,10 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
     slots: [
       at(s.warmPulse, { prefer: ["jumping-jack", "high-knees"] }),
       slot("accessory", "Squat", ["squat", "plyo"], { prefer: ["bw-squat", "jump-squat"], targets: ["quads"] }),
-      slot("accessory", "Push", ["h-push", "v-push", "tri-press"], { prefer: ["pushup", "pike-pushup", "pushup-wide"], targets: ["chest", "frontDelts", "triceps"] }),
+      slot("accessory", "Push", ["h-push", "v-push", "tri-press"], {
+        prefer: ["pushup", "pike-pushup", "pushup-wide"],
+        targets: ["chest", "frontDelts", "triceps"],
+      }),
       slot("accessory", "Lunge", ["lunge"], { prefer: ["walking-lunge", "cossack-squat"], targets: ["quads", "glutes"] }),
       slot("accessory", "Posterior chain", ["back-ext", "bridge"], { prefer: ["superman", "frog-pump"], targets: ["lowerBack", "glutes"] }),
       at(s.coreHold, { prefer: ["plank", "plank-shoulder-tap", "hollow-hold"] }),
@@ -666,7 +669,11 @@ export const LIBRARY_EXTRAS: WorkoutTemplate[] = [
       slot("core", "Weighted flexion", ["core-flex"], { prefer: ["decline-situp", "v-up"], targets: ["abs"] }),
       at(s.coreTwist, { prefer: ["db-woodchop", "vkr-oblique", "russian-twist"] }),
       slot("core", "Anti-extension", ["anti-ext"], { prefer: ["l-sit", "hollow-hold", "plank"], targets: ["abs"] }),
-      slot("core", "Loaded carry", ["carry", "lateral-core"], { prefer: ["suitcase-carry", "db-side-bend", "side-plank"], targets: ["obliques"], min: "standard" }),
+      slot("core", "Loaded carry", ["carry", "lateral-core"], {
+        prefer: ["suitcase-carry", "db-side-bend", "side-plank"],
+        targets: ["obliques"],
+        min: "standard",
+      }),
       s.coolFull,
     ],
   },

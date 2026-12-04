@@ -52,7 +52,19 @@ const PATHS: Record<string, string> = {
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, size = 22, stroke = 1.9, className, style }: { name: IconName; size?: number; stroke?: number; className?: string; style?: CSSProperties }) {
+export function Icon({
+  name,
+  size = 22,
+  stroke = 1.9,
+  className,
+  style,
+}: {
+  name: IconName;
+  size?: number;
+  stroke?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
   const filled = name === "play" || name === "bolt" || name === "flame";
   return (
     <svg

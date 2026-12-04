@@ -8,7 +8,19 @@ import { prefersReducedMotion } from "../anim/clock";
 import { haptic } from "../lib/feedback";
 import "./kit.css";
 
-export function TopBar({ title, back = true, right, onBack, sub }: { title?: ReactNode; back?: boolean | string; right?: ReactNode; onBack?: () => void; sub?: ReactNode }) {
+export function TopBar({
+  title,
+  back = true,
+  right,
+  onBack,
+  sub,
+}: {
+  title?: ReactNode;
+  back?: boolean | string;
+  right?: ReactNode;
+  onBack?: () => void;
+  sub?: ReactNode;
+}) {
   const nav = useNavigate();
   const goBack = () => {
     if (onBack) return onBack();
@@ -34,7 +46,19 @@ export function TopBar({ title, back = true, right, onBack, sub }: { title?: Rea
   );
 }
 
-export function IconButton({ icon, label, onClick, active, className }: { icon: IconName; label: string; onClick?: () => void; active?: boolean; className?: string }) {
+export function IconButton({
+  icon,
+  label,
+  onClick,
+  active,
+  className,
+}: {
+  icon: IconName;
+  label: string;
+  onClick?: () => void;
+  active?: boolean;
+  className?: string;
+}) {
   return (
     <button className={`icon-btn ${active ? "is-active" : ""} ${className ?? ""}`} onClick={onClick} aria-label={label} title={label}>
       <Icon name={icon} />
@@ -118,7 +142,13 @@ export function Checkbox({ checked, onChange, label, size = 40 }: { checked: boo
       </svg>
       <AnimatePresence>
         {burst > 0 && checked && (
-          <motion.span key={burst} className="check-burst" initial={{ scale: 0.4, opacity: 0.9 }} animate={{ scale: 2.1, opacity: 0 }} transition={{ duration: 0.6, ease: "easeOut" }} />
+          <motion.span
+            key={burst}
+            className="check-burst"
+            initial={{ scale: 0.4, opacity: 0.9 }}
+            animate={{ scale: 2.1, opacity: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          />
         )}
       </AnimatePresence>
     </button>
@@ -138,14 +168,32 @@ export function RerollButton({ onClick, disabled, spinKey }: { onClick: () => vo
       aria-label="Swap for a similar exercise"
       title="Swap for a similar exercise"
     >
-      <motion.span key={spinKey} initial={{ rotate: -200, scale: 0.7 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 16 }} style={{ display: "grid" }}>
+      <motion.span
+        key={spinKey}
+        initial={{ rotate: -200, scale: 0.7 }}
+        animate={{ rotate: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 16 }}
+        style={{ display: "grid" }}
+      >
         <Icon name="reroll" size={20} />
       </motion.span>
     </button>
   );
 }
 
-export function ProgressRing({ value, size = 64, stroke = 6, children, className }: { value: number; size?: number; stroke?: number; children?: ReactNode; className?: string }) {
+export function ProgressRing({
+  value,
+  size = 64,
+  stroke = 6,
+  children,
+  className,
+}: {
+  value: number;
+  size?: number;
+  stroke?: number;
+  children?: ReactNode;
+  className?: string;
+}) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(1, value));
@@ -222,7 +270,13 @@ export function Toaster() {
     <div className="toaster" aria-live="polite">
       <AnimatePresence>
         {items.map((t) => (
-          <motion.div key={t.id} className="toast" initial={{ y: 20, opacity: 0, scale: 0.95 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -10, opacity: 0 }}>
+          <motion.div
+            key={t.id}
+            className="toast"
+            initial={{ y: 20, opacity: 0, scale: 0.95 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: -10, opacity: 0 }}
+          >
             {t.text}
           </motion.div>
         ))}
@@ -304,12 +358,30 @@ export function Stat({ value, label, accent }: { value: ReactNode; label: ReactN
   );
 }
 
-export function Segmented<T extends string>({ value, options, onChange, className }: { value: T; options: { value: T; label: ReactNode }[]; onChange: (v: T) => void; className?: string }) {
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  value: T;
+  options: { value: T; label: ReactNode }[];
+  onChange: (v: T) => void;
+  className?: string;
+}) {
   return (
     <div className={`seg ${className ?? ""}`} role="tablist">
       {options.map((o) => (
-        <button key={o.value} role="tab" aria-selected={o.value === value} className={`seg-btn ${o.value === value ? "is-on" : ""}`} onClick={() => onChange(o.value)}>
-          {o.value === value && <motion.span layoutId={`seg-${className ?? "x"}`} className="seg-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+        <button
+          key={o.value}
+          role="tab"
+          aria-selected={o.value === value}
+          className={`seg-btn ${o.value === value ? "is-on" : ""}`}
+          onClick={() => onChange(o.value)}
+        >
+          {o.value === value && (
+            <motion.span layoutId={`seg-${className ?? "x"}`} className="seg-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+          )}
           <span className="seg-label">{o.label}</span>
         </button>
       ))}

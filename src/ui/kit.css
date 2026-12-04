@@ -93,9 +93,7 @@
   flex: none;
   overflow: hidden;
   border-radius: 16px;
-  background:
-    radial-gradient(90% 90% at 50% 80%, var(--glow-soft), transparent 70%),
-    linear-gradient(160deg, var(--surface-3), var(--surface-2));
+  background: radial-gradient(90% 90% at 50% 80%, var(--glow-soft), transparent 70%), linear-gradient(160deg, var(--surface-3), var(--surface-2));
   border: 1px solid var(--line);
   --fig-cut: var(--surface-2);
 }

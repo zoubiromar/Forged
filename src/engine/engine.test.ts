@@ -159,7 +159,16 @@ describe("progression", () => {
     const rx = { sets: 3, reps: [8, 12] as [number, number], kind: "reps" as const, perSide: true, rest: 90 };
     const log = {
       date: "2026-11-02",
-      exercises: [{ exerciseId: "db-row", sets: [{ reps: 12, weight: 35, at: 0 }, { reps: 12, weight: 35, at: 0 }, { reps: 12, weight: 35, at: 0 }] }],
+      exercises: [
+        {
+          exerciseId: "db-row",
+          sets: [
+            { reps: 12, weight: 35, at: 0 },
+            { reps: 12, weight: 35, at: 0 },
+            { reps: 12, weight: 35, at: 0 },
+          ],
+        },
+      ],
     } as unknown as WorkoutLog;
     expect(suggestWeight(ex, rx, 2, [log]).weight).toBe(40);
     const maxed = { ...log, exercises: [{ exerciseId: "db-row", sets: [{ reps: 12, weight: 50, at: 0 }] }] } as unknown as WorkoutLog;

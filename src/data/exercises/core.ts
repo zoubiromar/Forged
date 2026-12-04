@@ -27,7 +27,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "main", "finisher"],
     reps: [10, 15],
     setup: "Forearms on the tower's red arm pads, hands on the handles. No back pad needed.",
-    steps: ["Press up onto the arm pads with shoulders down and legs hanging.", "Curl your knees up toward your chest, tilting the pelvis.", "Lower slowly without swinging."],
+    steps: [
+      "Press up onto the arm pads with shoulders down and legs hanging.",
+      "Curl your knees up toward your chest, tilting the pelvis.",
+      "Lower slowly without swinging.",
+    ],
     cues: ["Curl the pelvis, don't just lift the knees", "Exhale at the top", "Kill the swing"],
     mistakes: ["Swinging the legs for momentum", "Shrugging into the pads"],
     anim: {
@@ -108,7 +112,10 @@ export const CORE: Exercise[] = [
     mistakes: ["Swinging like a pendulum", "Losing the grip early"],
     anim: {
       props: [tower(-26)],
-      frames: [pose({ hip: [2.1, 121.2], torso: -5, ...barGrip, lN: FK(176, 182), lF: FK(178, 184) }), pose({ hip: [3, 122], torso: -10, ...barGrip, lN: FK(52, 172), lF: FK(54, 174) })],
+      frames: [
+        pose({ hip: [2.1, 121.2], torso: -5, ...barGrip, lN: FK(176, 182), lF: FK(178, 184) }),
+        pose({ hip: [3, 122], torso: -10, ...barGrip, lN: FK(52, 172), lF: FK(54, 174) }),
+      ],
       seq: SEQ.lift(1.0, 1.5, 0.3),
       trace: "kneeN",
     },
@@ -129,7 +136,10 @@ export const CORE: Exercise[] = [
     mistakes: ["Bending the knees", "Using a swing"],
     anim: {
       props: [tower(-26)],
-      frames: [pose({ hip: [2.1, 121.2], torso: -5, ...barGrip, lN: FK(178, 180), lF: FK(180, 182) }), pose({ hip: [4, 122], torso: -14, ...barGrip, lN: FK(88, 90), lF: FK(90, 92) })],
+      frames: [
+        pose({ hip: [2.1, 121.2], torso: -5, ...barGrip, lN: FK(178, 180), lF: FK(180, 182) }),
+        pose({ hip: [4, 122], torso: -14, ...barGrip, lN: FK(88, 90), lF: FK(90, 92) }),
+      ],
       seq: SEQ.lift(1.2, 1.8, 0.3),
       trace: "ankleN",
     },
@@ -147,7 +157,11 @@ export const CORE: Exercise[] = [
     kind: "time",
     reps: [10, 20],
     setup: "Grip the dip handles. Tuck the knees first if a full L is too hard.",
-    steps: ["Support yourself on straight arms on the dip handles.", "Lift your legs straight out in front to hip height.", "Hold with shoulders pressed down."],
+    steps: [
+      "Support yourself on straight arms on the dip handles.",
+      "Lift your legs straight out in front to hip height.",
+      "Hold with shoulders pressed down.",
+    ],
     cues: ["Push the handles to the floor", "Squeeze the thighs together"],
     mistakes: ["Shrugging the shoulders", "Bending the elbows"],
     anim: {
@@ -171,14 +185,27 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher"],
     reps: [10, 15],
     setup: "Back pad on its decline notch, ankles under the foam rollers.",
-    steps: ["Hook your feet and lie back with arms crossed on your chest.", "Curl up one vertebra at a time until you're upright.", "Lower slowly back to the pad."],
+    steps: [
+      "Hook your feet and lie back with arms crossed on your chest.",
+      "Curl up one vertebra at a time until you're upright.",
+      "Lower slowly back to the pad.",
+    ],
     cues: ["Chin tucked", "Slow on the way down"],
     mistakes: ["Yanking with the neck", "Dropping back fast"],
     anim: {
       props: [bench(-15)],
       frames: [
         pose({ ...dec, aN: CH(14, -14, P.down), aF: CH(14, -14, P.down), lN: IK(42, 16, [0.3, 1]), lF: IK(44, 16, [0.3, 1]) }),
-        pose({ hip: dec.hip, torso: -8, curve: 8, head: 8, aN: CH(14, -14, P.down), aF: CH(14, -14, P.down), lN: IK(42, 16, [0.3, 1]), lF: IK(44, 16, [0.3, 1]) }),
+        pose({
+          hip: dec.hip,
+          torso: -8,
+          curve: 8,
+          head: 8,
+          aN: CH(14, -14, P.down),
+          aF: CH(14, -14, P.down),
+          lN: IK(42, 16, [0.3, 1]),
+          lF: IK(44, 16, [0.3, 1]),
+        }),
       ],
       seq: SEQ.lift(1.1, 1.6, 0.25),
       trace: "head",
@@ -210,7 +237,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher"],
     reps: [10, 20],
     perSide: true,
-    steps: ["Lie on your back, hands behind your head, shoulders lifted.", "Bring one knee in while rotating the opposite elbow toward it.", "Switch sides in a smooth pedalling motion."],
+    steps: [
+      "Lie on your back, hands behind your head, shoulders lifted.",
+      "Bring one knee in while rotating the opposite elbow toward it.",
+      "Switch sides in a smooth pedalling motion.",
+    ],
     cues: ["Rotate through the ribs", "Fully extend the straight leg"],
     mistakes: ["Rushing", "Pulling on the neck"],
     anim: {
@@ -255,7 +286,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher"],
     reps: [10, 15],
     setup: "Back pad flat, hips at the end of the seat. Grip the pad behind your head.",
-    steps: ["Lie on the bench gripping the pad behind your head.", "Raise straight legs until they point at the ceiling.", "Lower until they're just below the bench line."],
+    steps: [
+      "Lie on the bench gripping the pad behind your head.",
+      "Raise straight legs until they point at the ceiling.",
+      "Lower until they're just below the bench line.",
+    ],
     cues: ["Lower back stays down", "Slow lowering"],
     mistakes: ["Arching the back", "Dropping the legs fast"],
     anim: {
@@ -297,7 +332,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher"],
     kind: "time",
     reps: [30, 45],
-    steps: ["Lie on your back, hands under your glutes, shoulders slightly up.", "Lift straight legs a few centimetres off the floor.", "Kick them up and down in small, fast alternations."],
+    steps: [
+      "Lie on your back, hands under your glutes, shoulders slightly up.",
+      "Lift straight legs a few centimetres off the floor.",
+      "Kick them up and down in small, fast alternations.",
+    ],
     cues: ["Lower back pinned down", "Small range, steady rhythm"],
     mistakes: ["Arching the back", "Kicking too high"],
     anim: {
@@ -319,7 +358,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher", "warmup"],
     kind: "time",
     reps: [30, 60],
-    steps: ["Forearms on the floor, elbows under shoulders.", "Lift into a straight line from head to heels.", "Squeeze glutes and quads, breathe behind the brace."],
+    steps: [
+      "Forearms on the floor, elbows under shoulders.",
+      "Lift into a straight line from head to heels.",
+      "Squeeze glutes and quads, breathe behind the brace.",
+    ],
     cues: ["Pull elbows toward toes", "Glutes tight, ribs down"],
     mistakes: ["Hips too high or sagging", "Holding the breath"],
     anim: {
@@ -342,7 +385,11 @@ export const CORE: Exercise[] = [
     kind: "time",
     reps: [20, 40],
     perSide: true,
-    steps: ["Lie on your side, forearm under the shoulder, feet stacked.", "Lift the hips until the body is a straight line.", "Reach the top arm to the ceiling and back while holding."],
+    steps: [
+      "Lie on your side, forearm under the shoulder, feet stacked.",
+      "Lift the hips until the body is a straight line.",
+      "Reach the top arm to the ceiling and back while holding.",
+    ],
     cues: ["Hips forward and high", "Bottom shoulder pushes away"],
     mistakes: ["Hips sagging", "Rolling forward"],
     anim: {
@@ -367,7 +414,11 @@ export const CORE: Exercise[] = [
     level: 2,
     kind: "time",
     reps: [20, 40],
-    steps: ["Lie on your back and press the lower back into the floor.", "Lift arms overhead and legs straight a few centimetres up.", "Hold the banana shape and breathe."],
+    steps: [
+      "Lie on your back and press the lower back into the floor.",
+      "Lift arms overhead and legs straight a few centimetres up.",
+      "Hold the banana shape and breathe.",
+    ],
     cues: ["Lower back never lifts", "Bend the knees to make it easier"],
     mistakes: ["Arching off the floor", "Holding the breath"],
     anim: {
@@ -389,7 +440,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "warmup", "finisher"],
     reps: [8, 12],
     perSide: true,
-    steps: ["Lie on your back, arms up, knees bent at 90° over the hips.", "Lower one arm overhead and the opposite leg toward the floor.", "Return and switch sides."],
+    steps: [
+      "Lie on your back, arms up, knees bent at 90° over the hips.",
+      "Lower one arm overhead and the opposite leg toward the floor.",
+      "Return and switch sides.",
+    ],
     cues: ["Exhale as you reach", "Lower back stays pressed down"],
     mistakes: ["Arching the back", "Moving too fast"],
     anim: {
@@ -412,7 +467,11 @@ export const CORE: Exercise[] = [
     roles: ["warmup", "core", "cooldown"],
     reps: [8, 12],
     perSide: true,
-    steps: ["Start on hands and knees with a flat back.", "Reach one arm forward and the opposite leg back until both are level.", "Pause, return, and switch sides."],
+    steps: [
+      "Start on hands and knees with a flat back.",
+      "Reach one arm forward and the opposite leg back until both are level.",
+      "Pause, return, and switch sides.",
+    ],
     cues: ["Imagine a glass of water on your back", "Reach long, not high"],
     mistakes: ["Hips rotating open", "Arching the back"],
     anim: {
@@ -435,7 +494,11 @@ export const CORE: Exercise[] = [
     roles: ["core", "finisher", "warmup"],
     reps: [10, 20],
     perSide: true,
-    steps: ["Start in a push-up plank, feet a little wider than hips.", "Lift one hand and tap the opposite shoulder.", "Place it back and alternate, keeping the hips still."],
+    steps: [
+      "Start in a push-up plank, feet a little wider than hips.",
+      "Lift one hand and tap the opposite shoulder.",
+      "Place it back and alternate, keeping the hips still.",
+    ],
     cues: ["Squeeze glutes to stop the rock", "Slow is harder"],
     mistakes: ["Hips swaying side to side", "Feet too close together"],
     anim: {
@@ -460,7 +523,11 @@ export const CORE: Exercise[] = [
     reps: [10, 16],
     perSide: true,
     load: [10, 15, 25],
-    steps: ["Sit with knees bent and lean back to about 45°, holding the dumbbell.", "Rotate your torso to bring the dumbbell beside one hip.", "Rotate through to the other side."],
+    steps: [
+      "Sit with knees bent and lean back to about 45°, holding the dumbbell.",
+      "Rotate your torso to bring the dumbbell beside one hip.",
+      "Rotate through to the other side.",
+    ],
     cues: ["Rotate the ribs, not just the arms", "Lift the feet to make it harder"],
     mistakes: ["Rounding the back", "Only moving the arms"],
     anim: {
@@ -487,7 +554,11 @@ export const CORE: Exercise[] = [
     reps: [10, 12],
     perSide: true,
     load: [10, 15, 25],
-    steps: ["Hold the dumbbell with both hands above one shoulder.", "Rotate and chop it diagonally down toward the opposite knee.", "Reverse the path under control."],
+    steps: [
+      "Hold the dumbbell with both hands above one shoulder.",
+      "Rotate and chop it diagonally down toward the opposite knee.",
+      "Reverse the path under control.",
+    ],
     cues: ["Pivot the back foot", "Power from the hips and core"],
     mistakes: ["Bending the arms", "Rounding the back at the bottom"],
     anim: {
@@ -576,4 +647,3 @@ export const CORE: Exercise[] = [
     },
   }),
 ];
-

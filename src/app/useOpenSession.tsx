@@ -15,7 +15,8 @@ export function useOpenSession(): { open: (s: ActiveSession) => void; dialog: Re
   const open = (s: ActiveSession) => {
     const current = getState().active;
     const sameDay = !!current && new Date(current.createdAt).toDateString() === new Date().toDateString();
-    const same = !!current && current.templateId === s.templateId && current.source === s.source && current.length === s.length && (sameDay || isInProgress(current));
+    const same =
+      !!current && current.templateId === s.templateId && current.source === s.source && current.length === s.length && (sameDay || isInProgress(current));
     if (same) nav("/session");
     else if (isInProgress(current)) setPending(s);
     else go(s);
@@ -24,8 +25,8 @@ export function useOpenSession(): { open: (s: ActiveSession) => void; dialog: Re
   const dialog = (
     <Sheet open={!!pending} onClose={() => setPending(null)} title="Workout in progress">
       <p className="muted" style={{ marginBottom: 18 }}>
-        You're partway through <strong style={{ color: "var(--text)" }}>{current?.title}</strong> ({current?.items.filter((i) => i.done).length}/{current?.items.length} done). Start{" "}
-        <strong style={{ color: "var(--text)" }}>{pending?.title}</strong> instead?
+        You're partway through <strong style={{ color: "var(--text)" }}>{current?.title}</strong> ({current?.items.filter((i) => i.done).length}/
+        {current?.items.length} done). Start <strong style={{ color: "var(--text)" }}>{pending?.title}</strong> instead?
       </p>
       <div style={{ display: "grid", gap: 10 }}>
         <button

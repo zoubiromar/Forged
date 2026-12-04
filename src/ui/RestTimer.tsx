@@ -36,14 +36,37 @@ export function useCountdown(end: number, onDone: () => void) {
   return left;
 }
 
-
-function RestTimer({ end, total, onDone, onAdd, nextThumb, to, raised }: { end: number; total: number; onDone: () => void; onAdd: (s: number) => void; nextThumb: string; to?: string; raised: boolean }) {
+function RestTimer({
+  end,
+  total,
+  onDone,
+  onAdd,
+  nextThumb,
+  to,
+  raised,
+}: {
+  end: number;
+  total: number;
+  onDone: () => void;
+  onAdd: (s: number) => void;
+  nextThumb: string;
+  to?: string;
+  raised: boolean;
+}) {
   const left = useCountdown(end, () => {
     sound.go();
     onDone();
   });
   return (
-    <motion.div className={`timer-sheet ${raised ? "timer-sheet--raised" : ""}`} role="timer" aria-label="Rest timer" initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 120, opacity: 0 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
+    <motion.div
+      className={`timer-sheet ${raised ? "timer-sheet--raised" : ""}`}
+      role="timer"
+      aria-label="Rest timer"
+      initial={{ y: 120, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={{ y: 120, opacity: 0 }}
+      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+    >
       <ProgressRing value={left / total} size={76} stroke={6}>
         <span className="display timer-num">{clock(left)}</span>
       </ProgressRing>

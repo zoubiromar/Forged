@@ -70,7 +70,10 @@ function WorkoutList() {
   const [q, setQ] = useState("");
   const meta = useTemplateMeta();
   const { open, dialog } = useOpenSession();
-  const list = ALL_TEMPLATES.filter((t) => (cat === "all" || t.category === cat) && (!q || `${t.name} ${t.tagline} ${t.description} ${t.tags.join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+  const list = ALL_TEMPLATES.filter(
+    (t) =>
+      (cat === "all" || t.category === cat) && (!q || `${t.name} ${t.tagline} ${t.description} ${t.tags.join(" ")}`.toLowerCase().includes(q.toLowerCase())),
+  );
   return (
     <>
       <div className="lib-search">
@@ -110,7 +113,11 @@ function WorkoutList() {
                       ))}
                     </span>
                     <span className="wrow-eq">
-                      {m.equipment.length === 0 ? <EquipmentGlyph id="bodyweight" size={16} /> : m.equipment.map((e) => <EquipmentGlyph key={e} id={e} size={16} />)}
+                      {m.equipment.length === 0 ? (
+                        <EquipmentGlyph id="bodyweight" size={16} />
+                      ) : (
+                        m.equipment.map((e) => <EquipmentGlyph key={e} id={e} size={16} />)
+                      )}
                     </span>
                   </div>
                 </div>
@@ -158,7 +165,15 @@ function ExerciseBrowser() {
         {(["all", "bodyweight", ...ALL_EQUIPMENT] as const).map((k) => (
           <button key={k} className={`chip ${eq === k ? "chip--accent" : ""}`} onClick={() => setEq(k)}>
             {k !== "all" && <EquipmentGlyph id={k} size={14} />}
-            {k === "all" ? "Any gear" : k === "bodyweight" ? "Bodyweight" : k === "miniband" ? "Mini bands" : k === "hipband" ? "Hip bands" : k[0].toUpperCase() + k.slice(1)}
+            {k === "all"
+              ? "Any gear"
+              : k === "bodyweight"
+                ? "Bodyweight"
+                : k === "miniband"
+                  ? "Mini bands"
+                  : k === "hipband"
+                    ? "Hip bands"
+                    : k[0].toUpperCase() + k.slice(1)}
           </button>
         ))}
       </div>

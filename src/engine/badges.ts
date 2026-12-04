@@ -12,7 +12,9 @@ export interface Badge {
   progress: (logs: WorkoutLog[], settings: Settings) => [number, number];
 }
 
-const count = (target: number) => (logs: WorkoutLog[]): [number, number] => [logs.length, target];
+const count =
+  (target: number) =>
+  (logs: WorkoutLog[]): [number, number] => [logs.length, target];
 
 function bestSetReps(logs: WorkoutLog[], match: (id: string) => boolean): number {
   let best = 0;
@@ -28,7 +30,10 @@ function longestWeekStreak(logs: WorkoutLog[], settings: Settings): number {
     if (!weeks.has(wk)) weeks.set(wk, new Set());
     weeks.get(wk)!.add(l.date);
   }
-  const hit = [...weeks.entries()].filter(([, days]) => days.size >= settings.weeklyGoal).map(([wk]) => wk).sort();
+  const hit = [...weeks.entries()]
+    .filter(([, days]) => days.size >= settings.weeklyGoal)
+    .map(([wk]) => wk)
+    .sort();
   let best = 0;
   let run = 0;
   let prev: string | null = null;
@@ -106,7 +111,13 @@ export const BADGES: Badge[] = [
       return [hit ? 1 : 0, 1];
     },
   },
-  { id: "recovery", name: "Smart Recovery", desc: "Complete a recovery or mobility session.", icon: "heart", progress: (l) => [l.some((x) => x.templateId === "recovery" || x.templateId === "mobility") ? 1 : 0, 1] },
+  {
+    id: "recovery",
+    name: "Smart Recovery",
+    desc: "Complete a recovery or mobility session.",
+    icon: "heart",
+    progress: (l) => [l.some((x) => x.templateId === "recovery" || x.templateId === "mobility") ? 1 : 0, 1],
+  },
 ];
 
 export function earnedBadges(logs: WorkoutLog[], settings: Settings): Set<string> {

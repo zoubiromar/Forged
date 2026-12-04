@@ -63,8 +63,18 @@ export function SummaryPage() {
     <div className="page summary">
       {fresh && <Confetti />}
       <TopBar title="Summary" back="/" />
-      <motion.section className="win" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 18 }}>
-        <motion.div className="win-trophy" initial={{ rotate: -20, scale: 0.4 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 220, damping: 12, delay: 0.1 }}>
+      <motion.section
+        className="win"
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 160, damping: 18 }}
+      >
+        <motion.div
+          className="win-trophy"
+          initial={{ rotate: -20, scale: 0.4 }}
+          animate={{ rotate: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 220, damping: 12, delay: 0.1 }}
+        >
           <Icon name="trophy" size={40} />
         </motion.div>
         <div className="eyebrow">
@@ -130,8 +140,19 @@ export function SummaryPage() {
       {unlocked.length > 0 && (
         <section className="unlocks">
           {unlocked.map((b, i) => (
-            <motion.div key={b.id} className="unlock" initial={{ opacity: 0, y: 18, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.45 + i * 0.14, type: "spring", stiffness: 200, damping: 18 }}>
-              <motion.span className="unlock-medal" initial={{ rotateY: 200, scale: 0.6 }} animate={{ rotateY: 0, scale: 1 }} transition={{ delay: 0.55 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div
+              key={b.id}
+              className="unlock"
+              initial={{ opacity: 0, y: 18, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.45 + i * 0.14, type: "spring", stiffness: 200, damping: 18 }}
+            >
+              <motion.span
+                className="unlock-medal"
+                initial={{ rotateY: 200, scale: 0.6 }}
+                animate={{ rotateY: 0, scale: 1 }}
+                transition={{ delay: 0.55 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <Medal icon={b.icon} earned size={58} />
               </motion.span>
               <div className="unlock-text">

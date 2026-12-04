@@ -193,10 +193,7 @@ export const PUSH: Exercise[] = [
     mistakes: ["Bending the elbows into a triceps extension", "Flaring the ribcage"],
     anim: {
       props: [bench(0), db("both", "side", { angle: -90, offset: [-12, 0] })],
-      frames: [
-        pose({ ...flat, aN: FK(8, 2), aF: FK(8, 2), ...flatLegs }),
-        pose({ ...flat, aN: FK(-84, -94), aF: FK(-84, -94), ...flatLegs }),
-      ],
+      frames: [pose({ ...flat, aN: FK(8, 2), aF: FK(8, 2), ...flatLegs }), pose({ ...flat, aN: FK(-84, -94), aF: FK(-84, -94), ...flatLegs })],
       seq: SEQ.press(1.7, 1.1),
       trace: "gripN",
     },
@@ -218,10 +215,7 @@ export const PUSH: Exercise[] = [
     cues: ["Squeeze glutes, brace abs", "Elbows 45° — make an arrow, not a T", "Chest leads, hips follow"],
     mistakes: ["Hips sagging", "Head poking forward", "Half reps"],
     anim: {
-      frames: [
-        pose({ ...plank(19.3), ...palms(), ...toes() }),
-        pose({ ...plank(5.2), ...palms(), ...toes() }),
-      ],
+      frames: [pose({ ...plank(19.3), ...palms(), ...toes() }), pose({ ...plank(5.2), ...palms(), ...toes() })],
       seq: SEQ.press(1.2, 0.8),
       trace: "neck",
     },
@@ -247,10 +241,7 @@ export const PUSH: Exercise[] = [
     mistakes: ["Dropping too fast into the stretch", "Elbows flaring wide"],
     anim: {
       props: [tower(122, { dir: -1 })],
-      frames: [
-        pose({ ...plank(22.9), ...palms(56, 13), ...toes() }),
-        pose({ ...plank(3.2), ...palms(56, 13), ...toes() }),
-      ],
+      frames: [pose({ ...plank(22.9), ...palms(56, 13), ...toes() }), pose({ ...plank(3.2), ...palms(56, 13), ...toes() })],
       seq: SEQ.press(1.5, 0.9),
       trace: "neck",
     },
@@ -264,7 +255,11 @@ export const PUSH: Exercise[] = [
     pattern: "h-push",
     roles: ["main", "secondary", "accessory", "finisher", "warmup"],
     reps: [10, 20],
-    steps: ["Kneel and walk your hands forward until hips, shoulders and knees line up.", "Lower your chest to the floor between your hands.", "Press back up, keeping the straight line."],
+    steps: [
+      "Kneel and walk your hands forward until hips, shoulders and knees line up.",
+      "Lower your chest to the floor between your hands.",
+      "Press back up, keeping the straight line.",
+    ],
     cues: ["Hips forward — no bum in the air", "Elbows tucked to 45°"],
     mistakes: ["Bending at the hips", "Only moving the head"],
     anim: {
@@ -287,7 +282,11 @@ export const PUSH: Exercise[] = [
     roles: ["secondary", "accessory", "finisher", "warmup"],
     reps: [12, 20],
     setup: "Back pad flat. Hands on the end of the pad, not the very edge.",
-    steps: ["Hands on the bench, walk the feet back until the body is straight.", "Lower your chest to the pad.", "Press away and squeeze the chest at the top."],
+    steps: [
+      "Hands on the bench, walk the feet back until the body is straight.",
+      "Lower your chest to the pad.",
+      "Press away and squeeze the chest at the top.",
+    ],
     cues: ["Lower chest touches first", "Full lockout every rep"],
     mistakes: ["Hips piking up", "Hands too far forward"],
     anim: {
@@ -312,7 +311,11 @@ export const PUSH: Exercise[] = [
     level: 2,
     reps: [8, 15],
     setup: "Toes on the seat end of the flat bench, hands on the floor.",
-    steps: ["Put your toes on the bench and walk your hands out under your shoulders.", "Lower your face toward the floor between your hands.", "Press back up keeping your hips in line."],
+    steps: [
+      "Put your toes on the bench and walk your hands out under your shoulders.",
+      "Lower your face toward the floor between your hands.",
+      "Press back up keeping your hips in line.",
+    ],
     cues: ["Brace hard — hips want to sag", "Look slightly ahead of your hands"],
     mistakes: ["Piking the hips", "Dropping the head"],
     anim: {
@@ -334,7 +337,11 @@ export const PUSH: Exercise[] = [
     pattern: "h-push",
     roles: ["secondary", "accessory", "finisher"],
     reps: [10, 18],
-    steps: ["Set your hands a hand-width wider than shoulders.", "Lower with control until your chest is near the floor.", "Press up and squeeze your pecs together."],
+    steps: [
+      "Set your hands a hand-width wider than shoulders.",
+      "Lower with control until your chest is near the floor.",
+      "Press up and squeeze your pecs together.",
+    ],
     cues: ["Think 'bend the floor' between your hands", "Keep elbows below shoulder height"],
     mistakes: ["Going so wide the shoulders hurt", "Losing the plank"],
     anim: {
@@ -360,10 +367,7 @@ export const PUSH: Exercise[] = [
     cues: ["Elbows back, not out", "Lockout = triceps squeeze"],
     mistakes: ["Elbows flaring", "Shrugging into the ears"],
     anim: {
-      frames: [
-        pose({ ...plank(19.5), ...palms(50, 4, [-1, 0.2]), ...toes() }),
-        pose({ ...plank(6.2), ...palms(50, 4, [-1, 0.2]), ...toes() }),
-      ],
+      frames: [pose({ ...plank(19.5), ...palms(50, 4, [-1, 0.2]), ...toes() }), pose({ ...plank(6.2), ...palms(50, 4, [-1, 0.2]), ...toes() })],
       seq: SEQ.press(1.2, 0.8),
       trace: "neck",
     },
@@ -401,7 +405,11 @@ export const PUSH: Exercise[] = [
     roles: ["secondary", "accessory", "finisher"],
     level: 2,
     reps: [6, 12],
-    steps: ["Start in a pike with hips high and arms straight.", "Bend the elbows and swoop your chest forward just above the floor.", "Straighten your arms into a cobra, then reverse the path."],
+    steps: [
+      "Start in a pike with hips high and arms straight.",
+      "Bend the elbows and swoop your chest forward just above the floor.",
+      "Straighten your arms into a cobra, then reverse the path.",
+    ],
     cues: ["Chest skims the floor like a plane landing", "Move smoothly, no collapse"],
     mistakes: ["Dropping the hips first", "Rushing the bottom"],
     anim: {
@@ -426,7 +434,11 @@ export const PUSH: Exercise[] = [
     level: 2,
     reps: [6, 12],
     setup: "Grip the dip handles. Arm pads set to their middle width.",
-    steps: ["Press up to straight arms, knees bent, feet crossed behind you.", "Lean forward and lower until your shoulders dip just below your elbows.", "Drive back up to a lockout."],
+    steps: [
+      "Press up to straight arms, knees bent, feet crossed behind you.",
+      "Lean forward and lower until your shoulders dip just below your elbows.",
+      "Drive back up to a lockout.",
+    ],
     cues: ["Chest over hands", "Shoulders away from your ears", "Control the bottom"],
     mistakes: ["Going too deep too soon", "Shrugging at the bottom"],
     anim: {
@@ -450,7 +462,11 @@ export const PUSH: Exercise[] = [
     roles: ["main", "secondary", "accessory"],
     reps: [4, 8],
     setup: "Use the tower base or a sturdy step to jump to the top position.",
-    steps: ["Jump or step up to straight arms on the dip handles.", "Lower as slowly as you can — aim for four seconds.", "Put your feet down at the bottom and reset."],
+    steps: [
+      "Jump or step up to straight arms on the dip handles.",
+      "Lower as slowly as you can — aim for four seconds.",
+      "Put your feet down at the bottom and reset.",
+    ],
     cues: ["Fight gravity the whole way", "Stay tall through the shoulders"],
     mistakes: ["Dropping the last half", "Rushing reps"],
     anim: {
@@ -475,7 +491,11 @@ export const PUSH: Exercise[] = [
     level: 2,
     reps: [6, 12],
     setup: "Grip the dip handles. Keep the body as upright as possible.",
-    steps: ["Support yourself on straight arms with the torso vertical.", "Bend the elbows straight back until they reach about 90°.", "Press to a hard lockout."],
+    steps: [
+      "Support yourself on straight arms with the torso vertical.",
+      "Bend the elbows straight back until they reach about 90°.",
+      "Press to a hard lockout.",
+    ],
     cues: ["Elbows point straight behind you", "Torso tall, chin neutral"],
     mistakes: ["Leaning forward (turns it into a chest dip)", "Partial lockouts"],
     anim: {
@@ -499,7 +519,11 @@ export const PUSH: Exercise[] = [
     roles: ["accessory", "finisher", "secondary"],
     reps: [10, 20],
     setup: "Back pad flat. Hands on the seat end, fingers forward.",
-    steps: ["Sit on the edge, hands beside your hips, and slide your butt off.", "Bend the elbows straight back and lower until they hit 90°.", "Press back up through the heels of your hands."],
+    steps: [
+      "Sit on the edge, hands beside your hips, and slide your butt off.",
+      "Bend the elbows straight back and lower until they hit 90°.",
+      "Press back up through the heels of your hands.",
+    ],
     cues: ["Back close to the bench", "Shoulders down and back"],
     mistakes: ["Dropping too low and straining the shoulders", "Elbows flaring sideways"],
     anim: {
@@ -525,7 +549,11 @@ export const PUSH: Exercise[] = [
     perSide: true,
     setup: "Back pad at its highest (near upright) notch, seat raised one notch.",
     load: [15, 25, 40],
-    steps: ["Sit tall with your back on the pad and the dumbbell at ear height.", "Press up until the arm is straight beside your head.", "Lower under control back to ear height."],
+    steps: [
+      "Sit tall with your back on the pad and the dumbbell at ear height.",
+      "Press up until the arm is straight beside your head.",
+      "Lower under control back to ear height.",
+    ],
     cues: ["Ribs down, back on the pad", "Press slightly in front of your ear", "Exhale on the press"],
     mistakes: ["Arching off the pad", "Shrugging the shoulder up"],
     anim: {
@@ -552,7 +580,11 @@ export const PUSH: Exercise[] = [
     perSide: true,
     setup: "Back pad upright. Start with the dumbbell in front of your chin, palm facing you.",
     load: [15, 20, 35],
-    steps: ["Hold the dumbbell in front of your face with the palm toward you.", "Press up while rotating the palm to face forward.", "Reverse the rotation on the way down."],
+    steps: [
+      "Hold the dumbbell in front of your face with the palm toward you.",
+      "Press up while rotating the palm to face forward.",
+      "Reverse the rotation on the way down.",
+    ],
     cues: ["Elbow sweeps out as you rotate", "Smooth, not jerky"],
     mistakes: ["Rotating only at the top", "Leaning back"],
     anim: {
@@ -578,7 +610,11 @@ export const PUSH: Exercise[] = [
     reps: [6, 10],
     perSide: true,
     load: [20, 35, 50],
-    steps: ["Stand with the dumbbell racked on the shoulder.", "Dip a few inches by bending the knees, torso upright.", "Drive through the legs and punch the dumbbell overhead."],
+    steps: [
+      "Stand with the dumbbell racked on the shoulder.",
+      "Dip a few inches by bending the knees, torso upright.",
+      "Drive through the legs and punch the dumbbell overhead.",
+    ],
     cues: ["Dip straight down, not forward", "Legs start it, arm finishes it"],
     mistakes: ["Dipping too deep", "Pressing before the legs drive"],
     anim: {
@@ -626,7 +662,11 @@ export const PUSH: Exercise[] = [
     level: 3,
     reps: [5, 10],
     setup: "Back pad flat. Feet on the seat end, hands on the floor.",
-    steps: ["Put your feet on the bench and walk your hands back until the hips stack over the shoulders.", "Lower your head toward the floor in front of your hands.", "Press back to straight arms."],
+    steps: [
+      "Put your feet on the bench and walk your hands back until the hips stack over the shoulders.",
+      "Lower your head toward the floor in front of your hands.",
+      "Press back to straight arms.",
+    ],
     cues: ["Stack hips over shoulders", "Tripod: head lands ahead of the hands"],
     mistakes: ["Hands too far from the bench", "Neck craning"],
     anim: {
@@ -651,7 +691,11 @@ export const PUSH: Exercise[] = [
     reps: [12, 15],
     perSide: true,
     load: [10, 12.5, 20],
-    steps: ["Stand tall with the dumbbell at your side, slight bend in the elbow.", "Raise it out to the side until your arm is parallel to the floor.", "Lower slowly over three seconds."],
+    steps: [
+      "Stand tall with the dumbbell at your side, slight bend in the elbow.",
+      "Raise it out to the side until your arm is parallel to the floor.",
+      "Lower slowly over three seconds.",
+    ],
     cues: ["Lead with the elbow", "Pinky slightly up at the top", "No swinging"],
     mistakes: ["Shrugging the weight up", "Going too heavy and using momentum"],
     anim: {
@@ -676,7 +720,11 @@ export const PUSH: Exercise[] = [
     roles: ["isolation", "accessory"],
     reps: [10, 15],
     load: [15, 20, 30],
-    steps: ["Hold the handle with both hands in front of your thighs.", "Raise it with straight arms to eye level.", "Lower under control without leaning back."],
+    steps: [
+      "Hold the handle with both hands in front of your thighs.",
+      "Raise it with straight arms to eye level.",
+      "Lower under control without leaning back.",
+    ],
     cues: ["Ribs down, glutes tight", "Stop at eye level"],
     mistakes: ["Leaning back to swing it", "Shrugging"],
     anim: {
@@ -697,7 +745,11 @@ export const PUSH: Exercise[] = [
     roles: ["accessory", "secondary"],
     reps: [10, 12],
     load: [15, 25, 35],
-    steps: ["Hold the handle with both hands against your thighs.", "Pull it up along your body, driving the elbows high and wide.", "Stop when your elbows reach shoulder height, then lower."],
+    steps: [
+      "Hold the handle with both hands against your thighs.",
+      "Pull it up along your body, driving the elbows high and wide.",
+      "Stop when your elbows reach shoulder height, then lower.",
+    ],
     cues: ["Elbows above the hands", "Stop at shoulder height"],
     mistakes: ["Pulling too high and pinching the shoulders", "Using the lower back"],
     anim: {
@@ -723,7 +775,11 @@ export const PUSH: Exercise[] = [
     reps: [12, 20],
     band: { type: "mini", level: 1 },
     setup: "Loop a Light or Medium mini band around both wrists.",
-    steps: ["Elbows tucked at your sides, bent to 90°, forearms pointing forward.", "Rotate the forearms outward, stretching the band.", "Return slowly without letting the elbows drift."],
+    steps: [
+      "Elbows tucked at your sides, bent to 90°, forearms pointing forward.",
+      "Rotate the forearms outward, stretching the band.",
+      "Return slowly without letting the elbows drift.",
+    ],
     cues: ["Elbows glued to your ribs", "Squeeze between the shoulder blades"],
     mistakes: ["Elbows leaving the sides", "Using too heavy a band"],
     anim: {
@@ -749,7 +805,11 @@ export const PUSH: Exercise[] = [
     reps: [10, 15],
     setup: "Sit on the seat end of the flat bench. Cup the top plate with both palms.",
     load: [20, 30, 45],
-    steps: ["Press the dumbbell overhead with both hands.", "Keeping elbows pointed up, lower it behind your head.", "Extend back to straight arms and squeeze."],
+    steps: [
+      "Press the dumbbell overhead with both hands.",
+      "Keeping elbows pointed up, lower it behind your head.",
+      "Extend back to straight arms and squeeze.",
+    ],
     cues: ["Elbows point at the ceiling", "Ribs down — no arching"],
     mistakes: ["Elbows flaring wide", "Leaning back"],
     anim: {
@@ -773,15 +833,16 @@ export const PUSH: Exercise[] = [
     reps: [10, 15],
     setup: "Back pad flat. Grip the handle with both hands, thumbs wrapped.",
     load: [15, 25, 40],
-    steps: ["Lie flat with arms extended over your shoulders.", "Bend only at the elbows to lower the dumbbell just past your forehead.", "Extend back up and lock out."],
+    steps: [
+      "Lie flat with arms extended over your shoulders.",
+      "Bend only at the elbows to lower the dumbbell just past your forehead.",
+      "Extend back up and lock out.",
+    ],
     cues: ["Upper arms tilted slightly back", "Elbows stay narrow"],
     mistakes: ["Moving the upper arms", "Flaring the elbows"],
     anim: {
       props: [bench(0), db("both")],
-      frames: [
-        pose({ ...flat, aN: FK(-10, -8), aF: FK(-10, -8), ...flatLegs }),
-        pose({ ...flat, aN: FK(-14, -132), aF: FK(-14, -132), ...flatLegs }),
-      ],
+      frames: [pose({ ...flat, aN: FK(-10, -8), aF: FK(-10, -8), ...flatLegs }), pose({ ...flat, aN: FK(-14, -132), aF: FK(-14, -132), ...flatLegs })],
       seq: SEQ.press(1.5, 0.9),
       trace: "gripN",
     },
@@ -799,7 +860,11 @@ export const PUSH: Exercise[] = [
     perSide: true,
     setup: "Back pad flat. Same knee-and-hand support as a one-arm row.",
     load: [10, 15, 25],
-    steps: ["Brace on the bench, upper arm parallel to your torso.", "Extend the forearm back until the arm is straight.", "Hold the squeeze for a beat, then return."],
+    steps: [
+      "Brace on the bench, upper arm parallel to your torso.",
+      "Extend the forearm back until the arm is straight.",
+      "Hold the squeeze for a beat, then return.",
+    ],
     cues: ["Upper arm never moves", "Pause at lockout"],
     mistakes: ["Swinging the weight", "Dropping the elbow"],
     anim: {
@@ -849,7 +914,11 @@ export const PUSH: Exercise[] = [
     perSide: true,
     band: { type: "mini", level: 3 },
     setup: "Use a Heavy or X-Heavy mini band.",
-    steps: ["Hold one end of the band at your chest with your free hand.", "With the working hand, press the other end straight down to your thigh.", "Return slowly to the chest."],
+    steps: [
+      "Hold one end of the band at your chest with your free hand.",
+      "With the working hand, press the other end straight down to your thigh.",
+      "Return slowly to the chest.",
+    ],
     cues: ["Elbow pinned to your side", "Squeeze at the bottom"],
     mistakes: ["Letting the anchor hand drift", "Swinging the elbow"],
     anim: {

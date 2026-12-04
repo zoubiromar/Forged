@@ -10,7 +10,17 @@ export const EQUIPMENT_INFO: Record<EquipmentId, { name: string; short: string; 
 
 /** Tiny drawn equipment glyphs that echo the in-scene props. */
 export function EquipmentGlyph({ id, size = 18 }: { id: EquipmentId | "bodyweight"; size?: number }) {
-  const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
   switch (id) {
     case "bench":
       return (
@@ -64,7 +74,10 @@ export const FABRIC_BAND_LEVELS = ["Light", "Medium", "Heavy"];
 export function BandDots({ type, level }: { type: "mini" | "fabric"; level: number }) {
   const total = type === "mini" ? 5 : 3;
   return (
-    <span className="band-dots" title={`${type === "mini" ? MINI_BAND_LEVELS[level - 1] : FABRIC_BAND_LEVELS[level - 1]} ${type === "mini" ? "mini loop" : "hip band"}`}>
+    <span
+      className="band-dots"
+      title={`${type === "mini" ? MINI_BAND_LEVELS[level - 1] : FABRIC_BAND_LEVELS[level - 1]} ${type === "mini" ? "mini loop" : "hip band"}`}
+    >
       {Array.from({ length: total }, (_, i) => (
         <i key={i} className={i < level ? "on" : ""} />
       ))}

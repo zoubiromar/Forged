@@ -122,7 +122,10 @@ export function SessionPage() {
     nav("/");
   };
 
-  const phases = PHASES.map((p) => ({ ...p, items: session.items.map((it, index) => ({ it, index })).filter(({ it }) => p.roles.includes(it.slot.role)) })).filter((p) => p.items.length > 0);
+  const phases = PHASES.map((p) => ({
+    ...p,
+    items: session.items.map((it, index) => ({ it, index })).filter(({ it }) => p.roles.includes(it.slot.role)),
+  })).filter((p) => p.items.length > 0);
 
   return (
     <div className="page session">
@@ -250,7 +253,9 @@ export function SessionPage() {
 
       <Sheet open={ending} onClose={() => setEnding(false)} title={done > 0 ? "End workout early?" : "Workout options"}>
         <p className="muted" style={{ marginBottom: 18 }}>
-          {done > 0 ? `You've completed ${done} of ${total} exercises. Log what you did, or discard the session.` : "Nothing is checked yet. You can discard this workout and pick another."}
+          {done > 0
+            ? `You've completed ${done} of ${total} exercises. Log what you did, or discard the session.`
+            : "Nothing is checked yet. You can discard this workout and pick another."}
         </p>
         <div style={{ display: "grid", gap: 10 }}>
           {done > 0 && (
@@ -307,7 +312,9 @@ function ExerciseRow({
   const gi = group ? groupItems.findIndex((i) => i.key === item.key) : -1;
   const logged = item.sets.length;
   return (
-    <li className={`xrow ${item.done ? "is-done" : ""} ${group ? "is-grouped" : ""} ${gi === 0 ? "g-first" : ""} ${group && gi === groupItems.length - 1 ? "g-last" : ""}`}>
+    <li
+      className={`xrow ${item.done ? "is-done" : ""} ${group ? "is-grouped" : ""} ${gi === 0 ? "g-first" : ""} ${group && gi === groupItems.length - 1 ? "g-last" : ""}`}
+    >
       <div className="xrow-node">
         {group ? (
           <span className="node node--group">

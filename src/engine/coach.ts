@@ -127,16 +127,13 @@ export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleSt
         .slice(0, 3);
       if (resting.length > 0) {
         const lowest = resting[0];
-        reasons.push(`${joinNames(resting.map((g) => GROUPS[g.id].name))} still recovering (${pct(lowest.readiness)}) — resting ${resting.length > 1 ? "them" : "it"} today.`);
+        reasons.push(
+          `${joinNames(resting.map((g) => GROUPS[g.id].name))} still recovering (${pct(lowest.readiness)}) — resting ${resting.length > 1 ? "them" : "it"} today.`,
+        );
       }
     }
     r.reasons = reasons;
-    r.headline =
-      r.template.id === "recovery"
-        ? "Recovery day"
-        : fresh
-          ? "Day one"
-          : `${pct(r.readiness)} ready`;
+    r.headline = r.template.id === "recovery" ? "Recovery day" : fresh ? "Day one" : `${pct(r.readiness)} ready`;
   }
   return recs;
 }

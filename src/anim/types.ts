@@ -44,9 +44,7 @@ export interface Pose {
 
 export type Ease = "inOut" | "in" | "out" | "linear" | "snap" | "spring";
 
-export type Step =
-  | { to: number; dur: number; ease?: Ease; effort?: boolean }
-  | { hold: number };
+export type Step = { to: number; dur: number; ease?: Ease; effort?: boolean } | { hold: number };
 
 export type JointName =
   | "hip"

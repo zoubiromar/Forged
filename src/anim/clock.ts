@@ -29,5 +29,4 @@ export function frozenPhase(): number | null {
   return Number.isFinite(v) ? v : null;
 }
 
-export const prefersReducedMotion = (): boolean =>
-  typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+export const prefersReducedMotion = (): boolean => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

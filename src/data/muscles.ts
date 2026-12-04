@@ -19,17 +19,7 @@ export type MuscleId =
   | "abductors"
   | "calves";
 
-export type GroupId =
-  | "chest"
-  | "back"
-  | "shoulders"
-  | "biceps"
-  | "triceps"
-  | "core"
-  | "quads"
-  | "hamstrings"
-  | "glutes"
-  | "calves";
+export type GroupId = "chest" | "back" | "shoulders" | "biceps" | "triceps" | "core" | "quads" | "hamstrings" | "glutes" | "calves";
 
 export interface MuscleInfo {
   id: MuscleId;
@@ -80,7 +70,14 @@ export interface GroupInfo {
 export const GROUPS: Record<GroupId, GroupInfo> = {
   chest: { id: "chest", name: "Chest", short: "Chest", muscles: ["chest"], major: ["chest"], plural: false },
   back: { id: "back", name: "Back", short: "Back", muscles: ["lats", "upperBack", "traps", "lowerBack"], major: ["lats", "upperBack"], plural: false },
-  shoulders: { id: "shoulders", name: "Shoulders", short: "Delts", muscles: ["frontDelts", "sideDelts", "rearDelts"], major: ["sideDelts", "rearDelts", "frontDelts"], plural: true },
+  shoulders: {
+    id: "shoulders",
+    name: "Shoulders",
+    short: "Delts",
+    muscles: ["frontDelts", "sideDelts", "rearDelts"],
+    major: ["sideDelts", "rearDelts", "frontDelts"],
+    plural: true,
+  },
   biceps: { id: "biceps", name: "Biceps", short: "Bis", muscles: ["biceps", "forearms"], major: ["biceps"], plural: true },
   triceps: { id: "triceps", name: "Triceps", short: "Tris", muscles: ["triceps"], major: ["triceps"], plural: true },
   core: { id: "core", name: "Core", short: "Core", muscles: ["abs", "obliques"], major: ["abs"], plural: false },

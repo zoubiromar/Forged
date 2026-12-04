@@ -125,8 +125,11 @@
 }
 
 .cell.is-on {
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--accent-hi) calc(var(--int) * 100%), var(--surface-2)), color-mix(in srgb, var(--accent-lo) calc(var(--int) * 100%), var(--surface-2)));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent-hi) calc(var(--int) * 100%), var(--surface-2)),
+    color-mix(in srgb, var(--accent-lo) calc(var(--int) * 100%), var(--surface-2))
+  );
   box-shadow: 0 8px 22px -12px var(--glow);
 }
 

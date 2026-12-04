@@ -32,7 +32,14 @@ export function Onboarding() {
           </button>
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={step} className="onb-step" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.25 }}>
+          <motion.div
+            key={step}
+            className="onb-step"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -30 }}
+            transition={{ duration: 0.25 }}
+          >
             {step === 0 && (
               <>
                 <div className="onb-hero">
@@ -43,11 +50,18 @@ export function Onboarding() {
                 </div>
                 <h1 className="display onb-title">Your home gym, coached.</h1>
                 <p className="onb-text">
-                  {EXERCISES.length} animated exercises built only for your bench, dumbbell, power tower and bands — and a coach that reads your recovery every day.
+                  {EXERCISES.length} animated exercises built only for your bench, dumbbell, power tower and bands — and a coach that reads your recovery every
+                  day.
                 </p>
                 <label className="onb-field">
                   <span>What should the coach call you?</span>
-                  <input autoFocus value={settings.name} placeholder="Your name" onChange={(e) => actions.updateSettings({ name: e.target.value.slice(0, 24) })} onKeyDown={(e) => e.key === "Enter" && next()} />
+                  <input
+                    autoFocus
+                    value={settings.name}
+                    placeholder="Your name"
+                    onChange={(e) => actions.updateSettings({ name: e.target.value.slice(0, 24) })}
+                    onKeyDown={(e) => e.key === "Enter" && next()}
+                  />
                 </label>
               </>
             )}

@@ -74,7 +74,11 @@ export function HomePage() {
         <motion.button className="resume" onClick={() => nav("/session")} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
           <span className="resume-pulse" />
           <span className="resume-text">
-            <span className="eyebrow">{active.startedAt && Date.now() - active.startedAt > 12 * 3600 * 1000 ? `Unfinished · started ${relativeDay(new Date(), new Date(active.startedAt))}` : "In progress"}</span>
+            <span className="eyebrow">
+              {active.startedAt && Date.now() - active.startedAt > 12 * 3600 * 1000
+                ? `Unfinished · started ${relativeDay(new Date(), new Date(active.startedAt))}`
+                : "In progress"}
+            </span>
             <strong>{active.title}</strong>
           </span>
           <span className="resume-count display">

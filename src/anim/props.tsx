@@ -141,12 +141,7 @@ function TowerFront({ spec }: { spec: Extract<PropSpec, { kind: "tower" }> }) {
           <rect className="p-cap" x={x + s * w - 11} y={-3} width={22} height={4} rx={1.5} />
           <rect className="p-frame" x={x + s * w - 10} y={-6} width={20} height={6} rx={2} />
           <rect className="p-frame" x={x + s * w - 3.2} y={-(bar + 7)} width={6.4} height={bar + 1} />
-          <path
-            className="p-frame-line"
-            d={`M${S([x + s * w, 28])}Q${S([x + s * (w - 14), 14])} ${S([x + s * (w - 14), 6])}`}
-            strokeWidth={4}
-            fill="none"
-          />
+          <path className="p-frame-line" d={`M${S([x + s * w, 28])}Q${S([x + s * (w - 14), 14])} ${S([x + s * (w - 14), 6])}`} strokeWidth={4} fill="none" />
           <rect className="p-trimfill" x={x + s * (w - 6) - 7} y={-(dip + 9)} width={14} height={6.5} rx={2} />
           <path className="p-frame-line" d={`M${S([x + s * (w - 10), dip - 5])}L${S([x + s * (w - 10), dip + 16])}`} strokeWidth={4} strokeLinecap="round" />
           <path className="p-frame-hi" d={`M${S([x + s * w, bar])}L${S([x + s * (w + 12), bar + 7])}`} strokeWidth={3.6} strokeLinecap="round" />

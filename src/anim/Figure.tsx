@@ -2,20 +2,7 @@ import { memo, useEffect, useId, useMemo, useRef } from "react";
 import { add, angleOf, len, lerpV, mul, norm, rot, solve, sub, transformSkeleton } from "./body";
 import { frozenPhase, prefersReducedMotion, subscribe } from "./clock";
 import { Bench, benchBounds, DumbbellShape, Tower, TowerBar, towerBounds, type Bounds } from "./props";
-import {
-  S,
-  anchorPos,
-  bandPaths,
-  capsule,
-  footPath,
-  headbandPath,
-  highlightGeom,
-  highlightsFor,
-  joint,
-  neckPath,
-  torsoPaths,
-  type Highlight,
-} from "./render";
+import { S, anchorPos, bandPaths, capsule, footPath, headbandPath, highlightGeom, highlightsFor, joint, neckPath, torsoPaths, type Highlight } from "./render";
 import { cycleLength, sample } from "./timeline";
 import type { AnimSpec, Pose, PropSpec, Skeleton, Vec } from "./types";
 import { BODY, RADII } from "./body";
@@ -99,9 +86,7 @@ function staticBounds(props: PropSpec[] | undefined): Bounds | null {
   for (const p of props ?? []) {
     const pb = p.kind === "bench" ? benchBounds(p) : p.kind === "tower" ? towerBounds(p) : null;
     if (!pb) continue;
-    b = b
-      ? { minX: Math.min(b.minX, pb.minX), maxX: Math.max(b.maxX, pb.maxX), minY: Math.min(b.minY, pb.minY), maxY: Math.max(b.maxY, pb.maxY) }
-      : pb;
+    b = b ? { minX: Math.min(b.minX, pb.minX), maxX: Math.max(b.maxX, pb.maxX), minY: Math.min(b.minY, pb.minY), maxY: Math.max(b.maxY, pb.maxY) } : pb;
   }
   return b;
 }
@@ -418,14 +403,7 @@ function FigureImpl({
   const floorY = 0;
 
   return (
-    <svg
-      ref={svgRef}
-      className={`fig fig--${variant} ${className ?? ""}`}
-      viewBox={viewBox}
-      role="img"
-      aria-label={label}
-      preserveAspectRatio="xMidYMid meet"
-    >
+    <svg ref={svgRef} className={`fig fig--${variant} ${className ?? ""}`} viewBox={viewBox} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
       {stage && (
         <defs>
           <radialGradient id={`spot-${uid}`} cx="50%" cy="58%" r="55%">
@@ -448,16 +426,7 @@ function FigureImpl({
           )}
         </defs>
       )}
-      {stage && (
-        <rect
-          x={cam[0] - span / 2}
-          y={-(cam[1] + span / 2)}
-          width={span}
-          height={span}
-          fill={`url(#spot-${uid})`}
-          className="fig-stage"
-        />
-      )}
+      {stage && <rect x={cam[0] - span / 2} y={-(cam[1] + span / 2)} width={span} height={span} fill={`url(#spot-${uid})`} className="fig-stage" />}
       {large && (
         <g className="fig-grid">
           {Array.from({ length: 9 }, (_, i) => {
@@ -469,23 +438,9 @@ function FigureImpl({
       <g transform={mirror}>
         {floor && (
           <>
-            <line
-              className="fig-floor"
-              x1={cam[0] - span}
-              x2={cam[0] + span}
-              y1={floorY}
-              y2={floorY}
-              stroke={`url(#floor-${uid})`}
-            />
+            <line className="fig-floor" x1={cam[0] - span} x2={cam[0] + span} y1={floorY} y2={floorY} stroke={`url(#floor-${uid})`} />
             <ellipse ref={reg("shadow")} className="fig-shadow" cx={0} cy={1.5} rx={30} ry={3.2} />
-            <line
-              ref={reg("floorGlow")}
-              className="fig-floor-glow"
-              x1={cam[0] - span * 0.22}
-              x2={cam[0] + span * 0.22}
-              y1={floorY + 0.4}
-              y2={floorY + 0.4}
-            />
+            <line ref={reg("floorGlow")} className="fig-floor-glow" x1={cam[0] - span * 0.22} x2={cam[0] + span * 0.22} y1={floorY + 0.4} y2={floorY + 0.4} />
           </>
         )}
         {towers.map((p, i) => (p.kind === "tower" ? <Tower key={`t${i}`} spec={p} /> : null))}

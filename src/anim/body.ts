@@ -77,15 +77,7 @@ export function solveTwoBone(root: Vec, target: Vec, l1: number, l2: number, pol
 const ARM_POLE: Vec = [-0.4, -1];
 const LEG_POLE: Vec = [1, 0.15];
 
-function limb(
-  root: Vec,
-  spec: Limb,
-  l1: number,
-  l2: number,
-  defaultPole: Vec,
-  neck: Vec,
-  up: Vec,
-): [Vec, Vec] {
+function limb(root: Vec, spec: Limb, l1: number, l2: number, defaultPole: Vec, neck: Vec, up: Vec): [Vec, Vec] {
   const s1 = spec.len?.[0] ?? 1;
   const s2 = spec.len?.[1] ?? 1;
   if (isIK(spec)) {

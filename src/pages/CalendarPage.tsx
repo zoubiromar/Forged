@@ -71,7 +71,13 @@ export function CalendarPage() {
               <Icon name="back" />
             </button>
             <AnimatePresence mode="wait">
-              <motion.h2 key={monthKey} className="display cal-month" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+              <motion.h2
+                key={monthKey}
+                className="display cal-month"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+              >
                 {MONTHS[month.getMonth()]} <span className="faint">{month.getFullYear()}</span>
               </motion.h2>
             </AnimatePresence>
@@ -85,7 +91,14 @@ export function CalendarPage() {
             ))}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={monthKey} className="cal-grid" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key={monthKey}
+              className="cal-grid"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
               {cells.map((d, i) => {
                 const k = dayKey(d);
                 const dayLogs = byDay.get(k) ?? [];
@@ -105,7 +118,14 @@ export function CalendarPage() {
                     aria-label={`${WEEKDAYS_LONG[d.getDay()]} ${d.getDate()}${dayLogs.length ? `, ${dayLogs.map((l) => l.title).join(", ")}` : ""}`}
                   >
                     <span className="cell-n">{d.getDate()}</span>
-                    {dayLogs.length > 0 && <span className="cell-label">{dayLogs[0].focus.map((g) => GROUPS[g].short).slice(0, 2).join(" · ") || "Mobility"}</span>}
+                    {dayLogs.length > 0 && (
+                      <span className="cell-label">
+                        {dayLogs[0].focus
+                          .map((g) => GROUPS[g].short)
+                          .slice(0, 2)
+                          .join(" · ") || "Mobility"}
+                      </span>
+                    )}
                     {dayLogs.length > 1 && <span className="cell-badge">{dayLogs.length}</span>}
                     {pr && <Icon name="sparkle" size={11} className="cell-pr" />}
                   </motion.button>
@@ -114,7 +134,13 @@ export function CalendarPage() {
             </motion.div>
           </AnimatePresence>
           <div className="cal-foot">
-            <button className="chip" onClick={() => { setMonth(new Date(today.getFullYear(), today.getMonth(), 1)); select(todayKey); }}>
+            <button
+              className="chip"
+              onClick={() => {
+                setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                select(todayKey);
+              }}
+            >
               Today
             </button>
             <span className="cal-legend">
@@ -310,7 +336,6 @@ function LogCard({ log, units, onDelete }: { log: WorkoutLog; units: "lb" | "kg"
   );
 }
 
-
 function Progress() {
   const logs = useStore((s) => s.logs);
   const settings = useStore((s) => s.settings);
@@ -329,7 +354,11 @@ function Progress() {
           <div className="bars-goal" style={{ bottom: `${(settings.weeklyGoal / max) * 100}%` }} />
           {weeks.map((w, i) => (
             <div key={i} className={`bar ${w.sessions >= settings.weeklyGoal ? "is-hit" : ""}`}>
-              <motion.i initial={{ height: 0 }} animate={{ height: `${(w.sessions / max) * 100}%` }} transition={{ delay: i * 0.05, type: "spring", stiffness: 140, damping: 18 }}>
+              <motion.i
+                initial={{ height: 0 }}
+                animate={{ height: `${(w.sessions / max) * 100}%` }}
+                transition={{ delay: i * 0.05, type: "spring", stiffness: 140, damping: 18 }}
+              >
                 {w.sessions > 0 && <span className="bar-n">{w.sessions}</span>}
               </motion.i>
             </div>

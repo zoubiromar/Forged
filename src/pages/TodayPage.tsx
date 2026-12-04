@@ -141,7 +141,11 @@ export function TodayPage() {
               <div key={g.id} className={`grp ${top.template.focus.includes(g.id) ? "is-focus" : ""}`}>
                 <span className="grp-name">{GROUPS[g.id].name}</span>
                 <span className="grp-bar">
-                  <motion.i initial={{ width: 0 }} animate={{ width: `${Math.round(g.readiness * 100)}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+                  <motion.i
+                    initial={{ width: 0 }}
+                    animate={{ width: `${Math.round(g.readiness * 100)}%` }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  />
                 </span>
                 <span className="grp-val">{Math.round(g.readiness * 100)}%</span>
               </div>

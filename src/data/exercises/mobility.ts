@@ -46,7 +46,11 @@ export const MOBILITY: Exercise[] = [
     pattern: "mobility",
     roles: ["warmup", "cooldown"],
     reps: [8, 12],
-    steps: ["Start on hands and knees.", "Exhale and round your back toward the ceiling, chin to chest.", "Inhale and drop the belly, lifting the chest and gaze."],
+    steps: [
+      "Start on hands and knees.",
+      "Exhale and round your back toward the ceiling, chin to chest.",
+      "Inhale and drop the belly, lifting the chest and gaze.",
+    ],
     cues: ["Move one vertebra at a time", "Breathe with the movement"],
     mistakes: ["Only moving the neck", "Rushing"],
     anim: {
@@ -68,7 +72,11 @@ export const MOBILITY: Exercise[] = [
     roles: ["warmup"],
     reps: [4, 6],
     perSide: true,
-    steps: ["Step into a deep lunge and place the opposite hand on the floor.", "Drop the front-side elbow toward the inside of your front foot.", "Rotate and reach that arm to the ceiling, then switch sides."],
+    steps: [
+      "Step into a deep lunge and place the opposite hand on the floor.",
+      "Drop the front-side elbow toward the inside of your front foot.",
+      "Rotate and reach that arm to the ceiling, then switch sides.",
+    ],
     cues: ["Back knee off the floor", "Eyes follow the hand"],
     mistakes: ["Rushing the rotation", "Front heel lifting"],
     anim: {
@@ -90,7 +98,11 @@ export const MOBILITY: Exercise[] = [
     roles: ["warmup"],
     reps: [10, 15],
     perSide: true,
-    steps: ["Stand on one leg, hands on hips or on the tower upright.", "Swing the free leg forward and back like a pendulum.", "Gradually increase the range."],
+    steps: [
+      "Stand on one leg, hands on hips or on the tower upright.",
+      "Swing the free leg forward and back like a pendulum.",
+      "Gradually increase the range.",
+    ],
     cues: ["Relaxed leg", "Tall torso"],
     mistakes: ["Swinging the torso", "Forcing the range"],
     anim: {
@@ -98,7 +110,10 @@ export const MOBILITY: Exercise[] = [
         pose({ hip: [0, 93.4], aN: CH(12, -46, [0, -1]), aF: CH(12, -46, [0, -1]), lN: FK(112, 114), lF: IK(0, 7) }),
         pose({ hip: [0, 93.4], torso: 6, aN: CH(12, -46, [0, -1]), aF: CH(12, -46, [0, -1]), lN: FK(212, 210), lF: IK(0, 7) }),
       ],
-      seq: [{ to: 1, dur: 0.75 }, { to: 0, dur: 0.75 }],
+      seq: [
+        { to: 1, dur: 0.75 },
+        { to: 0, dur: 0.75 },
+      ],
       trace: "ankleN",
     },
   }),
@@ -111,7 +126,11 @@ export const MOBILITY: Exercise[] = [
     pattern: "mobility",
     roles: ["warmup"],
     reps: [5, 8],
-    steps: ["Stand tall and fold forward until your hands touch the floor.", "Walk the hands out into a high plank.", "Walk them back toward your feet and roll up to standing."],
+    steps: [
+      "Stand tall and fold forward until your hands touch the floor.",
+      "Walk the hands out into a high plank.",
+      "Walk them back toward your feet and roll up to standing.",
+    ],
     cues: ["Keep the legs as straight as you can", "Tight plank at the end"],
     mistakes: ["Bending the knees a lot", "Sagging hips in the plank"],
     anim: {
@@ -121,7 +140,16 @@ export const MOBILITY: Exercise[] = [
         pose({ hip: [34, 86], torso: 131.3, aN: IK(80, 4, [-1, 0.4]), aF: IK(80, 4, [-1, 0.4]), lN: IK(0, 11, P.down), lF: IK(0, 11, P.down) }),
         pose({ ...bodyLine([0, 17], 19.3), aN: IK(126, 4, [-1, 0.4]), aF: IK(126, 4, [-1, 0.4]), lN: IK(0, 17, P.down), lF: IK(0, 17, P.down) }),
       ],
-      seq: [{ to: 1, dur: 1.2 }, { to: 2, dur: 0.9 }, { to: 3, dur: 0.9, effort: true }, { hold: 0.6 }, { to: 2, dur: 0.9 }, { to: 1, dur: 0.9 }, { to: 0, dur: 1.1 }, { hold: 0.4 }],
+      seq: [
+        { to: 1, dur: 1.2 },
+        { to: 2, dur: 0.9 },
+        { to: 3, dur: 0.9, effort: true },
+        { hold: 0.6 },
+        { to: 2, dur: 0.9 },
+        { to: 1, dur: 0.9 },
+        { to: 0, dur: 1.1 },
+        { hold: 0.4 },
+      ],
       trace: "gripN",
     },
   }),
@@ -137,7 +165,11 @@ export const MOBILITY: Exercise[] = [
     kind: "time",
     reps: [30, 45],
     load: [15, 20, 30],
-    steps: ["Hold a light dumbbell at your chest and squat as deep as you can.", "Use your elbows to gently push the knees out.", "Shift side to side and breathe."],
+    steps: [
+      "Hold a light dumbbell at your chest and squat as deep as you can.",
+      "Use your elbows to gently push the knees out.",
+      "Shift side to side and breathe.",
+    ],
     cues: ["Heels down", "Long spine"],
     mistakes: ["Collapsing the chest", "Bouncing"],
     anim: {
@@ -163,7 +195,11 @@ export const MOBILITY: Exercise[] = [
     reps: [30, 60],
     perSide: true,
     setup: "Kneel in front of the seat end, back instep resting on the pad.",
-    steps: ["Kneel with your back foot up on the bench, front foot planted ahead.", "Squeeze the glute of the back leg and push the hips forward.", "Stay tall and breathe."],
+    steps: [
+      "Kneel with your back foot up on the bench, front foot planted ahead.",
+      "Squeeze the glute of the back leg and push the hips forward.",
+      "Stay tall and breathe.",
+    ],
     cues: ["Glute squeeze makes the stretch", "Ribs down"],
     mistakes: ["Arching the lower back", "Leaning forward"],
     anim: {
@@ -208,7 +244,11 @@ export const MOBILITY: Exercise[] = [
     roles: ["cooldown"],
     kind: "time",
     reps: [20, 40],
-    steps: ["Lie face down with hands under your shoulders.", "Press up slowly, keeping the hips on the floor.", "Hold and breathe, shoulders away from the ears."],
+    steps: [
+      "Lie face down with hands under your shoulders.",
+      "Press up slowly, keeping the hips on the floor.",
+      "Hold and breathe, shoulders away from the ears.",
+    ],
     cues: ["Hips heavy", "Long neck"],
     mistakes: ["Shrugging", "Forcing the lower back"],
     anim: {
@@ -256,7 +296,11 @@ export const MOBILITY: Exercise[] = [
     reps: [30, 45],
     perSide: true,
     setup: "Stand facing the side of the bench and rest one heel on the pad.",
-    steps: ["Rest one heel on the bench with the leg straight.", "Hinge forward from the hips with a flat back.", "Hold where you feel the stretch and breathe."],
+    steps: [
+      "Rest one heel on the bench with the leg straight.",
+      "Hinge forward from the hips with a flat back.",
+      "Hold where you feel the stretch and breathe.",
+    ],
     cues: ["Flat back beats deep reach", "Toes point up"],
     mistakes: ["Rounding to touch the toes", "Locking the standing knee"],
     anim: {
@@ -280,7 +324,11 @@ export const MOBILITY: Exercise[] = [
     kind: "time",
     reps: [30, 45],
     perSide: true,
-    steps: ["Stand on one leg and grab the other ankle behind you.", "Pull the heel toward your glute, knees together.", "Tuck the pelvis and push the hip forward."],
+    steps: [
+      "Stand on one leg and grab the other ankle behind you.",
+      "Pull the heel toward your glute, knees together.",
+      "Tuck the pelvis and push the hip forward.",
+    ],
     cues: ["Knees side by side", "Tall posture"],
     mistakes: ["Arching the back", "Knee flaring out"],
     anim: {
@@ -303,7 +351,11 @@ export const MOBILITY: Exercise[] = [
     kind: "time",
     reps: [30, 60],
     perSide: true,
-    steps: ["From all fours, bring one knee forward and lay the shin across.", "Slide the back leg straight behind you.", "Sit tall, then fold forward over the front leg."],
+    steps: [
+      "From all fours, bring one knee forward and lay the shin across.",
+      "Slide the back leg straight behind you.",
+      "Sit tall, then fold forward over the front leg.",
+    ],
     cues: ["Hips square", "Breathe into the hip"],
     mistakes: ["Rolling onto one hip", "Forcing the knee"],
     anim: {
@@ -353,7 +405,11 @@ export const MOBILITY: Exercise[] = [
     kind: "time",
     reps: [30, 45],
     setup: "Face the tower and grip an upright at chest height with both hands.",
-    steps: ["Hold the tower upright and walk your feet back.", "Sit your hips back with arms straight, chest dropping toward the floor.", "Breathe into your sides."],
+    steps: [
+      "Hold the tower upright and walk your feet back.",
+      "Sit your hips back with arms straight, chest dropping toward the floor.",
+      "Breathe into your sides.",
+    ],
     cues: ["Arms long", "Push the hips back"],
     mistakes: ["Rounding the lower back"],
     anim: {

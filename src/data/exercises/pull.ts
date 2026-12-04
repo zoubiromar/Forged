@@ -30,7 +30,11 @@ export const PULL: Exercise[] = [
     level: 2,
     reps: [5, 10],
     setup: "Set the bar high enough that your feet clear the base with knees bent.",
-    steps: ["Grip the straight bar just outside shoulder width, palms forward.", "Pull your chest toward the bar by driving your elbows down to your ribs.", "Lower all the way to straight arms under control."],
+    steps: [
+      "Grip the straight bar just outside shoulder width, palms forward.",
+      "Pull your chest toward the bar by driving your elbows down to your ribs.",
+      "Lower all the way to straight arms under control.",
+    ],
     cues: ["Shoulders down before you pull", "Elbows to back pockets", "Chest up to the bar"],
     mistakes: ["Kipping or swinging", "Half reps that stop short of straight arms", "Craning the chin over"],
     anim: {
@@ -52,7 +56,11 @@ export const PULL: Exercise[] = [
     level: 3,
     reps: [4, 8],
     setup: "Grip the angled ends of the tower bar.",
-    steps: ["Hang from the angled grips with arms fully straight.", "Pull your elbows down and out until your chin clears the bar.", "Lower slowly to a dead hang."],
+    steps: [
+      "Hang from the angled grips with arms fully straight.",
+      "Pull your elbows down and out until your chin clears the bar.",
+      "Lower slowly to a dead hang.",
+    ],
     cues: ["Pull the bar apart", "Lead with the chest"],
     mistakes: ["Shrugging into the ears", "Cutting the range short"],
     anim: {
@@ -82,7 +90,10 @@ export const PULL: Exercise[] = [
     mistakes: ["Swinging the legs", "Stopping short at the bottom"],
     anim: {
       props: [tower(-26)],
-      frames: [pose({ hip: [1, 121], torso: -3, ...barGrip([1, -0.6]), ...hangLegs }), pose({ hip: [0, 163], torso: -6, ...barGrip([1, -0.6]), ...hangTopLegs })],
+      frames: [
+        pose({ hip: [1, 121], torso: -3, ...barGrip([1, -0.6]), ...hangLegs }),
+        pose({ hip: [0, 163], torso: -6, ...barGrip([1, -0.6]), ...hangTopLegs }),
+      ],
       seq: SEQ.lift(1.1, 1.7, 0.3),
       trace: "neck",
     },
@@ -98,7 +109,11 @@ export const PULL: Exercise[] = [
     roles: ["main", "secondary"],
     reps: [3, 6],
     setup: "Stand on the tower base so you can jump to chin-over-bar.",
-    steps: ["Jump or step up so your chin is over the bar.", "Lower yourself as slowly as you can — four seconds or more.", "Step down at the bottom and reset."],
+    steps: [
+      "Jump or step up so your chin is over the bar.",
+      "Lower yourself as slowly as you can — four seconds or more.",
+      "Step down at the bottom and reset.",
+    ],
     cues: ["Lock the shoulders down", "Slowest part is the bottom half"],
     mistakes: ["Dropping the moment you get tired", "Relaxing the shoulders at the bottom"],
     anim: {
@@ -118,7 +133,11 @@ export const PULL: Exercise[] = [
     pattern: "activation",
     roles: ["warmup", "accessory"],
     reps: [8, 12],
-    steps: ["Dead hang with straight arms.", "Pull your shoulders down away from your ears — the body rises a few centimetres.", "Relax back to the hang with control."],
+    steps: [
+      "Dead hang with straight arms.",
+      "Pull your shoulders down away from your ears — the body rises a few centimetres.",
+      "Relax back to the hang with control.",
+    ],
     cues: ["Arms stay straight", "Think 'shoulders into back pockets'"],
     mistakes: ["Bending the elbows", "Swinging"],
     anim: {
@@ -142,7 +161,11 @@ export const PULL: Exercise[] = [
     roles: ["warmup", "finisher", "cooldown"],
     kind: "time",
     reps: [30, 45],
-    steps: ["Grip the bar overhand and lift your feet.", "Let your body hang long, shoulders relaxed but not shrugged.", "Breathe slowly until the timer ends."],
+    steps: [
+      "Grip the bar overhand and lift your feet.",
+      "Let your body hang long, shoulders relaxed but not shrugged.",
+      "Breathe slowly until the timer ends.",
+    ],
     cues: ["Long spine", "Soft knees, quiet body"],
     mistakes: ["Swinging", "White-knuckle shrugging"],
     anim: {
@@ -172,7 +195,10 @@ export const PULL: Exercise[] = [
     mistakes: ["Sinking slowly without fighting", "Holding your breath"],
     anim: {
       props: [tower(-26)],
-      frames: [pose({ hip: [0, 163], torso: -6, ...barGrip([1, -0.6]), ...hangTopLegs }), pose({ hip: [0.5, 160], torso: -5, ...barGrip([1, -0.6]), ...hangTopLegs })],
+      frames: [
+        pose({ hip: [0, 163], torso: -6, ...barGrip([1, -0.6]), ...hangTopLegs }),
+        pose({ hip: [0.5, 160], torso: -5, ...barGrip([1, -0.6]), ...hangTopLegs }),
+      ],
       seq: SEQ.breathe(1.2),
       trace: "neck",
     },
@@ -188,7 +214,11 @@ export const PULL: Exercise[] = [
     roles: ["main", "secondary", "accessory"],
     reps: [8, 15],
     setup: "Lie under the dip arms and grip them overhand. Walk the feet forward to make it harder.",
-    steps: ["Hang under the dip handles with straight arms and a straight body.", "Row your chest up to the handles, squeezing the shoulder blades.", "Lower to straight arms without letting the hips sag."],
+    steps: [
+      "Hang under the dip handles with straight arms and a straight body.",
+      "Row your chest up to the handles, squeezing the shoulder blades.",
+      "Lower to straight arms without letting the hips sag.",
+    ],
     cues: ["Body moves as one plank", "Lead with the chest", "Pause at the top"],
     mistakes: ["Hips dropping", "Shrugging instead of rowing"],
     anim: {
@@ -212,7 +242,11 @@ export const PULL: Exercise[] = [
     roles: ["secondary", "accessory"],
     reps: [8, 15],
     setup: "Grip the dip arms underhand.",
-    steps: ["Hang under the dip handles with palms facing you.", "Pull your chest up, keeping elbows close to your body.", "Lower slowly to full arm extension."],
+    steps: [
+      "Hang under the dip handles with palms facing you.",
+      "Pull your chest up, keeping elbows close to your body.",
+      "Lower slowly to full arm extension.",
+    ],
     cues: ["Elbows tight", "Squeeze biceps at the top"],
     mistakes: ["Flaring elbows", "Short range"],
     anim: {
@@ -238,7 +272,11 @@ export const PULL: Exercise[] = [
     perSide: true,
     setup: "Back pad flat. Same-side knee and hand on the bench, other foot on the floor.",
     load: [25, 40, 50],
-    steps: ["Brace on the bench with a flat back, dumbbell hanging straight down.", "Row it toward your hip, driving the elbow past your torso.", "Lower until the arm is straight and the shoulder stretches."],
+    steps: [
+      "Brace on the bench with a flat back, dumbbell hanging straight down.",
+      "Row it toward your hip, driving the elbow past your torso.",
+      "Lower until the arm is straight and the shoulder stretches.",
+    ],
     cues: ["Pull to the hip, not the chest", "Flat back, chest square to the floor", "Full stretch at the bottom"],
     mistakes: ["Twisting the torso to cheat", "Shrugging the shoulder", "Rushing the negative"],
     anim: {
@@ -287,7 +325,11 @@ export const PULL: Exercise[] = [
     reps: [6, 10],
     perSide: true,
     load: [15, 25, 40],
-    steps: ["Plank with one hand on the dumbbell handle, feet wide.", "Row the dumbbell to your hip without rotating the hips.", "Set it down softly and repeat; switch hands after the set."],
+    steps: [
+      "Plank with one hand on the dumbbell handle, feet wide.",
+      "Row the dumbbell to your hip without rotating the hips.",
+      "Set it down softly and repeat; switch hands after the set.",
+    ],
     cues: ["Feet wide = stable base", "Hips stay square to the floor"],
     mistakes: ["Hips twisting open", "Dropping the dumbbell"],
     anim: {
@@ -313,7 +355,11 @@ export const PULL: Exercise[] = [
     perSide: true,
     setup: "Back pad on a 35–45° incline. Lie face-down. Go light.",
     load: [10, 12.5, 20],
-    steps: ["Lie face-down with the dumbbell hanging below your shoulder.", "Raise it out to the side in a wide arc until level with your back.", "Lower slowly."],
+    steps: [
+      "Lie face-down with the dumbbell hanging below your shoulder.",
+      "Raise it out to the side in a wide arc until level with your back.",
+      "Lower slowly.",
+    ],
     cues: ["Lead with the pinky", "Soft elbow, no rowing"],
     mistakes: ["Shrugging", "Swinging a heavy weight"],
     anim: {
@@ -341,7 +387,11 @@ export const PULL: Exercise[] = [
     reps: [15, 25],
     band: { type: "mini", level: 2 },
     setup: "Loop a Light or Medium mini band around both wrists.",
-    steps: ["Hold your arms straight out in front at shoulder height.", "Pull your hands apart until the band touches your chest.", "Return slowly and keep tension."],
+    steps: [
+      "Hold your arms straight out in front at shoulder height.",
+      "Pull your hands apart until the band touches your chest.",
+      "Return slowly and keep tension.",
+    ],
     cues: ["Squeeze the shoulder blades together", "Ribs down, no arching"],
     mistakes: ["Bending the elbows", "Shrugging"],
     anim: {
@@ -367,7 +417,11 @@ export const PULL: Exercise[] = [
     reps: [12, 20],
     band: { type: "mini", level: 2 },
     setup: "Loop a Light or Medium mini band around both wrists.",
-    steps: ["Reach overhead with the band stretched slightly.", "Pull your elbows down and out into a 'W' while stretching the band.", "Return overhead slowly."],
+    steps: [
+      "Reach overhead with the band stretched slightly.",
+      "Pull your elbows down and out into a 'W' while stretching the band.",
+      "Return overhead slowly.",
+    ],
     cues: ["Elbows to back pockets", "Chest proud"],
     mistakes: ["Letting the band go slack", "Craning the neck"],
     anim: {
@@ -392,7 +446,11 @@ export const PULL: Exercise[] = [
     roles: ["warmup", "accessory", "isolation"],
     reps: [10, 15],
     setup: "Back pad on a 35–45° incline. Thumbs up, no weight needed.",
-    steps: ["Lie face-down with your arms hanging, thumbs up.", "Raise both arms forward and out into a 'Y' in line with your body.", "Pause, then lower under control."],
+    steps: [
+      "Lie face-down with your arms hanging, thumbs up.",
+      "Raise both arms forward and out into a 'Y' in line with your body.",
+      "Pause, then lower under control.",
+    ],
     cues: ["Thumbs to the ceiling", "Shoulder blades down and back"],
     mistakes: ["Shrugging", "Lifting the chest off the pad"],
     anim: {
@@ -439,12 +497,19 @@ export const PULL: Exercise[] = [
     roles: ["main", "secondary"],
     reps: [8, 12],
     load: [30, 45, 50],
-    steps: ["Stand holding the handle with both hands in front of your thighs.", "Push your hips back, sliding the dumbbell down your legs with soft knees.", "Stop when you feel a deep hamstring stretch, then drive the hips forward."],
+    steps: [
+      "Stand holding the handle with both hands in front of your thighs.",
+      "Push your hips back, sliding the dumbbell down your legs with soft knees.",
+      "Stop when you feel a deep hamstring stretch, then drive the hips forward.",
+    ],
     cues: ["Hips back, not down", "Dumbbell stays close to your legs", "Proud chest, flat back"],
     mistakes: ["Rounding the back", "Turning it into a squat"],
     anim: {
       props: [db("both")],
-      frames: [stand({ aN: FK(176, 176), aF: FK(176, 176) }), pose({ hip: [-30, 84], torso: 70, aN: FK(180, 180), aF: FK(180, 180), lN: IK(0, 7), lF: IK(0, 7) })],
+      frames: [
+        stand({ aN: FK(176, 176), aF: FK(176, 176) }),
+        pose({ hip: [-30, 84], torso: 70, aN: FK(180, 180), aF: FK(180, 180), lN: IK(0, 7), lF: IK(0, 7) }),
+      ],
       seq: SEQ.press(1.8, 1.1),
       trace: "gripN",
     },
@@ -482,7 +547,11 @@ export const PULL: Exercise[] = [
     level: 2,
     reps: [12, 15],
     setup: "Back pad flat. Lie face-down with your hips at the very end of the seat.",
-    steps: ["Hug the bench and let your legs hang toward the floor.", "Squeeze your glutes to lift straight legs to body height.", "Lower under control — no swinging."],
+    steps: [
+      "Hug the bench and let your legs hang toward the floor.",
+      "Squeeze your glutes to lift straight legs to body height.",
+      "Lower under control — no swinging.",
+    ],
     cues: ["Glutes lift, not the back", "Pause at the top"],
     mistakes: ["Arching the lower back to go higher", "Using momentum"],
     anim: {
@@ -507,7 +576,11 @@ export const PULL: Exercise[] = [
     reps: [10, 12],
     perSide: true,
     load: [15, 25, 35],
-    steps: ["Stand tall, dumbbell at your side with the palm forward.", "Curl it up without letting the elbow drift forward.", "Squeeze, then lower over three seconds."],
+    steps: [
+      "Stand tall, dumbbell at your side with the palm forward.",
+      "Curl it up without letting the elbow drift forward.",
+      "Squeeze, then lower over three seconds.",
+    ],
     cues: ["Elbow pinned to your side", "Turn the pinky up at the top"],
     mistakes: ["Swinging the torso", "Half reps at the bottom"],
     anim: {
@@ -552,7 +625,11 @@ export const PULL: Exercise[] = [
     perSide: true,
     setup: "Back pad at 60°. Let the working arm hang straight down.",
     load: [12.5, 20, 30],
-    steps: ["Sit back on the incline with the arm hanging straight down.", "Curl up without letting the elbow come forward.", "Lower all the way to the stretch."],
+    steps: [
+      "Sit back on the incline with the arm hanging straight down.",
+      "Curl up without letting the elbow come forward.",
+      "Lower all the way to the stretch.",
+    ],
     cues: ["Elbow stays behind your torso", "Slow stretch at the bottom"],
     mistakes: ["Lifting the shoulder off the pad", "Short range"],
     anim: {
@@ -578,7 +655,11 @@ export const PULL: Exercise[] = [
     perSide: true,
     setup: "Sit on the end of the flat bench, feet wide.",
     load: [12.5, 20, 30],
-    steps: ["Sit and brace the back of your upper arm against your inner thigh.", "Curl the dumbbell toward your shoulder.", "Squeeze hard, then lower to a full stretch."],
+    steps: [
+      "Sit and brace the back of your upper arm against your inner thigh.",
+      "Curl the dumbbell toward your shoulder.",
+      "Squeeze hard, then lower to a full stretch.",
+    ],
     cues: ["Upper arm never moves", "Squeeze for a full second"],
     mistakes: ["Using the thigh to bounce", "Leaning back"],
     anim: {
@@ -605,7 +686,11 @@ export const PULL: Exercise[] = [
     perSide: true,
     setup: "Back pad at 35–45°. Lie face-down with your arm hanging over the top.",
     load: [10, 17.5, 25],
-    steps: ["Lie chest-down with the arm hanging straight below the shoulder.", "Curl up while keeping the upper arm vertical.", "Squeeze at the top, lower slowly."],
+    steps: [
+      "Lie chest-down with the arm hanging straight below the shoulder.",
+      "Curl up while keeping the upper arm vertical.",
+      "Squeeze at the top, lower slowly.",
+    ],
     cues: ["Upper arm vertical", "Hard squeeze, no swing"],
     mistakes: ["Letting the elbow swing back", "Going too heavy"],
     anim: {
@@ -630,7 +715,11 @@ export const PULL: Exercise[] = [
     reps: [8, 12],
     perSide: true,
     load: [12.5, 20, 30],
-    steps: ["Curl the dumbbell up with the palm facing up.", "At the top, rotate the palm to face down.", "Lower slowly with the palm down, rotate back at the bottom."],
+    steps: [
+      "Curl the dumbbell up with the palm facing up.",
+      "At the top, rotate the palm to face down.",
+      "Lower slowly with the palm down, rotate back at the bottom.",
+    ],
     cues: ["Slow, palm-down negative", "Elbow stays put"],
     mistakes: ["Rotating mid-rep", "Rushing the lowering phase"],
     anim: {
@@ -663,4 +752,3 @@ export const PULL: Exercise[] = [
     },
   }),
 ];
-

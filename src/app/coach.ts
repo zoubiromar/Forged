@@ -79,7 +79,11 @@ export function useTodayPlan(lengthOverride?: SessionLength) {
   return { ...coach, top, session, length };
 }
 
-export function createSession(templateId: string, source: "coach" | "library", opts: { length?: SessionLength; reasons?: string[]; now?: Date } = {}): ActiveSession {
+export function createSession(
+  templateId: string,
+  source: "coach" | "library",
+  opts: { length?: SessionLength; reasons?: string[]; now?: Date } = {},
+): ActiveSession {
   const { settings, logs } = getState();
   const template = TEMPLATE_MAP[templateId];
   const length = opts.length ?? settings.length;

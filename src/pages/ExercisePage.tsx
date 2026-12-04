@@ -37,7 +37,11 @@ export function ExercisePage() {
 
   const standaloneRx = useMemo<Prescription | null>(() => {
     if (!ex) return null;
-    return prescribe(ex, { role: ex.roles[0], label: "", patterns: [ex.pattern] }, { level: settings.level, length: settings.length, equipment: equipmentSet(settings), seed: 1, jitter: 0, logs });
+    return prescribe(
+      ex,
+      { role: ex.roles[0], label: "", patterns: [ex.pattern] },
+      { level: settings.level, length: settings.length, equipment: equipmentSet(settings), seed: 1, jitter: 0, logs },
+    );
   }, [ex, settings, logs]);
 
   if (!ex) {
@@ -57,7 +61,10 @@ export function ExercisePage() {
   const rx = item?.rx ?? standaloneRx!;
   const next = active && itemIndex >= 0 ? active.items.slice(itemIndex + 1).find((i) => !i.done) : undefined;
   const last = lastPerformance(ex.id, logs);
-  const best = personalBests(logs.map((l) => ({ ...l, exercises: l.exercises.filter((e) => e.exerciseId === ex.id) })), 1)[0];
+  const best = personalBests(
+    logs.map((l) => ({ ...l, exercises: l.exercises.filter((e) => e.exerciseId === ex.id) })),
+    1,
+  )[0];
   const weightInfo = ex.load && ex.equipment.includes("dumbbell") ? suggestWeight(ex, rx, settings.level, logs) : null;
 
   const swap = () => {
@@ -109,7 +116,16 @@ export function ExercisePage() {
               </div>
 
               {item && active ? (
-                <SetTracker item={item} index={itemIndex} ex={ex} units={settings.units} autoRest={settings.autoRest} weightNote={weightInfo?.note} onNext={() => nav(next ? `/session/${next.key}` : "/session")} nextName={next ? EXERCISE_MAP[next.exerciseId].name : undefined} />
+                <SetTracker
+                  item={item}
+                  index={itemIndex}
+                  ex={ex}
+                  units={settings.units}
+                  autoRest={settings.autoRest}
+                  weightNote={weightInfo?.note}
+                  onNext={() => nav(next ? `/session/${next.key}` : "/session")}
+                  nextName={next ? EXERCISE_MAP[next.exerciseId].name : undefined}
+                />
               ) : (
                 <div className="card rx-card">
                   <div className="rx-big display">{formatRx(rx)}</div>
@@ -119,7 +135,10 @@ export function ExercisePage() {
                   </div>
                   {weightInfo && (
                     <div className="rx-weight">
-                      <Icon name="dumbbell" size={16} /> Start around <strong>{toUnits(weightInfo.weight, settings.units)} {settings.units}</strong>
+                      <Icon name="dumbbell" size={16} /> Start around{" "}
+                      <strong>
+                        {toUnits(weightInfo.weight, settings.units)} {settings.units}
+                      </strong>
                     </div>
                   )}
                 </div>
@@ -129,7 +148,8 @@ export function ExercisePage() {
                 <div className="band-card card">
                   <BandDots type={ex.band.type} level={ex.band.level} />
                   <span>
-                    Use the <strong>{ex.band.type === "mini" ? MINI_BAND_LEVELS[ex.band.level - 1] : FABRIC_BAND_LEVELS[ex.band.level - 1]}</strong> {ex.band.type === "mini" ? "Gritin mini loop" : "Polygon hip band"}. Go one level up when 20 reps feel easy.
+                    Use the <strong>{ex.band.type === "mini" ? MINI_BAND_LEVELS[ex.band.level - 1] : FABRIC_BAND_LEVELS[ex.band.level - 1]}</strong>{" "}
+                    {ex.band.type === "mini" ? "Gritin mini loop" : "Polygon hip band"}. Go one level up when 20 reps feel easy.
                   </span>
                 </div>
               )}
@@ -235,30 +255,40 @@ function Stage({ ex }: { ex: Exercise }) {
   const speeds = [0.5, 1, 1.5];
   return (
     <div className="stage-wrap">
-    <div className={`stage ${showPaths ? "" : "no-path"}`}>
-      <div className="stage-fig">
-        <Figure anim={ex.anim} primary={ex.primary} secondary={ex.secondary} variant="large" playing={playing} speed={speed} onRep={setReps} onPhase={(p) => setPhase(p)} label={`${ex.name} animation`} />
-      </div>
-      <div className="stage-hud">
-        <div className={`phase-pill ph-${phase}`}>{phase === "effort" ? "Drive" : phase === "return" ? "Control" : "Hold"}</div>
-        <div className="rep-count">
-          <span className="display">{reps}</span>
-          <small>reps</small>
+      <div className={`stage ${showPaths ? "" : "no-path"}`}>
+        <div className="stage-fig">
+          <Figure
+            anim={ex.anim}
+            primary={ex.primary}
+            secondary={ex.secondary}
+            variant="large"
+            playing={playing}
+            speed={speed}
+            onRep={setReps}
+            onPhase={(p) => setPhase(p)}
+            label={`${ex.name} animation`}
+          />
+        </div>
+        <div className="stage-hud">
+          <div className={`phase-pill ph-${phase}`}>{phase === "effort" ? "Drive" : phase === "return" ? "Control" : "Hold"}</div>
+          <div className="rep-count">
+            <span className="display">{reps}</span>
+            <small>reps</small>
+          </div>
         </div>
       </div>
-    </div>
       <div className="stage-controls">
         <button className="stage-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>
           <Icon name={playing ? "pause" : "play"} size={18} />
         </button>
-        <button
-          className="stage-btn stage-speed"
-          onClick={() => setSpeed((s) => speeds[(speeds.indexOf(s) + 1) % speeds.length])}
-          aria-label="Change speed"
-        >
+        <button className="stage-btn stage-speed" onClick={() => setSpeed((s) => speeds[(speeds.indexOf(s) + 1) % speeds.length])} aria-label="Change speed">
           {speed}×
         </button>
-        <button className={`stage-btn ${showPaths ? "is-on" : ""}`} onClick={() => actions.updateSettings({ showPaths: !showPaths })} aria-label="Toggle movement path">
+        <button
+          className={`stage-btn ${showPaths ? "is-on" : ""}`}
+          onClick={() => actions.updateSettings({ showPaths: !showPaths })}
+          aria-label="Toggle movement path"
+        >
           <Icon name="path" size={18} />
         </button>
         <span className="stage-legend">
@@ -269,7 +299,23 @@ function Stage({ ex }: { ex: Exercise }) {
   );
 }
 
-function Stepper({ value, onChange, step, min, max, label, suffix }: { value: number; onChange: (v: number) => void; step: number; min: number; max: number; label: string; suffix?: string }) {
+function Stepper({
+  value,
+  onChange,
+  step,
+  min,
+  max,
+  label,
+  suffix,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  step: number;
+  min: number;
+  max: number;
+  label: string;
+  suffix?: string;
+}) {
   return (
     <div className="stepper">
       <div className="stepper-label">{label}</div>
@@ -386,8 +432,25 @@ function SetTracker({
       {!complete ? (
         <>
           <div className="steppers">
-            <Stepper value={reps} onChange={setReps} step={isTime ? 5 : 1} min={1} max={isTime ? 180 : 60} label={isTime ? "Seconds" : "Reps"} suffix={isTime ? "s" : undefined} />
-            {rx.weight !== undefined && <Stepper value={weight} onChange={setWeight} step={DB_STEP} min={DB_MIN} max={DB_MAX} label={units === "kg" ? `Weight (lb · ${toUnits(weight, "kg")} kg)` : "Weight (lb)"} />}
+            <Stepper
+              value={reps}
+              onChange={setReps}
+              step={isTime ? 5 : 1}
+              min={1}
+              max={isTime ? 180 : 60}
+              label={isTime ? "Seconds" : "Reps"}
+              suffix={isTime ? "s" : undefined}
+            />
+            {rx.weight !== undefined && (
+              <Stepper
+                value={weight}
+                onChange={setWeight}
+                step={DB_STEP}
+                min={DB_MIN}
+                max={DB_MAX}
+                label={units === "kg" ? `Weight (lb · ${toUnits(weight, "kg")} kg)` : "Weight (lb)"}
+              />
+            )}
           </div>
           {isTime ? (
             <button
@@ -415,7 +478,11 @@ function SetTracker({
             <button
               className="link-btn"
               onClick={() => {
-                actions.updateActive((a) => ({ ...a, startedAt: a.startedAt ?? Date.now(), items: a.items.map((it, i) => (i === index ? { ...it, done: true } : it)) }));
+                actions.updateActive((a) => ({
+                  ...a,
+                  startedAt: a.startedAt ?? Date.now(),
+                  items: a.items.map((it, i) => (i === index ? { ...it, done: true } : it)),
+                }));
                 sound.check();
                 toast(`${ex.name} checked off`);
               }}
@@ -446,11 +513,21 @@ function SetTracker({
         </div>
       )}
 
-      <AnimatePresence>{work && <WorkTimer key="work" end={work.end} total={work.total} onDone={() => {
-        setWork(null);
-        sound.go();
-        log(reps);
-      }} onCancel={() => setWork(null)} />}</AnimatePresence>
+      <AnimatePresence>
+        {work && (
+          <WorkTimer
+            key="work"
+            end={work.end}
+            total={work.total}
+            onDone={() => {
+              setWork(null);
+              sound.go();
+              log(reps);
+            }}
+            onCancel={() => setWork(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

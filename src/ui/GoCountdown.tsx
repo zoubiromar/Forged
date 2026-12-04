@@ -31,7 +31,15 @@ export function GoCountdown({ title, onDone }: { title: string; onDone: () => vo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
   return createPortal(
-    <motion.div className="go" role="dialog" aria-label="Get ready" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.35 } }} onClick={done}>
+    <motion.div
+      className="go"
+      role="dialog"
+      aria-label="Get ready"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.35 } }}
+      onClick={done}
+    >
       <div className="go-glow" />
       <div className="go-title eyebrow">{title}</div>
       <div className="go-stage">
