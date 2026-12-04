@@ -406,9 +406,17 @@
     width: 56px !important;
     height: 56px !important;
   }
+  /* Reroll stays immediately left of the checkbox at every width. */
   .xrow-actions {
-    flex-direction: column-reverse;
-    gap: 6px;
+    gap: 5px;
+  }
+  .xrow-actions .check {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .xrow-actions .reroll {
+    width: 34px;
+    height: 34px;
   }
   .xrow-node {
     width: 22px;

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Figure } from "../anim/Figure";
 import { EXERCISES, EXERCISE_MAP } from "../data/exercises";
 import type { Level } from "../data/types";
-import { actions, ALL_EQUIPMENT, useStore } from "../store/store";
+import { actions, ALL_EQUIPMENT, parseBackup, useStore } from "../store/store";
 import { EQUIPMENT_INFO, EquipmentGlyph } from "./equipment";
 import { Icon, Logo } from "./Icon";
+import { toast } from "./kit";
 import "./onboarding.css";
 
 const LEVELS: { v: Level; name: string; text: string }[] = [
@@ -17,6 +18,7 @@ const LEVELS: { v: Level; name: string; text: string }[] = [
 export function Onboarding() {
   const settings = useStore((s) => s.settings);
   const [step, setStep] = useState(0);
+  const fileRef = useRef<HTMLInputElement | null>(null);
   const hero = EXERCISE_MAP["pullup"];
   const last = 2;
   const next = () => (step < last ? setStep(step + 1) : actions.completeOnboarding());
@@ -63,6 +65,29 @@ export function Onboarding() {
                     onKeyDown={(e) => e.key === "Enter" && next()}
                   />
                 </label>
+                <button className="onb-restore" onClick={() => fileRef.current?.click()}>
+                  <Icon name="upload" size={15} /> New phone? Restore a backup
+                </button>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                  aria-label="Backup file"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    if (!f) return;
+                    const text = await f.text();
+                    if (!parseBackup(text)) {
+                      toast("That file isn't a Forge backup");
+                      return;
+                    }
+                    actions.importState(text);
+                    actions.completeOnboarding();
+                    toast("Backup restored — welcome back");
+                  }}
+                />
               </>
             )}
             {step === 1 && (

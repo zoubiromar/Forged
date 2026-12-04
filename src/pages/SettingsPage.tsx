@@ -3,7 +3,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { Figure } from "../anim/Figure";
 import { EXERCISE_MAP } from "../data/exercises";
 import type { EquipmentId, Level, SessionLength } from "../data/types";
-import { actions, ALL_EQUIPMENT, useStore } from "../store/store";
+import { actions, ALL_EQUIPMENT, parseBackup, useStore } from "../store/store";
 import { revealTheme, THEMES } from "../theme/themes";
 import { flushSync } from "react-dom";
 import { EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
@@ -26,6 +26,7 @@ export function SettingsPage() {
   const logs = useStore((s) => s.logs);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [pendingImport, setPendingImport] = useState<{ text: string; workouts: number } | null>(null);
 
   const exportData = () => {
     const blob = new Blob([actions.exportState()], { type: "application/json" });
@@ -40,7 +41,12 @@ export function SettingsPage() {
 
   const importData = async (file: File) => {
     const text = await file.text();
-    toast(actions.importState(text) ? "Backup restored" : "That file isn't a Forge backup");
+    const backup = parseBackup(text);
+    if (!backup) {
+      toast("That file isn't a Forge backup — nothing was changed");
+      return;
+    }
+    setPendingImport({ text, workouts: backup.logs.length });
   };
 
   return (
@@ -267,6 +273,27 @@ export function SettingsPage() {
       </section>
 
       <p className="about">Forge · built around a Yoleo bench, an Eisenlink 50 lb dumbbell, a RELIFE power tower, Gritin mini loops and Polygon hip bands.</p>
+
+      <Sheet open={!!pendingImport} onClose={() => setPendingImport(null)} title="Restore this backup?">
+        <p className="muted" style={{ marginBottom: 16 }}>
+          The backup has {pendingImport?.workouts ?? 0} logged {pendingImport?.workouts === 1 ? "workout" : "workouts"}. It replaces everything on this device (
+          {logs.length} {logs.length === 1 ? "workout" : "workouts"} now).
+        </p>
+        <div style={{ display: "grid", gap: 10 }}>
+          <button
+            className="btn btn--primary btn--block"
+            onClick={() => {
+              if (pendingImport) toast(actions.importState(pendingImport.text) ? "Backup restored" : "That file isn't a Forge backup");
+              setPendingImport(null);
+            }}
+          >
+            Restore backup
+          </button>
+          <button className="btn btn--ghost btn--block" onClick={() => setPendingImport(null)}>
+            Cancel
+          </button>
+        </div>
+      </Sheet>
 
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Reset everything?">
         <p className="muted" style={{ marginBottom: 16 }}>

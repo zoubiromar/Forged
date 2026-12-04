@@ -223,3 +223,22 @@
 .onb-next {
   flex: 1;
 }
+
+.onb-restore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.onb-restore:hover {
+  color: var(--accent-hi);
+}

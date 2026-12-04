@@ -37,6 +37,18 @@ function sanitize(raw: unknown): AppState {
   };
 }
 
+/** A Forge backup, or null for anything else — so a wrong file can never wipe the log. */
+export function parseBackup(json: string): AppState | null {
+  try {
+    const raw = JSON.parse(json) as Partial<AppState> | null;
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.logs) || !raw.settings || typeof raw.settings !== "object") return null;
+    const valid = raw.logs.every((l) => !!l && typeof l.id === "string" && typeof l.date === "string" && Array.isArray(l.exercises));
+    return valid ? sanitize(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 function load(): AppState {
   if (typeof localStorage === "undefined") return fresh();
   try {
@@ -129,13 +141,10 @@ export const actions = {
     setState((s) => ({ ...s, logs: s.logs.filter((l) => l.id !== id) }));
   },
   importState(json: string): boolean {
-    try {
-      const parsed = sanitize(JSON.parse(json));
-      setState(() => parsed);
-      return true;
-    } catch {
-      return false;
-    }
+    const backup = parseBackup(json);
+    if (!backup) return false;
+    setState(() => backup);
+    return true;
   },
   exportState(): string {
     return JSON.stringify(state, null, 2);

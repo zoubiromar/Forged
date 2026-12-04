@@ -73,6 +73,10 @@ hash router, so `dist/` can also be dropped onto any static host later.
 4. Each session template is measured by the exercises it would actually generate, then scored on how much
    high-priority muscle it hits, minus a penalty for anything still recovering. Three hard days in a row, or
    everything fatigued, makes Active Recovery win.
+5. Coaching rules on top: quads, hamstrings, glutes, chest and lats get a full 48 hours before being trained hard
+   again; after a week or more off you come back with full body; once you've trained today the suggestion is
+   recovery; workouts your switched-on gear can't really deliver are never suggested. How a session *felt*
+   (Easy → Brutal) scales its fatigue.
 
 Example covered by the tests: legs + shoulders on Monday and chest + biceps on Wednesday → Friday's pick is
 **Back & Triceps**.
@@ -81,7 +85,8 @@ Example covered by the tests: legs + shoulders on Monday and chest + biceps on W
 
 Workouts are lists of *slots* (role + movement pattern + target muscles), e.g. "Main · vertical pull" or
 "Isolation · triceps extension". A reroll only swaps within the same slot, so a heavy compound stays first and
-isolation work stays late. Rerolls cycle through fresh options before repeating.
+isolation work stays late. Rerolls cycle through fresh options before repeating. Superset pairs hand over with a
+15-second switch — the rest timer points you to the partner move, then back for the next round.
 
 ## Animation engine
 
@@ -95,7 +100,8 @@ red-pad tower, both band types). Colours are CSS variables, so themes restyle ev
 ## Data
 
 Everything is stored locally in the browser (`localStorage`). Use **Settings → Export backup** before clearing
-the browser or changing phones; **Import backup** restores it.
+the browser or changing phones. **Import backup** checks the file really is a Forge backup and asks before
+replacing anything; on a new phone the first-run screen has **Restore a backup** too.
 
 ## Tests
 

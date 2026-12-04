@@ -106,3 +106,40 @@ test("themes recolour the whole app", async ({ page }) => {
   await page.reload();
   expect(await accent()).toBe("#2fb8f5");
 });
+
+test("backups export, refuse a wrong file, and restore after confirming", async ({ page }, info) => {
+  await fresh(page);
+  await page.goto("/#/workouts");
+  await page.locator(".wrow").filter({ hasText: "Six-Pack Express" }).click();
+  const boxes = page.locator(".xrow").getByRole("checkbox");
+  await expect(boxes.first()).toBeVisible();
+  for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).click();
+  await page.getByRole("button", { name: /finish/i }).click();
+  await expect(page.getByRole("heading", { name: /workout complete/i })).toBeVisible();
+
+  await page.goto("/#/settings");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /export backup/i }).click();
+  const file = info.outputPath("backup.json");
+  await (await download).saveAs(file);
+
+  const input = page.locator('input[type="file"]');
+  await input.setInputFiles({ name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"hello":"world"}') });
+  await expect(page.getByText(/isn't a Forge backup/)).toBeVisible();
+
+  // Restoring over existing data asks first.
+  await input.setInputFiles(file);
+  const confirm = page.getByRole("dialog").filter({ hasText: "Restore this backup?" });
+  await expect(confirm).toContainText("1 logged workout");
+  await confirm.getByRole("button", { name: /restore backup/i }).click();
+  await expect(page.getByText("Backup restored")).toBeVisible();
+
+  // A wiped device can restore straight from the first-run screen.
+  await page.getByRole("button", { name: /reset everything/i }).click();
+  await page.getByRole("button", { name: /yes, reset/i }).click();
+  await expect(page.getByRole("button", { name: /restore a backup/i })).toBeVisible();
+  await page.getByLabel("Backup file").setInputFiles(file);
+  await expect(page.getByText(/welcome back/)).toBeVisible();
+  await page.goto("/#/calendar");
+  await expect(page.locator(".cell.is-today.is-on")).toBeVisible();
+});
