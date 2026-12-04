@@ -172,6 +172,36 @@ export function buildItems(template: WorkoutTemplate, base: GenContext): Session
   return linkSupersets(items);
 }
 
+const FULL_GEAR = new Set<EquipmentId>(["bench", "dumbbell", "tower", "miniband", "hipband"]);
+const fitCache = new Map<string, TemplateFit>();
+
+export interface TemplateFit {
+  /** Share of the workout's slots that can be filled with the athlete's gear (0–1). */
+  ratio: number;
+  /** Gear the full version of this workout uses that the athlete has switched off. */
+  missing: EquipmentId[];
+}
+
+/** How well a workout survives with the athlete's current gear. */
+export function templateFit(template: WorkoutTemplate, equipment: Set<EquipmentId>, length: SessionLength = "standard"): TemplateFit {
+  const key = `${template.id}|${length}|${[...equipment].sort().join(",")}`;
+  const hit = fitCache.get(key);
+  if (hit) return hit;
+  const base = { level: 2 as Level, length, seed: hashString(template.id), jitter: 0 };
+  // Judge the working slots: a workout that keeps its warm-up and stretches but loses its main lifts isn't the same workout.
+  const isWork = (sl: SlotSpec) => sl.role !== "warmup" && sl.role !== "cooldown" && sl.role !== "core";
+  const work = template.slots.filter((sl) => slotActive(sl, length) && isWork(sl));
+  const filled = new Set(buildItems(template, { ...base, equipment }).map((it) => it.slot));
+  const used = new Set<EquipmentId>();
+  for (const it of buildItems(template, { ...base, equipment: FULL_GEAR })) for (const q of EXERCISE_MAP[it.exerciseId].equipment) used.add(q);
+  const workSlots = work.length ? work : template.slots.filter((sl) => slotActive(sl, length));
+  let ratio = workSlots.filter((sl) => filled.has(sl)).length / (workSlots.length || 1);
+  if (workSlots.some((sl) => sl.role === "main" && !filled.has(sl))) ratio = Math.min(ratio, 0.5);
+  const fit = { ratio, missing: [...used].filter((q) => !equipment.has(q)) };
+  fitCache.set(key, fit);
+  return fit;
+}
+
 /** Seconds between the two halves of a superset — just long enough to switch exercises. */
 export const SUPERSET_GAP = 15;
 

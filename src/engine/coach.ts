@@ -4,7 +4,7 @@ import type { EquipmentId, Level, SessionLength, WorkoutTemplate } from "../data
 import { COACH_TEMPLATES } from "../data/workouts";
 import { addDays, dayKey, parseDay, relativeDay } from "../lib/dates";
 import type { WorkoutLog } from "../store/types";
-import { buildItems, type GenContext } from "./generate";
+import { buildItems, templateFit, type GenContext } from "./generate";
 import { exerciseLoad, groupStates, mergeLoad, muscleStates, trainingDaysInARow, type GroupState, type MuscleStates } from "./recovery";
 import { hashString } from "./rng";
 
@@ -78,7 +78,10 @@ export function rankTemplates(ctx: CoachContext, states: MuscleStates = muscleSt
   const avgReadiness = MUSCLE_IDS.reduce((a, m) => a + states[m].readiness, 0) / MUSCLE_IDS.length;
   const maxPriority = Math.max(...MUSCLE_IDS.map((m) => states[m].priority));
 
-  const recs: Recommendation[] = COACH_TEMPLATES.map((t) => {
+  // Only suggest workouts the athlete's current gear can actually deliver.
+  const doable = COACH_TEMPLATES.filter((t) => templateFit(t, ctx.equipment, ctx.length).ratio >= 0.6);
+  const pool = doable.length >= 3 ? doable : COACH_TEMPLATES;
+  const recs: Recommendation[] = pool.map((t) => {
     const emphasis = templateEmphasis(t, ctx.level, ctx.length, ctx.equipment);
     let avgPriority = 0;
     let penalty = 0;

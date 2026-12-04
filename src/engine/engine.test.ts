@@ -5,7 +5,7 @@ import type { EquipmentId, Role } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
 import type { WorkoutLog } from "../store/types";
 import { rankTemplates } from "./coach";
-import { buildSession, candidates, estimateSeconds, reroll, SUPERSET_GAP, supersetFlow, type GenContext } from "./generate";
+import { buildSession, candidates, estimateSeconds, reroll, SUPERSET_GAP, supersetFlow, templateFit, type GenContext } from "./generate";
 import { sessionToLog } from "./log";
 import { clampWeight, suggestWeight } from "./progression";
 import { muscleStates } from "./recovery";
@@ -263,5 +263,24 @@ describe("supersets", () => {
     const session = buildSession(TEMPLATE_MAP.spartan, ctx({ level: 3 }), "library");
     const reps = session.items.reduce((a, it) => a + it.rx.reps[0] * it.rx.sets * (it.rx.perSide ? 2 : 1), 0);
     expect(reps).toBe(300);
+  });
+});
+
+describe("limited gear", () => {
+  it("the coach only suggests workouts the remaining gear can deliver", () => {
+    const bodyweight = new Set<EquipmentId>();
+    const logs: WorkoutLog[] = [];
+    logs.push(train("legs", new Date(2026, 10, 2, 18), logs));
+    const recs = rankTemplates({ level: 2, length: "standard", equipment: bodyweight, logs, now: new Date(2026, 10, 4, 17) });
+    for (const r of recs) expect(templateFit(r.template, bodyweight).ratio, r.template.id).toBeGreaterThanOrEqual(0.6);
+    expect(recs.map((r) => r.template.id)).not.toContain("pull");
+  });
+
+  it("reports what a workout is missing", () => {
+    const noTower = new Set<EquipmentId>(["bench", "dumbbell", "miniband", "hipband"]);
+    const fit = templateFit(TEMPLATE_MAP["tower-power"], noTower);
+    expect(fit.missing).toEqual(["tower"]);
+    expect(fit.ratio).toBeLessThan(0.6);
+    expect(templateFit(TEMPLATE_MAP.grip, new Set()).ratio).toBe(0);
   });
 });

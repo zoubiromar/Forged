@@ -1,8 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { actions, getState, isInProgress } from "../store/store";
+import { TEMPLATE_MAP } from "../data/workouts";
+import { templateFit } from "../engine/generate";
+import { actions, equipmentSet, getState, isInProgress } from "../store/store";
 import type { ActiveSession } from "../store/types";
-import { Sheet } from "../ui/kit";
+import { EQUIPMENT_INFO } from "../ui/equipment";
+import { Sheet, toast } from "../ui/kit";
 
 /** Opens a session, asking first if another one is already in progress. */
 export function useOpenSession(): { open: (s: ActiveSession) => void; dialog: ReactNode } {
@@ -13,6 +16,13 @@ export function useOpenSession(): { open: (s: ActiveSession) => void; dialog: Re
     nav("/session");
   };
   const open = (s: ActiveSession) => {
+    if (s.items.length < 2) {
+      const tpl = TEMPLATE_MAP[s.templateId];
+      const missing = tpl ? templateFit(tpl, equipmentSet(getState().settings)).missing : [];
+      const names = missing.map((q) => EQUIPMENT_INFO[q].short.toLowerCase()).join(" or ");
+      toast(`${s.title} needs your ${names || "gear"} — switch it on in Settings → My gym.`);
+      return;
+    }
     const current = getState().active;
     const sameDay = !!current && new Date(current.createdAt).toDateString() === new Date().toDateString();
     const same =

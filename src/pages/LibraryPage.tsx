@@ -7,10 +7,10 @@ import { CATEGORY_OF, EXERCISES, EXERCISE_MAP, usesOnly } from "../data/exercise
 import { GROUPS, type GroupId } from "../data/muscles";
 import type { EquipmentId, WorkoutTemplate } from "../data/types";
 import { ALL_TEMPLATES, CATEGORY_LABEL } from "../data/workouts";
-import { buildItems, estimateSeconds } from "../engine/generate";
+import { buildItems, estimateSeconds, templateFit, type TemplateFit } from "../engine/generate";
 import { hashString } from "../engine/rng";
 import { ALL_EQUIPMENT, equipmentSet, useStore } from "../store/store";
-import { EquipmentGlyph } from "../ui/equipment";
+import { EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
 import { Icon } from "../ui/Icon";
 import { ExerciseThumb, Segmented, TopBar } from "../ui/kit";
 import "./library.css";
@@ -23,6 +23,7 @@ interface Meta {
   minutes: number;
   count: number;
   equipment: EquipmentId[];
+  fit: TemplateFit;
 }
 
 function useTemplateMeta(): Record<string, Meta> {
@@ -34,7 +35,12 @@ function useTemplateMeta(): Record<string, Meta> {
       const items = buildItems(t, { level: settings.level, length: settings.length, equipment, seed: hashString(t.id), jitter: 0 });
       const eq = new Set<EquipmentId>();
       for (const it of items) for (const q of EXERCISE_MAP[it.exerciseId].equipment) eq.add(q);
-      out[t.id] = { minutes: Math.round(estimateSeconds(items) / 60), count: items.length, equipment: ALL_EQUIPMENT.filter((q) => eq.has(q)) };
+      out[t.id] = {
+        minutes: Math.round(estimateSeconds(items) / 60),
+        count: items.length,
+        equipment: ALL_EQUIPMENT.filter((q) => eq.has(q)),
+        fit: templateFit(t, equipment, settings.length),
+      };
     }
     return out;
   }, [settings]);
@@ -92,7 +98,7 @@ function WorkoutList() {
           const m = meta[t.id];
           return (
             <motion.li key={t.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.035 }}>
-              <button className="wrow" onClick={() => open(createSession(t.id, "library"))}>
+              <button className={`wrow ${m.fit.ratio < 0.6 ? "is-limited" : ""}`} onClick={() => open(createSession(t.id, "library"))}>
                 <div className="wrow-art">
                   <ExerciseThumb id={t.cover} size={92} variant="thumb" offset={i * 0.41} lazy />
                   <span className="wrow-cat">{CATEGORY_LABEL[t.category]}</span>
@@ -101,6 +107,13 @@ function WorkoutList() {
                   <div className="wrow-title">{t.name}</div>
                   <div className="wrow-tag">{t.tagline}</div>
                   <p className="wrow-desc">{t.description}</p>
+                  {m.fit.missing.length > 0 && (
+                    <div className={`wrow-gear ${m.fit.ratio < 0.6 ? "is-limited" : ""}`}>
+                      <Icon name="info" size={13} />
+                      {m.fit.ratio < 0.6 ? "Needs your " : "Adapted — no "}
+                      {m.fit.missing.map((q) => EQUIPMENT_INFO[q].short.toLowerCase()).join(" or ")}
+                    </div>
+                  )}
                   <div className="wrow-meta">
                     <span>
                       <Icon name="clock" size={14} /> ~{m.minutes} min

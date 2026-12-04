@@ -289,3 +289,21 @@
   background: var(--accent);
   border-color: var(--accent);
 }
+
+.wrow.is-limited {
+  opacity: 0.62;
+}
+
+.wrow-gear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-3);
+}
+
+.wrow-gear.is-limited {
+  color: var(--accent-hi);
+}
