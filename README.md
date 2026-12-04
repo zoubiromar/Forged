@@ -5,7 +5,7 @@ A personal workout app built around one specific home gym:
 | Gear | What the app uses it for |
 | --- | --- |
 | **Yoleo adjustable bench** (7 back · 4 seat · 3 leg positions) | Flat, incline, decline and upright pressing, rows, curls, hip thrusts, decline sit-ups |
-| **Eisenlink adjustable dumbbell** — one dumbbell, 10–50 lb in 5 lb steps (+2.5 lb plates) | Every dumbbell move is a single-dumbbell move: goblet, single-arm, or both hands on one bell |
+| **Eisenlink adjustable dumbbell** — one dumbbell: 10, 15, 20 … 50 lb (5 lb steps) | Every dumbbell move is a single-dumbbell move: goblet, single-arm, or both hands on one bell |
 | **RELIFE power tower** | Pull-ups, chin-ups, dips, vertical knee raises, L-sits, inverted rows, deep push-ups on the handles |
 | **Gritin mini loop bands** (Light → XX-Heavy) | Pull-aparts, external rotations, pushdowns, lateral walks, hamstring curls |
 | **Polygon fabric hip bands** (Light · Medium · Heavy) | Squats, bridges, clamshells, kickbacks, abductions |

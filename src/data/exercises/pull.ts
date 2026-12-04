@@ -354,7 +354,7 @@ export const PULL: Exercise[] = [
     reps: [12, 15],
     perSide: true,
     setup: "Back pad on a 35–45° incline. Lie face-down. Go light.",
-    load: [10, 12.5, 20],
+    load: [10, 15, 20],
     steps: [
       "Lie face-down with the dumbbell hanging below your shoulder.",
       "Raise it out to the side in a wide arc until level with your back.",
@@ -389,8 +389,8 @@ export const PULL: Exercise[] = [
     setup: "Loop a Light or Medium mini band around both wrists.",
     steps: [
       "Hold your arms straight out in front at shoulder height.",
-      "Pull your hands apart until the band touches your chest.",
-      "Return slowly and keep tension.",
+      "Pull your hands apart as wide as the loop allows, squeezing your shoulder blades together.",
+      "Hold for a beat, then return slowly without letting the band go slack.",
     ],
     cues: ["Squeeze the shoulder blades together", "Ribs down, no arching"],
     mistakes: ["Bending the elbows", "Shrugging"],
@@ -624,7 +624,7 @@ export const PULL: Exercise[] = [
     reps: [10, 12],
     perSide: true,
     setup: "Back pad at 60°. Let the working arm hang straight down.",
-    load: [12.5, 20, 30],
+    load: [15, 20, 30],
     steps: [
       "Sit back on the incline with the arm hanging straight down.",
       "Curl up without letting the elbow come forward.",
@@ -654,7 +654,7 @@ export const PULL: Exercise[] = [
     reps: [10, 15],
     perSide: true,
     setup: "Sit on the end of the flat bench, feet wide.",
-    load: [12.5, 20, 30],
+    load: [15, 20, 30],
     steps: [
       "Sit and brace the back of your upper arm against your inner thigh.",
       "Curl the dumbbell toward your shoulder.",
@@ -685,7 +685,7 @@ export const PULL: Exercise[] = [
     reps: [10, 15],
     perSide: true,
     setup: "Back pad at 35–45°. Lie face-down with your arm hanging over the top.",
-    load: [10, 17.5, 25],
+    load: [10, 15, 25],
     steps: [
       "Lie chest-down with the arm hanging straight below the shoulder.",
       "Curl up while keeping the upper arm vertical.",
@@ -714,7 +714,7 @@ export const PULL: Exercise[] = [
     level: 2,
     reps: [8, 12],
     perSide: true,
-    load: [12.5, 20, 30],
+    load: [15, 20, 30],
     steps: [
       "Curl the dumbbell up with the palm facing up.",
       "At the top, rotate the palm to face down.",

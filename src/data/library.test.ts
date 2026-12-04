@@ -17,6 +17,19 @@ describe("exercise library", () => {
     for (const e of EXERCISES) for (const q of e.equipment) expect(ALL_EQUIPMENT.has(q)).toBe(true);
   });
 
+  it.each(EXERCISES.map((e) => [e.id, e] as const))("%s animation draws exactly the gear it lists", (_, e) => {
+    const drawn = new Set<string>();
+    for (const p of e.anim.props ?? []) {
+      if (p.kind === "bench" || p.kind === "tower") drawn.add(p.kind);
+      if (p.kind === "db") drawn.add("dumbbell");
+      if (p.kind === "band") drawn.add(p.type === "mini" ? "miniband" : "hipband");
+    }
+    expect([...drawn].sort()).toEqual([...new Set(e.equipment)].sort());
+    const banded = e.equipment.includes("miniband") || e.equipment.includes("hipband");
+    expect(!!e.band).toBe(banded);
+    if (e.band) expect(e.equipment).toContain(e.band.type === "mini" ? "miniband" : "hipband");
+  });
+
   it.each(EXERCISES.map((e) => [e.id, e] as const))("%s is complete and animatable", (_, e) => {
     expect(e.steps.length).toBeGreaterThanOrEqual(2);
     expect(e.cues.length).toBeGreaterThanOrEqual(1);
@@ -30,6 +43,7 @@ describe("exercise library", () => {
     }
     if (e.load) for (const w of e.load) expect(w).toBeGreaterThanOrEqual(10);
     if (e.load) for (const w of e.load) expect(w).toBeLessThanOrEqual(50);
+    if (e.load) for (const w of e.load) expect(w % 5, `${e.id} load ${w} is not a real dumbbell setting`).toBe(0);
   });
 });
 

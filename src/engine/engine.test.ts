@@ -176,6 +176,25 @@ describe("progression", () => {
     expect(clampWeight(3)).toBe(10);
     expect(clampWeight(61)).toBe(50);
   });
+
+  it("only ever suggests weights the Eisenlink can actually load", () => {
+    const real = new Set([10, 15, 20, 25, 30, 35, 40, 45, 50]);
+    expect(clampWeight(12.5)).toBe(15);
+    expect(clampWeight(22)).toBe(20);
+    for (const ex of Object.values(EXERCISE_MAP)) {
+      if (!ex.equipment.includes("dumbbell")) continue;
+      const rx = { sets: 3, reps: ex.reps, kind: ex.kind, perSide: ex.perSide, rest: 60 } as const;
+      for (const lvl of [1, 2, 3] as const) {
+        expect(real.has(suggestWeight(ex, rx, lvl, []).weight), `${ex.id} L${lvl}`).toBe(true);
+        for (const w of [10, 25, 50]) {
+          for (const reps of [1, ex.reps[0], ex.reps[1]]) {
+            const log = { date: "2026-11-02", exercises: [{ exerciseId: ex.id, sets: [{ reps, weight: w, at: 0 }] }] } as unknown as WorkoutLog;
+            expect(real.has(suggestWeight(ex, rx, lvl, [log]).weight), `${ex.id} after ${reps}@${w}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
 });
 
 describe("trophies", () => {

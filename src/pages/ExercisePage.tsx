@@ -17,7 +17,7 @@ import { parseDay, relativeDay } from "../lib/dates";
 import { haptic, sound } from "../lib/feedback";
 import { actions, equipmentSet, useStore } from "../store/store";
 import type { SessionItem, SetLog } from "../store/types";
-import { BandDots, EQUIPMENT_INFO, EquipmentGlyph, FABRIC_BAND_LEVELS, MINI_BAND_LEVELS } from "../ui/equipment";
+import { BandDots, bandName, EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
 import { formatRx, repsText, restText } from "../ui/format";
 import { Icon } from "../ui/Icon";
 import { IconButton, ProgressRing, TopBar, toast } from "../ui/kit";
@@ -33,6 +33,7 @@ export function ExercisePage() {
   const itemIndex = key && active ? active.items.findIndex((i) => i.key === key) : -1;
   const item = itemIndex >= 0 && active ? active.items[itemIndex] : null;
   const ex: Exercise | undefined = item ? EXERCISE_MAP[item.exerciseId] : id ? EXERCISE_MAP[id] : undefined;
+  const band = ex?.band ? bandName(ex.band.type, ex.band.level) : null;
   useWakeLock(!!item);
 
   const standaloneRx = useMemo<Prescription | null>(() => {
@@ -144,12 +145,12 @@ export function ExercisePage() {
                 </div>
               )}
 
-              {ex.band && (
+              {band && ex.band && (
                 <div className="band-card card">
                   <BandDots type={ex.band.type} level={ex.band.level} />
                   <span>
-                    Use the <strong>{ex.band.type === "mini" ? MINI_BAND_LEVELS[ex.band.level - 1] : FABRIC_BAND_LEVELS[ex.band.level - 1]}</strong>{" "}
-                    {ex.band.type === "mini" ? "Gritin mini loop" : "Polygon hip band"}. Go one level up when 20 reps feel easy.
+                    Use the <strong>{band.level}</strong> {band.product} <span className="faint">({band.hint})</span>. Go one level up when 20 reps feel
+                    easy.
                   </span>
                 </div>
               )}

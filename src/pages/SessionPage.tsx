@@ -15,7 +15,7 @@ import { haptic, sound } from "../lib/feedback";
 import { useWakeLock } from "../lib/wakeLock";
 import { actions, useStore } from "../store/store";
 import type { ActiveSession, SessionItem } from "../store/types";
-import { BandDots } from "../ui/equipment";
+import { BandDots, bandName } from "../ui/equipment";
 import { rangeText } from "../ui/format";
 import { GoCountdown } from "../ui/GoCountdown";
 import { Icon } from "../ui/Icon";
@@ -362,7 +362,8 @@ function ExerciseRow({
               )}
               {ex.band && (
                 <span className="tag">
-                  <BandDots type={ex.band.type} level={ex.band.level} />
+                  <BandDots type={ex.band.type} level={ex.band.level} />{" "}
+                  {ex.band.type === "mini" ? bandName("mini", ex.band.level).hint : bandName("fabric", ex.band.level).level}
                 </span>
               )}
               {logged > 0 && !item.done && (

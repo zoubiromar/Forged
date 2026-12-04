@@ -690,7 +690,7 @@ export const PUSH: Exercise[] = [
     roles: ["isolation", "accessory", "finisher"],
     reps: [12, 15],
     perSide: true,
-    load: [10, 12.5, 20],
+    load: [10, 15, 20],
     steps: [
       "Stand tall with the dumbbell at your side, slight bend in the elbow.",
       "Raise it out to the side until your arm is parallel to the floor.",

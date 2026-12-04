@@ -2,9 +2,9 @@ import type { EquipmentId } from "../data/types";
 
 export const EQUIPMENT_INFO: Record<EquipmentId, { name: string; short: string; detail: string }> = {
   bench: { name: "Yoleo Adjustable Bench", short: "Bench", detail: "7 back positions (incline · flat · decline), 4 seat, 3 leg-holder positions" },
-  dumbbell: { name: "Eisenlink Adjustable Dumbbell", short: "Dumbbell", detail: "Single dumbbell, 10–50 lb in 5 lb steps (+2.5 lb plates)" },
+  dumbbell: { name: "Eisenlink Adjustable Dumbbell", short: "Dumbbell", detail: "Single dumbbell: 10, 15, 20 … 50 lb (5 lb steps)" },
   tower: { name: "RELIFE Power Tower", short: "Tower", detail: "Pull-up bar, dip handles, knee-raise pads, push-up grips" },
-  miniband: { name: "Gritin Mini Loop Bands", short: "Mini bands", detail: "5 latex loops: Light → XX-Heavy" },
+  miniband: { name: "Gritin Mini Loop Bands", short: "Mini bands", detail: "5 latex loops, 30 cm: green Light → blue → yellow → red → black XX-Heavy" },
   hipband: { name: "Polygon Fabric Hip Bands", short: "Hip bands", detail: "3 fabric loops: Light 14–25 · Medium 25–35 · Heavy 40–50 lb" },
 };
 
@@ -69,14 +69,25 @@ export function EquipmentGlyph({ id, size = 18 }: { id: EquipmentId | "bodyweigh
 }
 
 export const MINI_BAND_LEVELS = ["Light", "Medium", "Heavy", "X-Heavy", "XX-Heavy"];
+/** Gritin's colour code, lightest to heaviest. */
+export const MINI_BAND_COLOURS = ["green", "blue", "yellow", "red", "black"];
 export const FABRIC_BAND_LEVELS = ["Light", "Medium", "Heavy"];
+/** Polygon's rated tension per band. */
+export const FABRIC_BAND_TENSION = ["14–25 lb", "25–35 lb", "40–50 lb"];
+
+export function bandName(type: "mini" | "fabric", level: number): { level: string; hint: string; product: string } {
+  const i = Math.min(Math.max(level, 1), type === "mini" ? 5 : 3) - 1;
+  return type === "mini"
+    ? { level: MINI_BAND_LEVELS[i], hint: MINI_BAND_COLOURS[i], product: "Gritin mini loop" }
+    : { level: FABRIC_BAND_LEVELS[i], hint: FABRIC_BAND_TENSION[i], product: "Polygon hip band" };
+}
 
 export function BandDots({ type, level }: { type: "mini" | "fabric"; level: number }) {
   const total = type === "mini" ? 5 : 3;
   return (
     <span
       className="band-dots"
-      title={`${type === "mini" ? MINI_BAND_LEVELS[level - 1] : FABRIC_BAND_LEVELS[level - 1]} ${type === "mini" ? "mini loop" : "hip band"}`}
+      title={`${bandName(type, level).level} (${bandName(type, level).hint}) ${type === "mini" ? "mini loop" : "hip band"}`}
     >
       {Array.from({ length: total }, (_, i) => (
         <i key={i} className={i < level ? "on" : ""} />
