@@ -49,12 +49,16 @@ hash router, so `dist/` can also be dropped onto any static host later.
   bodyweight, mobility, prehab) plus a browser for all 147 exercises.
 - **Workout session** — exercises grouped Warm-up → Main work → Accessories → Core → Cool-down, each row with an
   animated image, sets × reps, suggested dumbbell weight or band level, a **reroll** button and a checkbox.
-  Supersets are bracketed, circuits show rounds. Finish logs the session to the calendar.
+  Supersets are bracketed, circuits show rounds. **Start** plays a 3-2-1-GO countdown; the screen stays awake while
+  you train. Finish logs the session to the calendar.
 - **Exercise page** — looping animation with play/pause, slow motion, a traced movement path and working-muscle
-  glow; set tracker with reps/weight steppers, auto rest timer (beeps + vibration), timed holds, progression advice.
+  glow; set tracker with reps/weight steppers, timed holds, progression advice and your best set. The rest timer
+  (beeps + vibration) keeps counting if you go back to the list, and taps through to the exercise.
 - **Calendar** — month view with trained days lit by session size, PR markers, day details, a coach forecast for
-  future days and a monthly muscle-group breakdown.
-- **Summary** — confetti, stats, personal records, how-did-it-feel rating and the muscles hit.
+  future days, an 8-week chart against your weekly goal, personal bests, a monthly muscle-group breakdown and a
+  shelf of 20 trophies.
+- **Summary** — confetti, stats, personal records, trophies unlocked, how-did-it-feel rating (it feeds the coach's
+  fatigue estimate) and the muscles hit.
 - **Settings** — 10 themes (Crimson is the red/black/white default; every theme recolours the UI *and* the
   animations), profile, units, weekly goal, equipment, sound/vibration, backup export/import.
 
