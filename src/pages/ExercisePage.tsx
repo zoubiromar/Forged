@@ -1,7 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { sessionContext } from "../app/coach";
+import { restTimer } from "../app/rest";
+import { useCountdown } from "../ui/RestTimer";
+import { useWakeLock } from "../lib/wakeLock";
 import { Figure } from "../anim/Figure";
 import { CATEGORY_OF, EXERCISE_MAP } from "../data/exercises";
 import { MUSCLES } from "../data/muscles";
@@ -9,14 +12,15 @@ import type { Exercise, Prescription } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
 import { prescribe, reroll } from "../engine/generate";
 import { DB_MAX, DB_MIN, DB_STEP, lastPerformance, suggestWeight, toUnits } from "../engine/progression";
-import { clock, parseDay, relativeDay } from "../lib/dates";
+import { personalBests } from "../engine/stats";
+import { parseDay, relativeDay } from "../lib/dates";
 import { haptic, sound } from "../lib/feedback";
 import { actions, equipmentSet, useStore } from "../store/store";
 import type { SessionItem, SetLog } from "../store/types";
 import { BandDots, EQUIPMENT_INFO, EquipmentGlyph, FABRIC_BAND_LEVELS, MINI_BAND_LEVELS } from "../ui/equipment";
 import { formatRx, repsText, restText } from "../ui/format";
 import { Icon } from "../ui/Icon";
-import { ExerciseThumb, IconButton, ProgressRing, TopBar, toast } from "../ui/kit";
+import { IconButton, ProgressRing, TopBar, toast } from "../ui/kit";
 import { MuscleMap } from "../ui/MuscleMap";
 import "./exercise.css";
 
@@ -29,6 +33,7 @@ export function ExercisePage() {
   const itemIndex = key && active ? active.items.findIndex((i) => i.key === key) : -1;
   const item = itemIndex >= 0 && active ? active.items[itemIndex] : null;
   const ex: Exercise | undefined = item ? EXERCISE_MAP[item.exerciseId] : id ? EXERCISE_MAP[id] : undefined;
+  useWakeLock(!!item);
 
   const standaloneRx = useMemo<Prescription | null>(() => {
     if (!ex) return null;
@@ -52,6 +57,7 @@ export function ExercisePage() {
   const rx = item?.rx ?? standaloneRx!;
   const next = active && itemIndex >= 0 ? active.items.slice(itemIndex + 1).find((i) => !i.done) : undefined;
   const last = lastPerformance(ex.id, logs);
+  const best = personalBests(logs.map((l) => ({ ...l, exercises: l.exercises.filter((e) => e.exerciseId === ex.id) })), 1)[0];
   const weightInfo = ex.load && ex.equipment.includes("dumbbell") ? suggestWeight(ex, rx, settings.level, logs) : null;
 
   const swap = () => {
@@ -192,7 +198,14 @@ export function ExercisePage() {
                 <section className="ex-sec">
                   <h3>Last time</h3>
                   <div className="card history">
-                    <div className="faint">{relativeDay(new Date(), parseDay(last.date))}</div>
+                    <div className="hist-head">
+                      <span className="faint">{relativeDay(new Date(), parseDay(last.date))}</span>
+                      {best && (
+                        <span className="chip chip--soft">
+                          <Icon name="trophy" size={13} /> Best {toUnits(best.weight, settings.units)} {settings.units} × {best.reps}
+                        </span>
+                      )}
+                    </div>
                     <div className="hist-sets">
                       {last.sets.map((s, i) => (
                         <span key={i} className="hist-set">
@@ -300,7 +313,6 @@ function SetTracker({
   const lastSet = item.sets[item.sets.length - 1];
   const [reps, setReps] = useState<number>(lastSet?.reps ?? (isTime ? rx.reps[1] : rx.reps[1]));
   const [weight, setWeight] = useState<number>(lastSet?.weight ?? rx.weight ?? 0);
-  const [rest, setRest] = useState<{ end: number; total: number } | null>(null);
   const [work, setWork] = useState<{ end: number; total: number } | null>(null);
   const setsDone = item.sets.length;
   const complete = item.done || setsDone >= rx.sets;
@@ -318,9 +330,9 @@ function SetTracker({
     if (willComplete) {
       sound.check();
       toast(`${ex.name} complete`);
-      setRest(null);
+      restTimer.stop();
     } else if (autoRest) {
-      setRest({ end: Date.now() + rx.rest * 1000, total: rx.rest });
+      restTimer.start(rx.rest, ex.id, `/session/${item.key}`);
     }
   };
 
@@ -375,14 +387,14 @@ function SetTracker({
         <>
           <div className="steppers">
             <Stepper value={reps} onChange={setReps} step={isTime ? 5 : 1} min={1} max={isTime ? 180 : 60} label={isTime ? "Seconds" : "Reps"} suffix={isTime ? "s" : undefined} />
-            {rx.weight !== undefined && <Stepper value={weight} onChange={setWeight} step={DB_STEP} min={DB_MIN} max={DB_MAX} label={`Weight (lb)`} />}
+            {rx.weight !== undefined && <Stepper value={weight} onChange={setWeight} step={DB_STEP} min={DB_MIN} max={DB_MAX} label={units === "kg" ? `Weight (lb · ${toUnits(weight, "kg")} kg)` : "Weight (lb)"} />}
           </div>
           {isTime ? (
             <button
               className="btn btn--primary btn--block log-btn"
               onClick={() => {
                 sound.go();
-                setRest(null);
+                restTimer.stop();
                 setWork({ end: Date.now() + reps * 1000, total: reps });
               }}
             >
@@ -439,62 +451,7 @@ function SetTracker({
         sound.go();
         log(reps);
       }} onCancel={() => setWork(null)} />}</AnimatePresence>
-      <AnimatePresence>{rest && !work && <RestTimer key="rest" end={rest.end} total={rest.total} onDone={() => setRest(null)} onAdd={(s) => setRest((r) => (r ? { end: r.end + s * 1000, total: r.total + s } : r))} nextThumb={ex.id} />}</AnimatePresence>
     </div>
-  );
-}
-
-function useCountdown(end: number, onDone: () => void) {
-  const [left, setLeft] = useState(Math.max(0, (end - Date.now()) / 1000));
-  const doneRef = useRef(onDone);
-  doneRef.current = onDone;
-  const beeped = useRef<Set<number>>(new Set());
-  useEffect(() => {
-    beeped.current = new Set();
-    const t = setInterval(() => {
-      const l = Math.max(0, (end - Date.now()) / 1000);
-      setLeft(l);
-      const whole = Math.ceil(l);
-      if (whole <= 3 && whole > 0 && !beeped.current.has(whole)) {
-        beeped.current.add(whole);
-        sound.tick();
-        haptic(10);
-      }
-      if (l <= 0) {
-        clearInterval(t);
-        haptic([30, 30, 60]);
-        doneRef.current();
-      }
-    }, 100);
-    return () => clearInterval(t);
-  }, [end]);
-  return left;
-}
-
-function RestTimer({ end, total, onDone, onAdd, nextThumb }: { end: number; total: number; onDone: () => void; onAdd: (s: number) => void; nextThumb: string }) {
-  const left = useCountdown(end, () => {
-    sound.go();
-    onDone();
-  });
-  return (
-    <motion.div className="timer-sheet" initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 120, opacity: 0 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-      <ProgressRing value={left / total} size={76} stroke={6}>
-        <span className="display timer-num">{clock(left)}</span>
-      </ProgressRing>
-      <div className="timer-text">
-        <div className="eyebrow">Rest</div>
-        <strong>Breathe. Next set when the ring empties.</strong>
-      </div>
-      <ExerciseThumb id={nextThumb} size={0} className="timer-thumb" />
-      <div className="timer-actions">
-        <button className="chip" onClick={() => onAdd(15)}>
-          +15s
-        </button>
-        <button className="chip chip--accent" onClick={onDone}>
-          <Icon name="skip" size={14} /> Skip
-        </button>
-      </div>
-    </motion.div>
   );
 }
 

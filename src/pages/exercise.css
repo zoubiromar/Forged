@@ -385,68 +385,6 @@
   width: 100%;
 }
 
-.timer-sheet {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--safe-bottom) + 14px);
-  transform: translateX(-50%);
-  z-index: 60;
-  width: min(560px, calc(100% - 24px));
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border-radius: 26px;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-  box-shadow:
-    var(--shadow-2),
-    0 0 40px -12px var(--glow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.timer-sheet--work {
-  border-color: var(--accent);
-}
-
-.timer-num {
-  font-size: 22px;
-}
-
-.timer-text {
-  flex: 1;
-  min-width: 0;
-  font-size: 13.5px;
-}
-
-.timer-text .eyebrow {
-  color: var(--accent-hi);
-}
-
-.timer-thumb {
-  width: 52px !important;
-  height: 52px !important;
-}
-
-@media (max-width: 460px) {
-  .timer-thumb {
-    display: none;
-  }
-}
-
-.timer-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.timer-actions .chip {
-  height: 32px;
-  justify-content: center;
-  cursor: pointer;
-}
-
 .band-card {
   display: flex;
   align-items: center;
@@ -596,4 +534,11 @@
 .hist-set small {
   font-size: 14px;
   color: var(--text-3);
+}
+
+.hist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }

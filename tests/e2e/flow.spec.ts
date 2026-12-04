@@ -71,6 +71,17 @@ test("exercise page logs sets and starts the rest timer", async ({ page }) => {
   await page.getByRole("button", { name: /log set 1|start .*set 1/i }).click();
   await expect(page.locator(".timer-sheet")).toBeVisible();
   await expect(page.locator(".bubble.is-on")).toHaveCount(1);
+
+  // The countdown keeps running on the workout list and links back to the exercise.
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page).toHaveURL(/#\/session$/);
+  const timer = page.getByRole("timer", { name: "Rest timer" });
+  await expect(timer).toBeVisible();
+  await expect(timer).toHaveClass(/timer-sheet--raised/);
+  await timer.locator(".timer-link").click();
+  await expect(page.locator(".stage")).toBeVisible();
+  await timer.getByRole("button", { name: /skip/i }).click();
+  await expect(timer).toHaveCount(0);
 });
 
 test("opening another workout while one is in progress asks first", async ({ page }) => {

@@ -32,7 +32,8 @@
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-areas:
       "cal day"
-      "mix day";
+      "cal prog"
+      "mix prog";
     align-items: start;
   }
   .cal {
@@ -43,6 +44,9 @@
   }
   .month-mix {
     grid-area: mix;
+  }
+  .progress {
+    grid-area: prog;
   }
 }
 
@@ -408,4 +412,136 @@
   text-align: right;
   font-weight: 800;
   color: var(--text);
+}
+
+.progress {
+  padding: 16px;
+}
+
+.bars {
+  padding-top: 20px;
+}
+
+.bars-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  height: 120px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bars-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  pointer-events: none;
+}
+
+.bars-goal::after {
+  content: "goal";
+  position: absolute;
+  right: 0;
+  top: -15px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+
+.bar i {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--surface-3);
+  min-height: 3px;
+}
+
+.bar.is-hit i {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent-lo));
+  box-shadow: 0 8px 18px -10px var(--glow);
+}
+
+.bar-n {
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-style: normal;
+  color: var(--text-2);
+}
+
+.bars-labels {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bars-labels small {
+  font-size: 10px;
+  text-align: center;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.bests li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.best-rank {
+  width: 20px;
+  font-size: 20px;
+  color: var(--accent-hi);
+}
+
+.best-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.best-val {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.best-val small {
+  font-family: var(--font-body);
+  font-size: 11px;
+  margin: 0 3px 0 1px;
+  color: var(--text-3);
 }

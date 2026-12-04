@@ -4,7 +4,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { GROUPS, MUSCLES, type GroupId } from "../data/muscles";
 import { rankTemplates } from "../engine/coach";
 import { toUnits } from "../engine/progression";
-import { logsByDay, totals, weekStreak } from "../engine/stats";
+import { lastWeeks, logsByDay, personalBests, totals, weekStreak } from "../engine/stats";
+import { EXERCISE_MAP } from "../data/exercises";
 import { addDays, dayKey, formatDuration, MONTHS, parseDay, startOfWeek, WEEKDAYS_LONG, WEEKDAYS_SHORT } from "../lib/dates";
 import { actions, equipmentSet, useStore } from "../store/store";
 import type { WorkoutLog } from "../store/types";
@@ -121,6 +122,8 @@ export function CalendarPage() {
         </section>
 
         <DayPanel dateKey={selected} logs={byDay.get(selected) ?? []} />
+
+        <Progress />
 
         {monthLogs.length > 0 && (
           <section className="card month-mix">
@@ -304,3 +307,58 @@ function LogCard({ log, units, onDelete }: { log: WorkoutLog; units: "lb" | "kg"
   );
 }
 
+
+function Progress() {
+  const logs = useStore((s) => s.logs);
+  const settings = useStore((s) => s.settings);
+  const weeks = lastWeeks(logs, new Date(), settings.weekStart, 8);
+  const bests = personalBests(logs, 6);
+  const max = Math.max(settings.weeklyGoal + 1, ...weeks.map((w) => w.sessions));
+  if (logs.length === 0) return null;
+  return (
+    <section className="card progress">
+      <div className="section-title" style={{ marginTop: 4 }}>
+        <h2>Last 8 weeks</h2>
+        <span className="faint">goal {settings.weeklyGoal}/week</span>
+      </div>
+      <div className="bars">
+        <div className="bars-plot">
+          <div className="bars-goal" style={{ bottom: `${(settings.weeklyGoal / max) * 100}%` }} />
+          {weeks.map((w, i) => (
+            <div key={i} className={`bar ${w.sessions >= settings.weeklyGoal ? "is-hit" : ""}`}>
+              <motion.i initial={{ height: 0 }} animate={{ height: `${(w.sessions / max) * 100}%` }} transition={{ delay: i * 0.05, type: "spring", stiffness: 140, damping: 18 }}>
+                {w.sessions > 0 && <span className="bar-n">{w.sessions}</span>}
+              </motion.i>
+            </div>
+          ))}
+        </div>
+        <div className="bars-labels">
+          {weeks.map((w, i) => (
+            <small key={i}>
+              {MONTHS[w.start.getMonth()].slice(0, 3)} {w.start.getDate()}
+            </small>
+          ))}
+        </div>
+      </div>
+      {bests.length > 0 && (
+        <>
+          <div className="section-title">
+            <h2>Personal bests</h2>
+          </div>
+          <ul className="bests">
+            {bests.map((b, i) => (
+              <li key={b.exerciseId}>
+                <span className="best-rank display">{i + 1}</span>
+                <span className="best-name">{EXERCISE_MAP[b.exerciseId]?.name}</span>
+                <span className="best-val display">
+                  {toUnits(b.weight, settings.units)}
+                  <small>{settings.units}</small> × {b.reps}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}

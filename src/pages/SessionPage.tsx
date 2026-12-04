@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sessionContext } from "../app/coach";
+import { useWakeLock } from "../lib/wakeLock";
+import { restTimer } from "../app/rest";
 import { EXERCISE_MAP } from "../data/exercises";
 import { GROUPS } from "../data/muscles";
 import type { Role } from "../data/types";
@@ -43,6 +45,7 @@ export function SessionPage() {
   const [spin, setSpin] = useState<Record<string, number>>({});
   const [ending, setEnding] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
+  useWakeLock(!!active?.startedAt);
 
   if (!active) {
     return (
@@ -100,6 +103,7 @@ export function SessionPage() {
   const finish = () => {
     const log = actions.finishActive();
     if (log) {
+      restTimer.stop();
       sound.win();
       haptic([30, 50, 30, 50, 120]);
       nav(`/summary/${log.id}`, { replace: true });
@@ -107,6 +111,7 @@ export function SessionPage() {
   };
 
   const discard = () => {
+    restTimer.stop();
     actions.setActive(null);
     setEnding(false);
     nav("/");

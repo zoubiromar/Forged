@@ -5,6 +5,7 @@ import { useStore } from "./store/store";
 import { applyTheme } from "./theme/themes";
 import { Toaster } from "./ui/kit";
 import { Onboarding } from "./ui/Onboarding";
+import { GlobalRestTimer } from "./ui/RestTimer";
 import { HomePage } from "./pages/HomePage";
 import { TodayPage } from "./pages/TodayPage";
 import { LibraryPage } from "./pages/LibraryPage";
@@ -75,6 +76,7 @@ export default function App() {
         <div className="app-bg" />
         <AnimatedRoutes />
         <FirstRun />
+        <GlobalRestTimer />
         <Toaster />
       </div>
     </HashRouter>

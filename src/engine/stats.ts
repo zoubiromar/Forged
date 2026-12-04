@@ -46,3 +46,46 @@ export function totals(logs: WorkoutLog[]) {
   }
   return { workouts: logs.length, seconds, sets, volume };
 }
+
+export interface WeekBar {
+  start: Date;
+  sessions: number;
+  sets: number;
+}
+
+export function lastWeeks(logs: WorkoutLog[], now: Date, weekStart: 0 | 1, count = 8): WeekBar[] {
+  const out: WeekBar[] = [];
+  const first = addDays(startOfWeek(now, weekStart), -7 * (count - 1));
+  for (let w = 0; w < count; w++) {
+    const start = addDays(first, w * 7);
+    const from = dayKey(start);
+    const to = dayKey(addDays(start, 6));
+    const inWeek = logs.filter((l) => l.date >= from && l.date <= to);
+    out.push({ start, sessions: new Set(inWeek.map((l) => l.date)).size, sets: inWeek.reduce((a, l) => a + l.totalSets, 0) });
+  }
+  return out;
+}
+
+export interface PersonalBest {
+  exerciseId: string;
+  weight: number;
+  reps: number;
+  date: string;
+  score: number;
+}
+
+/** Best dumbbell effort per exercise, ranked by estimated one-rep max. */
+export function personalBests(logs: WorkoutLog[], limit = 6): PersonalBest[] {
+  const best = new Map<string, PersonalBest>();
+  for (const l of logs) {
+    for (const e of l.exercises) {
+      for (const s of e.sets) {
+        if (!s.weight) continue;
+        const score = s.weight * (1 + s.reps / 30);
+        const cur = best.get(e.exerciseId);
+        if (!cur || score > cur.score) best.set(e.exerciseId, { exerciseId: e.exerciseId, weight: s.weight, reps: s.reps, date: l.date, score });
+      }
+    }
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, limit);
+}

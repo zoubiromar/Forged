@@ -22,6 +22,7 @@ export interface MuscleState {
 export type MuscleStates = Record<MuscleId, MuscleState>;
 
 const HOUR = 3600 * 1000;
+const FEEL_FACTOR = [1, 0.85, 0.95, 1, 1.08, 1.18];
 
 /** Effective-set contribution of one exercise to each muscle. */
 export function exerciseLoad(ex: Exercise, sets: number): Partial<Record<MuscleId, number>> {
@@ -55,7 +56,9 @@ export function muscleStates(logs: WorkoutLog[], now: number): MuscleStates {
       if (load <= 0) continue;
       const hours = (now - log.finishedAt) / HOUR;
       if (hours < 0) continue;
-      const f0 = Math.min(1.15, load / info.saturation);
+      // How the session felt nudges the fatigue estimate (Easy 0.85× … Brutal 1.18×).
+      const feel = log.feel ? FEEL_FACTOR[log.feel] : 1;
+      const f0 = Math.min(1.2, (load / info.saturation) * feel);
       fatigue += f0 * Math.exp(-hours / tau);
       if (hours <= 24 * 7) weekly += load;
       if (load >= 1.5 && (last === null || log.finishedAt > last)) last = log.finishedAt;
