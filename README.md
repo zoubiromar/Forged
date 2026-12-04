@@ -1,5 +1,9 @@
 # Forge — home strength coach
 
+**Live app: [zoubiromar.github.io/Forged](https://zoubiromar.github.io/Forged/)** — open it on your phone and use
+**Share → Add to Home Screen** (iPhone) or **⋮ → Install app** (Android). It works offline once installed and keeps
+your workouts on the device.
+
 A personal workout app built around one specific home gym:
 
 | Gear | What the app uses it for |
@@ -14,10 +18,9 @@ A personal workout app built around one specific home gym:
 Nothing else is ever programmed. Switch any piece off in **Settings → My gym** (e.g. when travelling) and every
 workout, coach suggestion and reroll adapts.
 
-## Run it
+## Run it locally
 
 ```bash
-cd forge
 npm install
 npm run dev            # http://localhost:5180
 ```
@@ -38,7 +41,13 @@ npm run preview:phone  # serves the production build on the network
 ```
 
 Then use **Share → Add to Home Screen** (iOS) or **Install app** (Android). The build uses relative paths and a
-hash router, so `dist/` can also be dropped onto any static host later.
+hash router, so `dist/` works on any static host.
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it installs, runs the unit tests, builds and publishes
+`dist/` to GitHub Pages (Settings → Pages → Source: GitHub Actions). Run it by hand from the Actions tab with
+**Run workflow**.
 
 ## What's inside
 
@@ -95,7 +104,13 @@ keyframed poses with easing, and SVG props drawn after the real equipment (squar
 red-pad tower, both band types). Colours are CSS variables, so themes restyle everything. A single shared
 `requestAnimationFrame` loop drives every figure and pauses off-screen ones.
 
-`/#/dev/gallery` shows every animation in a grid (`?only=curl`, `?page=0`, `?size=400`, `?freeze=0.5`).
+Blending between keyframes is anatomical: limbs blend in one consistent representation, joints keep their bend
+side, knees and hips stay inside their ranges, feet pivot on the ball of the foot, and moves that keep their
+direction flow through waypoints without stopping. `src/anim/anim.test.ts` samples every animation 480 times per
+loop and fails on backward knees, joints popping sides, sudden jumps, limbs through the floor or a loop seam.
+
+`/#/dev/gallery` shows every animation in a grid (`?ids=pullup,burpee`, `?only=curl`, `?page=0`, `?size=400`,
+`?freeze=0.5`).
 
 ## Data
 
@@ -106,7 +121,7 @@ replacing anything; on a new phone the first-run screen has **Restore a backup**
 ## Tests
 
 ```bash
-npm test                                         # library integrity, coach, generator, reroll, progression
+npm test                                         # library, animation quality, coach, generator, reroll, progression
 CHROME_PATH=/path/to/chrome npm run test:e2e      # phone + desktop user flows (needs the dev server port free or running)
 ```
 
