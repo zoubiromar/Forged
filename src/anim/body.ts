@@ -55,7 +55,7 @@ export const isIK = (l: Limb): l is LimbIK => "ik" in l;
  * Two-bone IK. Returns the middle joint and the (possibly clamped) end point.
  * The pole decides which of the two mirror solutions is used.
  */
-export function solveTwoBone(root: Vec, target: Vec, l1: number, l2: number, pole: Vec): [Vec, Vec] {
+export function solveTwoBone(root: Vec, target: Vec, l1: number, l2: number, pole: Vec, side?: 1 | -1): [Vec, Vec] {
   const d = sub(target, root);
   let dist = len(d);
   const maxReach = l1 + l2 - 0.05;
@@ -68,6 +68,7 @@ export function solveTwoBone(root: Vec, target: Vec, l1: number, l2: number, pol
   const a = Math.acos(Math.max(-1, Math.min(1, cosA))) / D2R;
   const c1 = add(root, mul(rot(u, a), l1));
   const c2 = add(root, mul(rot(u, -a), l1));
+  if (side) return [side > 0 ? c1 : c2, end];
   const p = norm(pole);
   const s1 = (c1[0] - root[0]) * p[0] + (c1[1] - root[1]) * p[1];
   const s2 = (c2[0] - root[0]) * p[0] + (c2[1] - root[1]) * p[1];
@@ -77,7 +78,7 @@ export function solveTwoBone(root: Vec, target: Vec, l1: number, l2: number, pol
 const ARM_POLE: Vec = [-0.4, -1];
 const LEG_POLE: Vec = [1, 0.15];
 
-function limb(root: Vec, spec: Limb, l1: number, l2: number, defaultPole: Vec, neck: Vec, up: Vec): [Vec, Vec] {
+function limb(root: Vec, spec: Limb, l1: number, l2: number, defaultPole: Vec, neck: Vec, up: Vec, naturalSide?: 1 | -1): [Vec, Vec] {
   const s1 = spec.len?.[0] ?? 1;
   const s2 = spec.len?.[1] ?? 1;
   if (isIK(spec)) {
@@ -86,7 +87,7 @@ function limb(root: Vec, spec: Limb, l1: number, l2: number, defaultPole: Vec, n
       const fwd: Vec = [up[1], -up[0]];
       target = add(neck, add(mul(fwd, spec.ik[0]), mul(up, spec.ik[1])));
     }
-    return solveTwoBone(root, target, l1 * s1, l2 * s2, spec.pole ?? defaultPole);
+    return solveTwoBone(root, target, l1 * s1, l2 * s2, spec.pole ?? defaultPole, spec.side ?? (spec.pole ? undefined : naturalSide));
   }
   const mid = add(root, mul(dir(spec.fk[0]), l1 * s1));
   const end = add(mid, mul(dir(spec.fk[1]), l2 * s2));
@@ -103,10 +104,32 @@ function foot(ankle: Vec, deg: number): { heel: Vec; toe: Vec } {
   };
 }
 
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Default foot angle. A loaded foot pivots so the ball of the foot stays on the floor (flat when the ankle is low,
+ * up on the toes as it rises); a foot in the air relaxes with the shin. The two blend smoothly by ankle height, so a
+ * foot never snaps between poses.
+ */
 function defaultFoot(knee: Vec, ankle: Vec): number {
-  if (ankle[1] < 9.5) return 90;
   const shin = angleOf(sub(ankle, knee));
-  return shin - 68;
+  const relaxed = shin - 68;
+  const h = ankle[1];
+  const s = ((shin % 360) + 360) % 360;
+  // Only a shin pointing down-ish carries weight through the foot (standing, kneeling, planks, lunges); fade in
+  // and out of that range so a swinging leg never snaps its foot.
+  const loaded = smooth(95, 125, s) * (1 - smooth(275, 305, s)) * (1 - smooth(17, 26, h));
+  if (loaded <= 0) return relaxed;
+  // Angle at which the toe pad just touches the floor: 15.5·cos θ − 4.2·sin θ = 2.8 − h.
+  const R = 16.06;
+  const phi = 15.16;
+  const c = Math.max(-1, Math.min(1, (2.8 - h) / R));
+  const contact = Math.max(90, Math.acos(c) / D2R - phi);
+  const d = ((((contact - relaxed + 180) % 360) + 360) % 360) - 180;
+  return relaxed + d * loaded;
 }
 
 export function solve(pose: Pose, view: "side" | "front" = "side"): Skeleton {
@@ -142,8 +165,10 @@ export function solve(pose: Pose, view: "side" | "front" = "side"): Skeleton {
 
   const [elbowN, gripN] = limb(shoulderN, pose.aN, BODY.upperArm, BODY.forearm, armPoleN, neck, up);
   const [elbowF, gripF] = limb(shoulderF, pose.aF, BODY.upperArm, BODY.forearm, armPoleF, neck, up);
-  const [kneeN, ankleN] = limb(hipN, pose.lN, BODY.thigh, BODY.shin, legPoleN, neck, up);
-  const [kneeF, ankleF] = limb(hipF, pose.lF, BODY.thigh, BODY.shin, legPoleF, neck, up);
+  // In profile a knee only ever bends forward of the hip→ankle line (counter-clockwise for a figure facing +x).
+  const knee: 1 | undefined = view === "side" ? 1 : undefined;
+  const [kneeN, ankleN] = limb(hipN, pose.lN, BODY.thigh, BODY.shin, legPoleN, neck, up, knee);
+  const [kneeF, ankleF] = limb(hipF, pose.lF, BODY.thigh, BODY.shin, legPoleF, neck, up, knee);
 
   const footN = pose.fN ?? (view === "front" ? 180 : defaultFoot(kneeN, ankleN));
   const footF = pose.fF ?? (view === "front" ? 180 : defaultFoot(kneeF, ankleF));

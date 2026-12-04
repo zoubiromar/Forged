@@ -504,8 +504,8 @@ export const CORE: Exercise[] = [
     anim: {
       frames: [
         pose({ ...plankHi, aN: IK(56, 4, [-1, 0.4]), aF: IK(56, 4, [-1, 0.4]), ...toes }),
-        pose({ ...plankHi, aN: IK(60, 52, [0.3, 1]), aF: IK(56, 4, [-1, 0.4]), ...toes }),
-        pose({ ...plankHi, aN: IK(56, 4, [-1, 0.4]), aF: IK(60, 52, [0.3, 1]), ...toes }),
+        pose({ ...plankHi, aN: IK(62, 50, [-1, 0.4]), aF: IK(56, 4, [-1, 0.4]), ...toes }),
+        pose({ ...plankHi, aN: IK(56, 4, [-1, 0.4]), aF: IK(62, 50, [-1, 0.4]), ...toes }),
       ],
       seq: SEQ.alt(0.45, 0.45, 0.15),
       trace: "gripN",
@@ -534,8 +534,8 @@ export const CORE: Exercise[] = [
       view: "front",
       props: [db("both", "side")],
       frames: [
-        pose({ hip: [0, 14], torso: -5, aN: IK(-28, 38, [-1, -0.5]), aF: IK(-15, 40, [1, -0.5]), lN: FK(320, 200, [0.5, 0.7]), lF: FK(40, 160, [0.5, 0.7]) }),
-        pose({ hip: [0, 14], torso: 5, aN: IK(15, 40, [-1, -0.5]), aF: IK(28, 38, [1, -0.5]), lN: FK(320, 200, [0.5, 0.7]), lF: FK(40, 160, [0.5, 0.7]) }),
+        pose({ hip: [0, 14], torso: -5, aN: IK(-28, 38, [-1, -0.5]), aF: IK(-15, 40, [1, -0.5]), lN: FK(320, 200, [0.5, 0.6]), lF: FK(40, 160, [0.5, 0.6]) }),
+        pose({ hip: [0, 14], torso: 5, aN: IK(15, 40, [-1, -0.5]), aF: IK(28, 38, [1, -0.5]), lN: FK(320, 200, [0.5, 0.6]), lF: FK(40, 160, [0.5, 0.6]) }),
       ],
       seq: [{ to: 1, dur: 0.75, effort: true }, { hold: 0.2 }, { to: 0, dur: 0.75, effort: true }, { hold: 0.2 }],
       trace: "gripN",
@@ -781,7 +781,7 @@ export const CORE: Exercise[] = [
       props: [tower(-26)],
       frames: [
         pose({ hip: [2.1, 121.2], torso: -5, ...barGrip, lN: FK(178, 180), lF: FK(180, 182) }),
-        pose({ hip: [15, 128], torso: -29, ...barGrip, lN: IK(7, 213, [1, 0]), lF: IK(9, 212, [1, 0]) }),
+        pose({ hip: [15, 128], torso: -29, ...barGrip, lN: IK(7, 213), lF: IK(9, 212) }),
       ],
       seq: SEQ.lift(1.0, 1.7, 0.25),
       trace: "ankleN",

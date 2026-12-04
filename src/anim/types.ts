@@ -15,6 +15,11 @@ export interface LimbIK {
   rel?: "torso";
   /** Projected length multipliers for upper and lower segment (foreshortening). */
   len?: readonly [number, number];
+  /**
+   * Which side of the root→target line the elbow/knee sits on (+1 counter-clockwise, -1 clockwise).
+   * Set by the timeline so a joint never flips sides mid-move; overrides the pole.
+   */
+  side?: 1 | -1;
 }
 
 export interface LimbFK {
@@ -42,7 +47,7 @@ export interface Pose {
   sh?: number;
 }
 
-export type Ease = "inOut" | "in" | "out" | "linear" | "snap" | "spring";
+export type Ease = "inOut" | "in" | "out" | "linear" | "snap" | "spring" | "steady";
 
 export type Step = { to: number; dur: number; ease?: Ease; effort?: boolean } | { hold: number };
 

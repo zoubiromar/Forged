@@ -404,7 +404,7 @@ export const LEGS: Exercise[] = [
       props: [aboveKnees()],
       frames: [
         pose({ hip: [0, 93.4], aN: CH(-14, -46, [-1, 0]), aF: CH(14, -46, [1, 0]), lN: IK(-12, 7, [-1, 0.3]), lF: FK(176, 180) }),
-        pose({ hip: [-6, 58], aN: CH(-14, -46, [-1, 0]), aF: CH(14, -46, [1, 0]), lN: IK(-12, 7, [-1, 0.3]), lF: FK(202, 188, [1, 0.32]) }),
+        pose({ hip: [-6, 58], aN: CH(-14, -46, [-1, 0]), aF: CH(14, -46, [1, 0]), lN: IK(-12, 7, [-1, 0.3]), lF: FK(202, 188, [1, 0.26]) }),
       ],
       seq: SEQ.press(1.2, 0.9),
       trace: "hip",

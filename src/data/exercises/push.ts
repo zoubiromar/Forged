@@ -415,8 +415,8 @@ export const PUSH: Exercise[] = [
     anim: {
       frames: [
         pose({ hip: [-14, 80], torso: 129, aN: IK(40, 4, [-1, 0.4]), aF: IK(40, 4, [-1, 0.4]), lN: IK(-70, 14, P.down), lF: IK(-70, 14, P.down) }),
-        pose({ hip: [-5, 26], torso: 84, aN: IK(40, 4, [-1, 0.4]), aF: IK(40, 4, [-1, 0.4]), lN: IK(-70, 14, P.down), lF: IK(-70, 14, P.down) }),
-        pose({ hip: [8, 20], torso: 35, head: -15, aN: IK(40, 4, [-1, 0.4]), aF: IK(40, 4, [-1, 0.4]), lN: IK(-70, 14, P.down), lF: IK(-70, 14, P.down) }),
+        pose({ hip: [15, 27], torso: 84, aN: IK(40, 4, [-1, 0.4]), aF: IK(40, 4, [-1, 0.4]), lN: IK(-70, 14, P.down), lF: IK(-70, 14, P.down) }),
+        pose({ hip: [14, 21], torso: 35, head: -15, aN: IK(40, 4, [-1, 0.4]), aF: IK(40, 4, [-1, 0.4]), lN: IK(-70, 14, P.down), lF: IK(-70, 14, P.down) }),
       ],
       seq: [{ to: 1, dur: 1.0 }, { to: 2, dur: 0.8, effort: true }, { hold: 0.4 }, { to: 1, dur: 0.8 }, { to: 0, dur: 1.0, effort: true }, { hold: 0.3 }],
       trace: "neck",
@@ -475,7 +475,7 @@ export const PUSH: Exercise[] = [
         pose({ hip: [-10, 148], torso: 10, aN: IK(2, 137, [-1, 0.3]), aF: IK(2, 137, [-1, 0.3]), lN: FK(192, 228), lF: FK(196, 234) }),
         pose({ hip: [-13, 124], torso: 22, aN: IK(2, 137, [-1, 0.5]), aF: IK(2, 137, [-1, 0.5]), lN: FK(196, 232), lF: FK(200, 238) }),
       ],
-      seq: [{ to: 1, dur: 4.0, ease: "linear", effort: true }, { hold: 0.2 }, { to: 0, dur: 0.6, ease: "out" }, { hold: 0.6 }],
+      seq: [{ to: 1, dur: 4.0, ease: "steady", effort: true }, { hold: 0.2 }, { to: 0, dur: 0.8 }, { hold: 0.6 }],
       trace: "neck",
     },
   }),
@@ -672,8 +672,8 @@ export const PUSH: Exercise[] = [
     anim: {
       props: [bench(0, { x: -70 })],
       frames: [
-        pose({ hip: [28, 108], torso: 178, aN: IK(31, 4, [-1, 0.4]), aF: IK(31, 4, [-1, 0.4]), lN: IK(-40, 58, P.up), lF: IK(-40, 58, P.up) }),
-        pose({ hip: [37, 96], torso: 178, aN: IK(31, 4, [-1, 0.5]), aF: IK(31, 4, [-1, 0.5]), lN: IK(-40, 58, P.up), lF: IK(-40, 58, P.up) }),
+        pose({ hip: [28, 108], torso: 178, aN: IK(31, 4, [-1, 0.4]), aF: IK(31, 4, [-1, 0.4]), lN: IK(-40, 58), lF: IK(-40, 58) }),
+        pose({ hip: [37, 96], torso: 178, aN: IK(31, 4, [-1, 0.5]), aF: IK(31, 4, [-1, 0.5]), lN: IK(-40, 58), lF: IK(-40, 58) }),
       ],
       seq: SEQ.press(1.5, 1.0),
       trace: "head",
@@ -1064,8 +1064,8 @@ export const PUSH: Exercise[] = [
     anim: {
       frames: [
         pose({ ...plank(19.3), ...palms(), ...toes() }),
-        pose({ ...plank(6), ...palms(), lN: FK(100, 262), lF: IK(-70, 17, P.down) }),
-        pose({ ...plank(6), ...palms(), lN: IK(-70, 17, P.down), lF: FK(100, 262) }),
+        pose({ ...plank(7.5), ...palms(), lN: IK(12, 16, undefined, [0.5, 0.75]), lF: IK(-70, 17, P.down) }),
+        pose({ ...plank(7.5), ...palms(), lN: IK(-70, 17, P.down), lF: IK(12, 16, undefined, [0.5, 0.75]) }),
       ],
       seq: [
         { to: 1, dur: 1.1 },

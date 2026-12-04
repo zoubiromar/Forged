@@ -81,8 +81,8 @@ export const MOBILITY: Exercise[] = [
     mistakes: ["Rushing the rotation", "Front heel lifting"],
     anim: {
       frames: [
-        pose({ hip: [-4, 36], torso: 55, aN: IK(28, 18, [0, 1]), aF: IK(34, 4, [-1, 0.3]), lN: IK(40, 7, [1, 0.3]), lF: IK(-70, 14, P.down) }),
-        pose({ hip: [-4, 36], torso: 52, head: -12, aN: IK(30, 122, P.down), aF: IK(34, 4, [-1, 0.3]), lN: IK(40, 7, [1, 0.3]), lF: IK(-70, 14, P.down) }),
+        pose({ hip: [-4, 36], torso: 55, aN: IK(28, 18, [0, 1]), aF: IK(34, 4, [-1, 0.3]), lN: IK(40, 7, [1, 0.3]), lF: IK(-70, 16, P.down) }),
+        pose({ hip: [-4, 36], torso: 52, head: -12, aN: IK(30, 122, P.down), aF: IK(34, 4, [-1, 0.3]), lN: IK(40, 7, [1, 0.3]), lF: IK(-70, 16, P.down) }),
       ],
       seq: [{ to: 1, dur: 1.2 }, { hold: 1.2 }, { to: 0, dur: 1.0 }, { hold: 1.0 }],
       trace: "gripN",
@@ -276,8 +276,8 @@ export const MOBILITY: Exercise[] = [
     anim: {
       frames: [
         pose({ hip: [-4, 90], torso: 128.7, aN: IK(36, 4, [-1, 0.4]), aF: IK(36, 4, [-1, 0.4]), lN: IK(-44, 14, P.down), lF: IK(-44, 14, P.down) }),
-        pose({ hip: [-4, 90], torso: 128.7, aN: IK(36, 4, [-1, 0.4]), aF: IK(36, 4, [-1, 0.4]), lN: IK(-38, 22, [1, 0]), lF: IK(-44, 14, P.down) }),
-        pose({ hip: [-4, 90], torso: 128.7, aN: IK(36, 4, [-1, 0.4]), aF: IK(36, 4, [-1, 0.4]), lN: IK(-44, 14, P.down), lF: IK(-38, 22, [1, 0]) }),
+        pose({ hip: [-4, 90], torso: 128.7, aN: IK(36, 4, [-1, 0.4]), aF: IK(36, 4, [-1, 0.4]), lN: IK(-41, 17, [1, 0]), lF: IK(-44, 14, P.down) }),
+        pose({ hip: [-4, 90], torso: 128.7, aN: IK(36, 4, [-1, 0.4]), aF: IK(36, 4, [-1, 0.4]), lN: IK(-44, 14, P.down), lF: IK(-41, 17, [1, 0]) }),
       ],
       seq: SEQ.alt(0.8, 0.8, 0.4),
       trace: "kneeN",
@@ -360,8 +360,27 @@ export const MOBILITY: Exercise[] = [
     mistakes: ["Rolling onto one hip", "Forcing the knee"],
     anim: {
       frames: [
-        pose({ hip: [0, 22], torso: 8, aN: IK(24, 4, [-1, 0.4]), aF: IK(24, 4, [-1, 0.4]), lN: FK(102, 160, [0.8, 0.35]), lF: FK(-103, -100) }),
-        pose({ hip: [0, 22], torso: 72, curve: 10, aN: IK(70, 6, [-1, 0.4]), aF: IK(70, 6, [-1, 0.4]), lN: FK(102, 160, [0.8, 0.35]), lF: FK(-103, -100) }),
+        pose({
+          hip: [0, 22],
+          torso: 8,
+          aN: IK(24, 4, [-1, 0.4]),
+          aF: IK(24, 4, [-1, 0.4]),
+          lN: FK(117, 268, [0.8, 0.35]),
+          lF: FK(-103, -100),
+          fN: -92,
+          fF: -96,
+        }),
+        pose({
+          hip: [0, 22],
+          torso: 72,
+          curve: 10,
+          aN: IK(70, 6, [-1, 0.4]),
+          aF: IK(70, 6, [-1, 0.4]),
+          lN: FK(117, 268, [0.8, 0.35]),
+          lF: FK(-103, -100),
+          fN: -92,
+          fF: -96,
+        }),
       ],
       seq: SEQ.breathe(2.2),
       trace: "neck",
@@ -486,8 +505,8 @@ export const MOBILITY: Exercise[] = [
     anim: {
       props: [bench(0, { x: 60 })],
       frames: [
-        pose({ hip: [-46, 40], torso: 72, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(164, 272), lF: FK(164, 272) }),
-        pose({ hip: [-50, 36], torso: 88, curve: 12, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(160, 272), lF: FK(160, 272) }),
+        pose({ hip: [-46, 49], torso: 72, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(166, 272), lF: FK(166, 272) }),
+        pose({ hip: [-50, 47], torso: 90, curve: 12, aN: CH(-4, 14, [1, 1]), aF: CH(-4, 14, [1, 1]), lN: FK(162, 272), lF: FK(162, 272) }),
       ],
       seq: SEQ.breathe(2.2),
       trace: "neck",

@@ -119,7 +119,7 @@ export const PULL: Exercise[] = [
     anim: {
       props: [tower(-26)],
       frames: [pose({ hip: [1.8, 162], torso: -12, ...barGrip(), ...hangTopLegs }), pose({ hip: [2.1, 121.2], torso: -5, ...barGrip(), ...hangLegs })],
-      seq: [{ hold: 0.3 }, { to: 1, dur: 4, ease: "linear", effort: true }, { hold: 0.3 }, { to: 0, dur: 0.55, ease: "out" }],
+      seq: [{ hold: 0.3 }, { to: 1, dur: 4, ease: "steady", effort: true }, { hold: 0.3 }, { to: 0, dur: 0.75 }],
       trace: "neck",
     },
   }),
@@ -557,7 +557,7 @@ export const PULL: Exercise[] = [
     anim: {
       props: [bench(0, { flip: true })],
       frames: [
-        pose({ hip: [-38, 57.6], torso: 90, aN: IK(28, 40, [0.5, -1]), aF: IK(28, 40, [0.5, -1]), lN: FK(-160, -168), lF: FK(-158, -166) }),
+        pose({ hip: [-38, 57.6], torso: 90, aN: IK(28, 40, [0.5, -1]), aF: IK(28, 40, [0.5, -1]), lN: FK(-150, -100), lF: FK(-148, -98) }),
         pose({ hip: [-38, 57.6], torso: 90, aN: IK(28, 40, [0.5, -1]), aF: IK(28, 40, [0.5, -1]), lN: FK(-93, -95), lF: FK(-91, -93) }),
       ],
       seq: SEQ.lift(0.8, 1.2, 0.5),
