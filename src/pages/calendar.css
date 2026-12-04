@@ -33,7 +33,8 @@
     grid-template-areas:
       "cal day"
       "cal prog"
-      "mix prog";
+      "mix prog"
+      "troph troph";
     align-items: start;
   }
   .cal {
@@ -47,6 +48,9 @@
   }
   .progress {
     grid-area: prog;
+  }
+  .trophies {
+    grid-area: troph;
   }
 }
 
@@ -544,4 +548,58 @@
   font-size: 11px;
   margin: 0 3px 0 1px;
   color: var(--text-3);
+}
+
+.trophies {
+  padding: 16px;
+}
+
+.trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.trophy {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  padding: 12px 8px 10px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  text-align: center;
+  min-width: 0;
+}
+
+.trophy strong {
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--text-2);
+}
+
+.trophy.is-on strong {
+  color: var(--text);
+}
+
+.trophy small {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-3);
+}
+
+.trophy-bar {
+  display: block;
+  width: 70%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.trophy-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
 }

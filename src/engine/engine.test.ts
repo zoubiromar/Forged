@@ -9,6 +9,8 @@ import { buildSession, candidates, reroll, type GenContext } from "./generate";
 import { sessionToLog } from "./log";
 import { clampWeight, suggestWeight } from "./progression";
 import { muscleStates } from "./recovery";
+import { badgesUnlockedBy, earnedBadges } from "./badges";
+import { DEFAULT_SETTINGS } from "../store/store";
 
 const ALL = new Set<EquipmentId>(["bench", "dumbbell", "tower", "miniband", "hipband"]);
 const ctx = (over: Partial<GenContext> = {}): GenContext => ({ level: 2, length: "standard", equipment: ALL, seed: 42, jitter: 0, ...over });
@@ -164,5 +166,36 @@ describe("progression", () => {
     expect(suggestWeight(ex, rx, 2, [maxed]).trend).toBe("max");
     expect(clampWeight(3)).toBe(10);
     expect(clampWeight(61)).toBe(50);
+  });
+});
+
+describe("trophies", () => {
+  const settings = { ...DEFAULT_SETTINGS, weeklyGoal: 2 };
+
+  it("unlocks First Rep on the first log only", () => {
+    const logs: WorkoutLog[] = [];
+    logs.push(train("push", new Date(2026, 10, 2, 18), logs));
+    expect(badgesUnlockedBy(logs[0].id, logs, settings).map((b) => b.id)).toContain("first");
+    logs.push(train("pull", new Date(2026, 10, 3, 18), logs));
+    expect(badgesUnlockedBy(logs[1].id, logs, settings).map((b) => b.id)).not.toContain("first");
+  });
+
+  it("counts week streaks against the weekly goal", () => {
+    const logs: WorkoutLog[] = [];
+    for (let w = 0; w < 4; w++) {
+      logs.push(train("upper", new Date(2026, 10, 2 + w * 7, 18), logs));
+      logs.push(train("lower", new Date(2026, 10, 4 + w * 7, 18), logs));
+    }
+    const earned = earnedBadges(logs, settings);
+    expect(earned.has("goal")).toBe(true);
+    expect(earned.has("month-strong")).toBe(true);
+    expect(earned.has("unbreakable")).toBe(false);
+  });
+
+  it("awards Maxed Out for a 50 lb set", () => {
+    const logs = [train("legs", new Date(2026, 10, 2, 18), [])];
+    expect(earnedBadges(logs, settings).has("maxed")).toBe(false);
+    logs[0].exercises[0].sets = [{ reps: 8, weight: 50, at: logs[0].finishedAt }];
+    expect(earnedBadges(logs, settings).has("maxed")).toBe(true);
   });
 });

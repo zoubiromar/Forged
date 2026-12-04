@@ -5,6 +5,8 @@ import { EXERCISE_MAP } from "../data/exercises";
 import { MUSCLE_IDS, type MuscleId } from "../data/muscles";
 import { toUnits } from "../engine/progression";
 import { weekStreak } from "../engine/stats";
+import { badgesUnlockedBy } from "../engine/badges";
+import { Medal } from "../ui/Medal";
 import { formatDuration, MONTHS, parseDay, WEEKDAYS_LONG } from "../lib/dates";
 import { actions, useStore } from "../store/store";
 import type { WorkoutLog } from "../store/types";
@@ -56,6 +58,7 @@ export function SummaryPage() {
   const { primary, secondary } = musclesFromLoad(log.load);
   const fresh = Date.now() - log.finishedAt < 60_000;
   const streak = weekStreak(logs, new Date(), settings.weekStart, settings.weeklyGoal);
+  const unlocked = badgesUnlockedBy(log.id, logs, settings);
   return (
     <div className="page summary">
       {fresh && <Confetti />}
@@ -88,12 +91,21 @@ export function SummaryPage() {
             </span>
             <small>reps</small>
           </div>
-          <div>
-            <span className="display">
-              <CountUp to={toUnits(log.volume, settings.units)} />
-            </span>
-            <small>{settings.units} moved</small>
-          </div>
+          {log.volume > 0 ? (
+            <div>
+              <span className="display">
+                <CountUp to={toUnits(log.volume, settings.units)} />
+              </span>
+              <small>{settings.units} moved</small>
+            </div>
+          ) : (
+            <div>
+              <span className="display">
+                <CountUp to={log.exercises.length} />
+              </span>
+              <small>exercises</small>
+            </div>
+          )}
         </div>
         {streak > 0 && (
           <div className="win-streak">
@@ -111,6 +123,23 @@ export function SummaryPage() {
                 New personal best on <strong>{EXERCISE_MAP[id]?.name}</strong>
               </span>
             </div>
+          ))}
+        </section>
+      )}
+
+      {unlocked.length > 0 && (
+        <section className="unlocks">
+          {unlocked.map((b, i) => (
+            <motion.div key={b.id} className="unlock" initial={{ opacity: 0, y: 18, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.45 + i * 0.14, type: "spring", stiffness: 200, damping: 18 }}>
+              <motion.span className="unlock-medal" initial={{ rotateY: 200, scale: 0.6 }} animate={{ rotateY: 0, scale: 1 }} transition={{ delay: 0.55 + i * 0.14, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+                <Medal icon={b.icon} earned size={58} />
+              </motion.span>
+              <div className="unlock-text">
+                <div className="eyebrow">Trophy unlocked</div>
+                <strong>{b.name}</strong>
+                <small>{b.desc}</small>
+              </div>
+            </motion.div>
           ))}
         </section>
       )}

@@ -6,6 +6,8 @@ import { rankTemplates } from "../engine/coach";
 import { toUnits } from "../engine/progression";
 import { lastWeeks, logsByDay, personalBests, totals, weekStreak } from "../engine/stats";
 import { EXERCISE_MAP } from "../data/exercises";
+import { BADGES } from "../engine/badges";
+import { Medal } from "../ui/Medal";
 import { addDays, dayKey, formatDuration, MONTHS, parseDay, startOfWeek, WEEKDAYS_LONG, WEEKDAYS_SHORT } from "../lib/dates";
 import { actions, equipmentSet, useStore } from "../store/store";
 import type { WorkoutLog } from "../store/types";
@@ -124,6 +126,7 @@ export function CalendarPage() {
         <DayPanel dateKey={selected} logs={byDay.get(selected) ?? []} />
 
         <Progress />
+        <Trophies />
 
         {monthLogs.length > 0 && (
           <section className="card month-mix">
@@ -359,6 +362,40 @@ function Progress() {
           </ul>
         </>
       )}
+    </section>
+  );
+}
+
+function Trophies() {
+  const logs = useStore((s) => s.logs);
+  const settings = useStore((s) => s.settings);
+  const rows = BADGES.map((b) => {
+    const [cur, target] = b.progress(logs, settings);
+    return { b, cur: Math.min(cur, target), target, earned: cur >= target };
+  });
+  const earned = rows.filter((r) => r.earned).length;
+  return (
+    <section className="card trophies">
+      <div className="section-title" style={{ marginTop: 4 }}>
+        <h2>Trophies</h2>
+        <span className="faint">
+          {earned}/{rows.length} earned
+        </span>
+      </div>
+      <div className="trophy-grid">
+        {rows.map(({ b, cur, target, earned: on }) => (
+          <div key={b.id} className={`trophy ${on ? "is-on" : ""}`} title={b.desc}>
+            <Medal icon={b.icon} earned={on} size={50} />
+            <strong>{b.name}</strong>
+            <small>{on ? b.desc : target > 1 ? `${cur.toLocaleString()} / ${target.toLocaleString()}` : b.desc}</small>
+            {!on && target > 1 && (
+              <span className="trophy-bar">
+                <i style={{ width: `${(cur / target) * 100}%` }} />
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

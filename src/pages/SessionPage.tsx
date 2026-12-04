@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sessionContext } from "../app/coach";
-import { useWakeLock } from "../lib/wakeLock";
 import { restTimer } from "../app/rest";
 import { EXERCISE_MAP } from "../data/exercises";
 import { GROUPS } from "../data/muscles";
@@ -12,10 +11,12 @@ import { estimateSeconds, reroll, rerollOptions, totalSets } from "../engine/gen
 import { toUnits } from "../engine/progression";
 import { clock } from "../lib/dates";
 import { haptic, sound } from "../lib/feedback";
+import { useWakeLock } from "../lib/wakeLock";
 import { actions, useStore } from "../store/store";
 import type { ActiveSession, SessionItem } from "../store/types";
 import { BandDots } from "../ui/equipment";
 import { rangeText } from "../ui/format";
+import { GoCountdown } from "../ui/GoCountdown";
 import { Icon } from "../ui/Icon";
 import { Checkbox, ExerciseThumb, ProgressRing, RerollButton, Sheet, TopBar, toast } from "../ui/kit";
 import "./session.css";
@@ -45,6 +46,7 @@ export function SessionPage() {
   const [spin, setSpin] = useState<Record<string, number>>({});
   const [ending, setEnding] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
+  const [countdown, setCountdown] = useState(false);
   useWakeLock(!!active?.startedAt);
 
   if (!active) {
@@ -184,14 +186,7 @@ export function SessionPage() {
               <Elapsed since={session.startedAt} />
             </div>
           ) : (
-            <button
-              className="btn btn--primary start-btn"
-              onClick={() => {
-                sound.go();
-                haptic(20);
-                actions.startTimer();
-              }}
-            >
+            <button className="btn btn--primary start-btn" onClick={() => setCountdown(true)}>
               <Icon name="play" size={16} /> Start
             </button>
           )}
@@ -268,6 +263,18 @@ export function SessionPage() {
           </button>
         </div>
       </Sheet>
+      <AnimatePresence>
+        {countdown && (
+          <GoCountdown
+            key="go"
+            title={session.title}
+            onDone={() => {
+              setCountdown(false);
+              actions.startTimer();
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

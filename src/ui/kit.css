@@ -400,3 +400,136 @@
 .stripes i:nth-child(3) {
   opacity: 0.33;
 }
+
+/* Trophies */
+.medal {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.medal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.medal-face {
+  fill: var(--surface-3);
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+
+.medal-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 10%, transparent);
+  stroke-width: 1.2;
+}
+
+.medal-stop-a {
+  stop-color: var(--accent-hi);
+}
+
+.medal-stop-b {
+  stop-color: var(--accent-deep);
+}
+
+.medal.is-earned .medal-face {
+  stroke: var(--accent-hi);
+  filter: drop-shadow(0 6px 14px var(--glow));
+}
+
+.medal.is-earned .medal-ring {
+  stroke: color-mix(in srgb, var(--accent-ink) 35%, transparent);
+}
+
+.medal-shine {
+  fill: #fff;
+  opacity: 0.12;
+}
+
+.medal-icon {
+  position: relative;
+  color: var(--text-3);
+}
+
+.medal.is-earned .medal-icon {
+  color: var(--accent-ink);
+}
+
+/* Start countdown */
+.go {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.go-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 55%);
+  pointer-events: none;
+}
+
+.go-title {
+  position: relative;
+  color: var(--accent-hi);
+}
+
+.go-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(62vw, 280px);
+  aspect-ratio: 1;
+}
+
+.go-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.go-track {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 6;
+}
+
+.go-sweep {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+
+.go-num {
+  position: relative;
+  font-size: clamp(110px, 34vw, 170px);
+  line-height: 1;
+  color: var(--text);
+}
+
+.go-num.is-go {
+  color: var(--accent-hi);
+  text-shadow: 0 0 40px var(--glow);
+}
+
+.go-hint {
+  position: relative;
+  font-size: 12px;
+  color: var(--text-3);
+}
