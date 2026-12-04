@@ -43,13 +43,55 @@ export function IconButton({ icon, label, onClick, active, className }: { icon: 
 }
 
 /** Animated exercise tile used on the left of every list row. */
-export function ExerciseThumb({ id, size = 64, variant = "thumb", playing = true, offset = 0, className }: { id: string; size?: number; variant?: FigureVariant; playing?: boolean; offset?: number; className?: string }) {
+/** True once the element has come within `margin` of the viewport (stays true). */
+function useNearViewport(enabled: boolean, margin = "300px") {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(!enabled);
+  useEffect(() => {
+    if (near || !ref.current || typeof IntersectionObserver === "undefined") {
+      if (!near) setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: margin },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [near, margin]);
+  return { ref, near };
+}
+
+export function ExerciseThumb({
+  id,
+  size = 64,
+  variant = "thumb",
+  playing = true,
+  offset = 0,
+  className,
+  lazy = false,
+}: {
+  id: string;
+  size?: number;
+  variant?: FigureVariant;
+  playing?: boolean;
+  offset?: number;
+  className?: string;
+  /** Defer drawing the figure until the thumb scrolls near the viewport (long grids). */
+  lazy?: boolean;
+}) {
   const ex = EXERCISE_MAP[id];
+  const { ref, near } = useNearViewport(lazy);
   if (!ex) return null;
   return (
-    <div className={`thumb ${className ?? ""}`} style={{ width: size, height: size }}>
+    <div ref={ref} className={`thumb ${className ?? ""}`} style={{ width: size, height: size }}>
       <div className="thumb-stripes" />
-      <Figure anim={ex.anim} primary={ex.primary} secondary={ex.secondary} variant={variant} playing={playing} offset={offset} label={ex.name} />
+      {near && <Figure anim={ex.anim} primary={ex.primary} secondary={ex.secondary} variant={variant} playing={playing} offset={offset} label={ex.name} />}
     </div>
   );
 }

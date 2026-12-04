@@ -91,7 +91,7 @@ function WorkoutList() {
             <motion.li key={t.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.035 }}>
               <button className="wrow" onClick={() => open(createSession(t.id, "library"))}>
                 <div className="wrow-art">
-                  <ExerciseThumb id={t.cover} size={92} variant="thumb" offset={i * 0.41} />
+                  <ExerciseThumb id={t.cover} size={92} variant="thumb" offset={i * 0.41} lazy />
                   <span className="wrow-cat">{CATEGORY_LABEL[t.category]}</span>
                 </div>
                 <div className="wrow-body">
@@ -165,7 +165,7 @@ function ExerciseBrowser() {
       <div className="exgrid">
         {list.map((e, i) => (
           <Link key={e.id} to={`/exercise/${e.id}`} className={`excard ${usesOnly(e, available) ? "" : "is-off"}`}>
-            <ExerciseThumb id={e.id} size={0} className="excard-thumb" offset={i * 0.23} />
+            <ExerciseThumb id={e.id} size={0} className="excard-thumb" offset={i * 0.23} lazy />
             <div className="excard-cat">{CATEGORY_OF[e.id]}</div>
             <div className="excard-name">{e.name}</div>
             <div className="excard-eq">
