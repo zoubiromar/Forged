@@ -307,8 +307,9 @@ function ExerciseRow({
   const nav = useNavigate();
   const ex = EXERCISE_MAP[item.exerciseId];
   const options = rerollOptions(session, index, sessionContext(session)).length;
-  const group = item.slot.group;
-  const groupItems = group ? session.items.filter((i) => i.slot.group === group) : [];
+  const grouped = item.slot.group ? session.items.filter((i) => i.slot.group === item.slot.group) : [];
+  const group = grouped.length > 1 ? item.slot.group : undefined;
+  const groupItems = group ? grouped : [];
   const gi = group ? groupItems.findIndex((i) => i.key === item.key) : -1;
   const logged = item.sets.length;
   return (

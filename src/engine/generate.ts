@@ -169,7 +169,28 @@ export function buildItems(template: WorkoutTemplate, base: GenContext): Session
     used.add(pick.id);
     items.push(makeItem(slot, pick, ctx, template, i));
   });
-  return items;
+  return linkSupersets(items);
+}
+
+/** Seconds between the two halves of a superset — just long enough to switch exercises. */
+export const SUPERSET_GAP = 15;
+
+/** The first exercise of a superset pair hands straight over to its partner instead of resting. */
+export function linkSupersets(items: SessionItem[]): SessionItem[] {
+  return items.map((it, i) => {
+    const paired = !!it.slot.group && items[i + 1]?.slot.group === it.slot.group;
+    return paired && it.rx.rest !== SUPERSET_GAP ? { ...it, rx: { ...it.rx, rest: SUPERSET_GAP } } : it;
+  });
+}
+
+/** Where a set of this item leads: its superset partner, back to the start of the pair, or nowhere. */
+export function supersetFlow(items: SessionItem[], index: number): { next?: SessionItem; back?: SessionItem } {
+  const group = items[index]?.slot.group;
+  if (!group) return {};
+  const members = items.filter((it) => it.slot.group === group);
+  if (members.length < 2) return {};
+  const pos = members.findIndex((it) => it.key === items[index].key);
+  return pos < members.length - 1 ? { next: members[pos + 1] } : { back: members[0] };
 }
 
 export function buildSession(template: WorkoutTemplate, ctx: GenContext, source: "coach" | "library", reasons?: string[]): ActiveSession {
@@ -217,20 +238,21 @@ export function reroll(session: ActiveSession, index: number, ctx: GenContext, t
     sets: [],
     seen,
   };
-  return { ...session, items: session.items.map((it, i) => (i === index ? updated : it)) };
+  return { ...session, items: linkSupersets(session.items.map((it, i) => (i === index ? updated : it))) };
 }
 
 /** Rough duration including rests and transitions. */
 export function estimateSeconds(items: SessionItem[]): number {
   let t = 0;
-  for (const it of items) {
+  items.forEach((it, i) => {
     const ex = EXERCISE_MAP[it.exerciseId];
-    if (!ex) continue;
+    if (!ex) return;
     const reps = (it.rx.reps[0] + it.rx.reps[1]) / 2;
     const work = it.rx.kind === "time" ? reps : reps * ex.tempo;
     const sides = it.rx.perSide ? 2 : 1;
-    t += it.rx.sets * (work * sides + it.rx.rest) + 35;
-  }
+    const paired = !!it.slot.group && items[i + 1]?.slot.group === it.slot.group;
+    t += it.rx.sets * (work * sides + it.rx.rest) + (paired ? 10 : 35);
+  });
   return t;
 }
 

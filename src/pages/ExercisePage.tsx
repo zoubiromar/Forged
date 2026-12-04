@@ -10,7 +10,7 @@ import { CATEGORY_OF, EXERCISE_MAP } from "../data/exercises";
 import { MUSCLES } from "../data/muscles";
 import type { Exercise, Prescription } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
-import { prescribe, reroll } from "../engine/generate";
+import { prescribe, reroll, SUPERSET_GAP, supersetFlow } from "../engine/generate";
 import { DB_MAX, DB_MIN, DB_STEP, lastPerformance, suggestWeight, toUnits } from "../engine/progression";
 import { personalBests } from "../engine/stats";
 import { parseDay, relativeDay } from "../lib/dates";
@@ -354,6 +354,7 @@ function SetTracker({
   onNext: () => void;
   nextName?: string;
 }) {
+  const active = useStore((s) => s.active);
   const rx = item.rx;
   const isTime = rx.kind === "time";
   const lastSet = item.sets[item.sets.length - 1];
@@ -373,12 +374,16 @@ function SetTracker({
       items: a.items.map((it, i) => (i === index ? { ...it, sets: [...it.sets, s], done: willComplete ? true : it.done } : it)),
     }));
     haptic(willComplete ? [20, 40, 40] : 14);
+    const flow = active ? supersetFlow(active.items, index) : {};
     if (willComplete) {
       sound.check();
       toast(`${ex.name} complete`);
-      restTimer.stop();
+      if (autoRest && flow.next && !flow.next.done) restTimer.start(SUPERSET_GAP, flow.next.exerciseId, `/session/${flow.next.key}`, "Superset");
+      else restTimer.stop();
     } else if (autoRest) {
-      restTimer.start(rx.rest, ex.id, `/session/${item.key}`);
+      if (flow.next) restTimer.start(SUPERSET_GAP, flow.next.exerciseId, `/session/${flow.next.key}`, "Superset");
+      else if (flow.back && !flow.back.done) restTimer.start(rx.rest, flow.back.exerciseId, `/session/${flow.back.key}`, "Next round");
+      else restTimer.start(rx.rest, ex.id, `/session/${item.key}`);
     }
   };
 

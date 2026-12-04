@@ -5,7 +5,7 @@ import type { EquipmentId, Role } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
 import type { WorkoutLog } from "../store/types";
 import { rankTemplates } from "./coach";
-import { buildSession, candidates, reroll, type GenContext } from "./generate";
+import { buildSession, candidates, estimateSeconds, reroll, SUPERSET_GAP, supersetFlow, type GenContext } from "./generate";
 import { sessionToLog } from "./log";
 import { clampWeight, suggestWeight } from "./progression";
 import { muscleStates } from "./recovery";
@@ -238,5 +238,30 @@ describe("logging", () => {
     const minutes = (log.finishedAt - log.startedAt) / 60000;
     expect(minutes).toBeGreaterThan(10);
     expect(minutes).toBeLessThanOrEqual(180);
+  });
+});
+
+describe("supersets", () => {
+  it("hand the first exercise straight to its partner and send the partner back", () => {
+    const session = buildSession(TEMPLATE_MAP.express, ctx(), "library");
+    const [a1, a2] = session.items;
+    expect(a1.slot.group).toBe("A");
+    expect(a1.rx.rest).toBe(SUPERSET_GAP);
+    expect(a2.rx.rest).toBeGreaterThan(SUPERSET_GAP);
+    expect(supersetFlow(session.items, 0).next?.key).toBe(a2.key);
+    expect(supersetFlow(session.items, 1).back?.key).toBe(a1.key);
+    const rerolled = reroll(session, 0, ctx());
+    expect(rerolled.items[0].rx.rest).toBe(SUPERSET_GAP);
+  });
+
+  it("keeps the express workout close to its 20 minutes", () => {
+    const minutes = estimateSeconds(buildSession(TEMPLATE_MAP.express, ctx(), "library").items) / 60;
+    expect(minutes).toBeLessThan(26);
+  });
+
+  it("Spartan 300 adds up to exactly 300 reps", () => {
+    const session = buildSession(TEMPLATE_MAP.spartan, ctx({ level: 3 }), "library");
+    const reps = session.items.reduce((a, it) => a + it.rx.reps[0] * it.rx.sets * (it.rx.perSide ? 2 : 1), 0);
+    expect(reps).toBe(300);
   });
 });

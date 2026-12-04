@@ -44,6 +44,7 @@ function RestTimer({
   nextThumb,
   to,
   raised,
+  label,
 }: {
   end: number;
   total: number;
@@ -52,6 +53,7 @@ function RestTimer({
   nextThumb: string;
   to?: string;
   raised: boolean;
+  label?: string;
 }) {
   const left = useCountdown(end, () => {
     sound.go();
@@ -73,8 +75,8 @@ function RestTimer({
       <div className="timer-text">
         {to ? (
           <Link to={to} className="timer-link">
-            <div className="eyebrow">Rest</div>
-            <strong>Next set when the ring empties.</strong>
+            <div className="eyebrow">{label ?? "Rest"}</div>
+            <strong>{label === "Superset" ? "Go straight to your partner move." : "Next set when the ring empties."}</strong>
             <span className="timer-sub">{EXERCISE_MAP[nextThumb]?.name}</span>
           </Link>
         ) : (
@@ -111,6 +113,7 @@ export function GlobalRestTimer() {
           total={rest.total}
           nextThumb={rest.exerciseId}
           to={here ? undefined : rest.to}
+          label={rest.label}
           raised={pathname === "/session"}
           onDone={() => restTimer.stop()}
           onAdd={(s) => restTimer.add(s)}

@@ -6,6 +6,8 @@ export interface RestState {
   exerciseId: string;
   /** Route back to the exercise being rested between sets. */
   to?: string;
+  /** "Superset" or "Next round" when the timer hands over to another exercise. */
+  label?: string;
 }
 
 let rest: RestState | null = null;
@@ -14,8 +16,8 @@ const emit = () => listeners.forEach((l) => l());
 
 /** The rest countdown lives outside any page so it survives navigating back to the list. */
 export const restTimer = {
-  start(seconds: number, exerciseId: string, to?: string) {
-    rest = { end: Date.now() + seconds * 1000, total: seconds, exerciseId, to };
+  start(seconds: number, exerciseId: string, to?: string, label?: string) {
+    rest = { end: Date.now() + seconds * 1000, total: seconds, exerciseId, to, label };
     emit();
   },
   add(seconds: number) {
