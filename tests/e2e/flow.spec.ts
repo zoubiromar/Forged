@@ -144,3 +144,23 @@ test("backups export, refuse a wrong file, and restore after confirming", async 
   await page.goto("/#/calendar");
   await expect(page.locator(".cell.is-today.is-on")).toBeVisible();
 });
+
+test("an exercise page offers replacements that fit the slot", async ({ page }) => {
+  await fresh(page);
+  await page.goto("/#/workouts");
+  await page.locator(".wrow").filter({ hasText: "Pull Day" }).click();
+  await expect(page).toHaveURL(/#\/session$/);
+  const second = page.locator(".xrow").nth(1);
+  const label = (await second.locator(".xrow-slot").textContent())!;
+  await second.locator(".xrow-card").click();
+  const list = page.getByRole("region", { name: "Swap for a better fit" });
+  await expect(list).toBeVisible();
+  const option = list.getByRole("listitem").nth(1);
+  const name = (await option.getAttribute("aria-label"))!.replace("Swap for ", "");
+  await option.click();
+  await expect(page.locator(".ex-title")).toHaveText(name);
+  await page.getByRole("button", { name: "Back" }).click();
+  const row = page.locator(".xrow").nth(1);
+  await expect(row.locator(".xrow-name")).toHaveText(name);
+  await expect(row.locator(".xrow-slot")).toHaveText(label);
+});

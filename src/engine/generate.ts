@@ -259,6 +259,33 @@ export function reroll(session: ActiveSession, index: number, ctx: GenContext, t
   const fresh = options.find((e) => !item.seen.includes(e.id));
   const next = fresh ?? options[0];
   const seen = fresh ? [...item.seen, next.id] : [item.exerciseId, next.id];
+  return replaceItem(session, index, next, seen, ctx, template);
+}
+
+/** Put a specific exercise into a slot (the athlete picked it from the replacement list). */
+export function swapTo(
+  session: ActiveSession,
+  index: number,
+  exerciseId: string,
+  ctx: GenContext,
+  template?: Pick<WorkoutTemplate, "format" | "rounds">,
+): ActiveSession {
+  const item = session.items[index];
+  const next = EXERCISE_MAP[exerciseId];
+  if (!item || !next || item.exerciseId === exerciseId) return session;
+  const seen = item.seen.includes(exerciseId) ? item.seen : [...item.seen, exerciseId];
+  return replaceItem(session, index, next, seen, ctx, template);
+}
+
+function replaceItem(
+  session: ActiveSession,
+  index: number,
+  next: Exercise,
+  seen: string[],
+  ctx: GenContext,
+  template?: Pick<WorkoutTemplate, "format" | "rounds">,
+): ActiveSession {
+  const item = session.items[index];
   const tpl = template ?? { format: session.format, rounds: session.rounds };
   const updated: SessionItem = {
     ...item,

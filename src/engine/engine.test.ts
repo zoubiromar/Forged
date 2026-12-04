@@ -5,7 +5,7 @@ import type { EquipmentId, Role } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
 import type { WorkoutLog } from "../store/types";
 import { rankTemplates } from "./coach";
-import { buildSession, candidates, estimateSeconds, reroll, SUPERSET_GAP, supersetFlow, templateFit, type GenContext } from "./generate";
+import { buildSession, candidates, estimateSeconds, reroll, rerollOptions, SUPERSET_GAP, supersetFlow, swapTo, templateFit, type GenContext } from "./generate";
 import { sessionToLog } from "./log";
 import { clampWeight, suggestWeight } from "./progression";
 import { muscleStates } from "./recovery";
@@ -317,5 +317,27 @@ describe("coach judgement", () => {
     expect(["legs", "lower", "glutes-hams", "pull", "back-bis"]).toContain(rankTemplates({ ...base, logs, now: new Date(2026, 10, 3, 17) })[0].template.id);
     logs.push(train("pull", new Date(2026, 10, 3, 18), logs));
     expect(["legs", "lower", "glutes-hams"]).toContain(rankTemplates({ ...base, logs, now: new Date(2026, 10, 4, 17) })[0].template.id);
+  });
+});
+
+describe("picking a replacement", () => {
+  it("puts the chosen exercise in the same slot and position with a fresh prescription", () => {
+    const session = buildSession(TEMPLATE_MAP.push, ctx(), "library");
+    const index = 1;
+    const options = rerollOptions(session, index, ctx());
+    expect(options.length).toBeGreaterThan(2);
+    const choice = options[2];
+    const logged = { ...session, items: session.items.map((it, i) => (i === index ? { ...it, sets: [{ reps: 8, at: 0 }] } : it)) };
+    const swapped = swapTo(logged, index, choice.id, ctx());
+    const item = swapped.items[index];
+    expect(item.exerciseId).toBe(choice.id);
+    expect(item.slot).toBe(session.items[index].slot);
+    expect(item.key).toBe(session.items[index].key);
+    expect(item.sets).toEqual([]);
+    expect(item.seen).toContain(choice.id);
+    expect(swapped.items.filter((_, i) => i !== index).map((it) => it.exerciseId)).toEqual(
+      session.items.filter((_, i) => i !== index).map((it) => it.exerciseId),
+    );
+    expect(swapTo(session, index, "not-an-exercise", ctx())).toBe(session);
   });
 });

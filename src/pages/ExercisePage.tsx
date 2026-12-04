@@ -1,16 +1,16 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { sessionContext } from "../app/coach";
 import { restTimer } from "../app/rest";
 import { useCountdown } from "../ui/RestTimer";
 import { useWakeLock } from "../lib/wakeLock";
 import { Figure } from "../anim/Figure";
-import { CATEGORY_OF, EXERCISE_MAP } from "../data/exercises";
+import { CATEGORY_OF, EXERCISES, EXERCISE_MAP, usesOnly } from "../data/exercises";
 import { MUSCLES } from "../data/muscles";
 import type { Exercise, Prescription } from "../data/types";
 import { TEMPLATE_MAP } from "../data/workouts";
-import { prescribe, reroll, SUPERSET_GAP, supersetFlow } from "../engine/generate";
+import { prescribe, rerollOptions, SUPERSET_GAP, supersetFlow, swapTo } from "../engine/generate";
 import { DB_MAX, DB_MIN, DB_STEP, lastPerformance, suggestWeight, toUnits } from "../engine/progression";
 import { personalBests } from "../engine/stats";
 import { parseDay, relativeDay } from "../lib/dates";
@@ -20,7 +20,8 @@ import type { SessionItem, SetLog } from "../store/types";
 import { BandDots, bandName, EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
 import { formatRx, repsText, restText } from "../ui/format";
 import { Icon } from "../ui/Icon";
-import { IconButton, ProgressRing, TopBar, toast } from "../ui/kit";
+import { IconButton, ProgressRing, Sheet, TopBar, toast } from "../ui/kit";
+import { Replacements } from "../ui/Replacements";
 import { MuscleMap } from "../ui/MuscleMap";
 import "./exercise.css";
 
@@ -35,6 +36,19 @@ export function ExercisePage() {
   const ex: Exercise | undefined = item ? EXERCISE_MAP[item.exerciseId] : id ? EXERCISE_MAP[id] : undefined;
   const band = ex?.band ? bandName(ex.band.type, ex.band.level) : null;
   useWakeLock(!!item);
+  const replRef = useRef<HTMLElement | null>(null);
+  const [highlight, setHighlight] = useState(false);
+  const [pending, setPending] = useState<Exercise | null>(null);
+
+  // In a workout: everything that fits this slot, best first. In the library: similar moves you can do.
+  const options = useMemo<Exercise[]>(() => {
+    if (!ex) return [];
+    if (item && active) return item.done ? [] : rerollOptions(active, itemIndex, sessionContext(active)).slice(0, 10);
+    const gear = equipmentSet(settings);
+    return EXERCISES.filter((o) => o.id !== ex.id && o.pattern === ex.pattern && usesOnly(o, gear))
+      .sort((a, b) => Math.abs(a.level - ex.level) - Math.abs(b.level - ex.level) || a.name.localeCompare(b.name))
+      .slice(0, 10);
+  }, [ex, item, active, itemIndex, settings]);
 
   const standaloneRx = useMemo<Prescription | null>(() => {
     if (!ex) return null;
@@ -68,17 +82,45 @@ export function ExercisePage() {
   )[0];
   const weightInfo = ex.load && ex.equipment.includes("dumbbell") ? suggestWeight(ex, rx, settings.level, logs) : null;
 
-  const swap = () => {
+  const doSwap = (choice: Exercise) => {
     if (!active || itemIndex < 0) return;
-    const template = TEMPLATE_MAP[active.templateId];
-    const updated = reroll(active, itemIndex, sessionContext(active), template);
-    if (updated.items[itemIndex].exerciseId === active.items[itemIndex].exerciseId) {
+    actions.setActive(swapTo(active, itemIndex, choice.id, sessionContext(active), TEMPLATE_MAP[active.templateId]));
+    setPending(null);
+    toast(`Swapped for ${choice.name}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const pick = (choice: Exercise) => {
+    if (!item) {
+      nav(`/exercise/${choice.id}`);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (item.sets.length > 0) setPending(choice);
+    else doSwap(choice);
+  };
+
+  const showReplacements = () => {
+    if (options.length === 0) {
       toast("No other exercise fits this slot");
       return;
     }
-    actions.setActive(updated);
-    toast(`Swapped for ${EXERCISE_MAP[updated.items[itemIndex].exerciseId].name}`);
+    replRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setHighlight(true);
+    window.setTimeout(() => setHighlight(false), 1600);
   };
+
+  const replacements = (
+    <Replacements
+      ref={replRef}
+      title={item ? "Swap for a better fit" : "Similar exercises"}
+      hint={item ? `Same slot · ${item.slot.label}` : "Same movement"}
+      current={ex}
+      options={options}
+      onPick={pick}
+      highlight={highlight}
+    />
+  );
 
   return (
     <div className="page exercise">
@@ -86,7 +128,7 @@ export function ExercisePage() {
         title={item ? item.slot.label : CATEGORY_OF[ex.id]}
         sub={item && active ? `${itemIndex + 1} of ${active.items.length} · ${active.title}` : "Exercise library"}
         back={item ? "/session" : true}
-        right={item && !item.done ? <IconButton icon="reroll" label="Swap exercise" onClick={swap} /> : undefined}
+        right={item && !item.done ? <IconButton icon="reroll" label="Show replacements" onClick={showReplacements} /> : undefined}
       />
       <div className="ex-layout">
         <div className="ex-left">
@@ -116,6 +158,8 @@ export function ExercisePage() {
                 </div>
               </div>
 
+              {item && item.sets.length === 0 && replacements}
+
               {item && active ? (
                 <SetTracker
                   item={item}
@@ -144,6 +188,8 @@ export function ExercisePage() {
                   )}
                 </div>
               )}
+
+              {(!item || item.sets.length > 0) && replacements}
 
               {band && ex.band && (
                 <div className="band-card card">
@@ -242,6 +288,20 @@ export function ExercisePage() {
           </AnimatePresence>
         </div>
       </div>
+      <Sheet open={!!pending} onClose={() => setPending(null)} title="Swap this exercise?">
+        <p className="muted" style={{ marginBottom: 16 }}>
+          You've logged {item?.sets.length ?? 0} {item?.sets.length === 1 ? "set" : "sets"} of {ex.name}. Swapping to{" "}
+          <strong style={{ color: "var(--text)" }}>{pending?.name}</strong> starts this slot fresh.
+        </p>
+        <div style={{ display: "grid", gap: 10 }}>
+          <button className="btn btn--primary btn--block" onClick={() => pending && doSwap(pending)}>
+            Swap to {pending?.name}
+          </button>
+          <button className="btn btn--ghost btn--block" onClick={() => setPending(null)}>
+            Keep {ex.name}
+          </button>
+        </div>
+      </Sheet>
     </div>
   );
 }
