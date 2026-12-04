@@ -44,7 +44,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
-  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+  transition:
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out);
 }
 
 button {
@@ -144,8 +146,7 @@ p {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(120% 70% at 50% -10%, var(--glow-faint), transparent 60%),
-    radial-gradient(60% 40% at 100% 0%, var(--glow-faint), transparent 70%),
+    radial-gradient(120% 70% at 50% -10%, var(--glow-faint), transparent 60%), radial-gradient(60% 40% at 100% 0%, var(--glow-faint), transparent 70%),
     var(--bg);
   transition: background 0.6s var(--ease-out);
 }
@@ -290,4 +291,11 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Theme reveal: the new theme grows as a circle over the old one (see revealTheme). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

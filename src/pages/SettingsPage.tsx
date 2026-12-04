@@ -4,7 +4,8 @@ import { Figure } from "../anim/Figure";
 import { EXERCISE_MAP } from "../data/exercises";
 import type { EquipmentId, Level, SessionLength } from "../data/types";
 import { actions, ALL_EQUIPMENT, useStore } from "../store/store";
-import { THEMES } from "../theme/themes";
+import { revealTheme, THEMES } from "../theme/themes";
+import { flushSync } from "react-dom";
 import { EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
 import { Icon } from "../ui/Icon";
 import { Segmented, Sheet, TopBar, toast } from "../ui/kit";
@@ -58,7 +59,17 @@ export function SettingsPage() {
             const ex = EXERCISE_MAP[PREVIEW[i % PREVIEW.length]];
             const on = settings.theme === t.id;
             return (
-              <button key={t.id} className={`theme ${on ? "is-on" : ""}`} style={t.vars as CSSProperties} onClick={() => actions.updateSettings({ theme: t.id })} aria-pressed={on}>
+              <button
+                key={t.id}
+                className={`theme ${on ? "is-on" : ""}`}
+                style={t.vars as CSSProperties}
+                onClick={(e) => {
+                  if (on) return;
+                  const origin = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : null;
+                  revealTheme(t.id, origin, () => flushSync(() => actions.updateSettings({ theme: t.id })));
+                }}
+                aria-pressed={on}
+              >
                 <div className="theme-stage">
                   <Figure anim={ex.anim} primary={ex.primary} secondary={ex.secondary} variant="thumb" offset={i * 0.6} label={`${t.name} preview`} />
                 </div>
@@ -86,7 +97,11 @@ export function SettingsPage() {
         </h2>
         <label className="field">
           <span>Name</span>
-          <input value={settings.name} placeholder="What should the coach call you?" onChange={(e) => actions.updateSettings({ name: e.target.value.slice(0, 24) })} />
+          <input
+            value={settings.name}
+            placeholder="What should the coach call you?"
+            onChange={(e) => actions.updateSettings({ name: e.target.value.slice(0, 24) })}
+          />
         </label>
         <div className="field">
           <span>Experience</span>
@@ -131,11 +146,27 @@ export function SettingsPage() {
           </div>
           <div className="field">
             <span>Units</span>
-            <Segmented<"lb" | "kg"> className="units" value={settings.units} onChange={(v) => actions.updateSettings({ units: v })} options={[{ value: "lb", label: "lb" }, { value: "kg", label: "kg" }]} />
+            <Segmented<"lb" | "kg">
+              className="units"
+              value={settings.units}
+              onChange={(v) => actions.updateSettings({ units: v })}
+              options={[
+                { value: "lb", label: "lb" },
+                { value: "kg", label: "kg" },
+              ]}
+            />
           </div>
           <div className="field">
             <span>Week starts</span>
-            <Segmented<string> className="wk" value={String(settings.weekStart)} onChange={(v) => actions.updateSettings({ weekStart: Number(v) as 0 | 1 })} options={[{ value: "1", label: "Mon" }, { value: "0", label: "Sun" }]} />
+            <Segmented<string>
+              className="wk"
+              value={String(settings.weekStart)}
+              onChange={(v) => actions.updateSettings({ weekStart: Number(v) as 0 | 1 })}
+              options={[
+                { value: "1", label: "Mon" },
+                { value: "0", label: "Sun" },
+              ]}
+            />
           </div>
         </div>
       </section>
@@ -235,9 +266,7 @@ export function SettingsPage() {
         />
       </section>
 
-      <p className="about">
-        Forge · built around a Yoleo bench, an Eisenlink 50 lb dumbbell, a RELIFE power tower, Gritin mini loops and Polygon hip bands.
-      </p>
+      <p className="about">Forge · built around a Yoleo bench, an Eisenlink 50 lb dumbbell, a RELIFE power tower, Gritin mini loops and Polygon hip bands.</p>
 
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Reset everything?">
         <p className="muted" style={{ marginBottom: 16 }}>

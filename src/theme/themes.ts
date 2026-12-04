@@ -390,3 +390,30 @@ export function applyTheme(id: ThemeId) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme.vars["--meta"]);
 }
+
+type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+
+/**
+ * Apply a theme with a circular reveal from `origin` (screen coordinates) where the browser supports
+ * view transitions. `commit` runs inside the transition so React state lands in the same snapshot.
+ */
+export function revealTheme(id: ThemeId, origin: { x: number; y: number } | null, commit: () => void) {
+  const doc = document as ViewTransitionDoc;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!doc.startViewTransition || reduced || !origin) {
+    applyTheme(id);
+    commit();
+    return;
+  }
+  const t = doc.startViewTransition(() => {
+    applyTheme(id);
+    commit();
+  });
+  const r = Math.hypot(Math.max(origin.x, window.innerWidth - origin.x), Math.max(origin.y, window.innerHeight - origin.y));
+  void t.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${origin.x}px ${origin.y}px)`, `circle(${r}px at ${origin.x}px ${origin.y}px)`] },
+      { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+    );
+  });
+}
