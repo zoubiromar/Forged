@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { EquipmentId } from "../data/types";
 import { sessionToLog } from "../engine/log";
+import { sameData } from "../lib/canonical";
 import type { ActiveSession, AppState, CloudState, Settings, WorkoutLog } from "./types";
 
 const KEY = "forge:state:v1";
@@ -184,8 +185,7 @@ export const actions = {
   /** Take the merged account copy. Never touches the workout in progress. */
   applySynced(merged: CloudState) {
     const s = state;
-    const changed = JSON.stringify(toCloud(s)) !== JSON.stringify(merged);
-    if (!changed) return;
+    if (sameData(toCloud(s), merged)) return;
     saveSnapshotOnce(s);
     setState((st) => ({ ...st, settings: merged.settings, settingsAt: merged.settingsAt, logs: merged.logs, deleted: merged.deleted, onboarded: merged.onboarded }));
   },
