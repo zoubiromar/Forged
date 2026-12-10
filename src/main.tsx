@@ -5,6 +5,7 @@ import App from "./App";
 import { getState } from "./store/store";
 import { applyTheme } from "./theme/themes";
 import { registerServiceWorker } from "./lib/sw";
+import { startSync } from "./sync/sync";
 
 applyTheme(getState().settings.theme);
 
@@ -15,3 +16,4 @@ createRoot(document.getElementById("root")!).render(
 );
 
 registerServiceWorker();
+startSync();

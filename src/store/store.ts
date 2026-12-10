@@ -123,10 +123,13 @@ export function setState(update: (s: AppState) => AppState) {
   for (const l of listeners) l();
 }
 
-const subscribe = (l: () => void) => {
+export const subscribeState = (l: () => void) => {
   listeners.add(l);
-  return () => listeners.delete(l);
+  return () => {
+    listeners.delete(l);
+  };
 };
+const subscribe = subscribeState;
 
 /** Select a stable slice of state. Selectors must return existing references, not new objects. */
 export function useStore<T>(selector: (s: AppState) => T): T {
@@ -143,7 +146,7 @@ const settingsStamp = (s: AppState) => (s.onboarded ? Date.now() : s.settingsAt)
 const SNAPSHOT_KEY = "forge:snapshot";
 
 /** The copy of this phone's data saved just before sync first changed it, if any. */
-export function getSnapshot(): { at: number; state: AppState } | null {
+export function getSyncSnapshot(): { at: number; state: AppState } | null {
   try {
     const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(SNAPSHOT_KEY);
     if (!raw) return null;
@@ -181,6 +184,13 @@ export const actions = {
   },
   completeOnboarding() {
     setState((s) => ({ ...s, onboarded: true, settingsAt: s.onboarded ? s.settingsAt : Date.now() }));
+  },
+  /** Put back the copy saved before sync first changed this phone. The workout in progress is kept. */
+  restoreSyncSnapshot(): boolean {
+    const snap = getSyncSnapshot();
+    if (!snap) return false;
+    setState((s) => ({ ...snap.state, active: s.active, settingsAt: Date.now() }));
+    return true;
   },
   /** Take the merged account copy. Never touches the workout in progress. */
   applySynced(merged: CloudState) {
