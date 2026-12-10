@@ -41,7 +41,11 @@ function viaDatabase<T>(x: T): T {
     Array.isArray(v)
       ? v.map(reorder)
       : v && typeof v === "object"
-        ? Object.fromEntries(Object.keys(v).reverse().map((k) => [k, reorder((v as Record<string, unknown>)[k])]))
+        ? Object.fromEntries(
+            Object.keys(v)
+              .reverse()
+              .map((k) => [k, reorder((v as Record<string, unknown>)[k])]),
+          )
         : v;
   return reorder(JSON.parse(JSON.stringify(x))) as T;
 }

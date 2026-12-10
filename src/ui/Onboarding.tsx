@@ -137,7 +137,9 @@ export function Onboarding() {
             {accountStep && (
               <>
                 <h1 className="display onb-title">Save your progress.</h1>
-                <p className="onb-text">An account keeps every workout safe and brings it to any phone. Already have one? Log in and your history comes back.</p>
+                <p className="onb-text">
+                  An account keeps every workout safe and brings it to any phone. Already have one? Log in and your history comes back.
+                </p>
                 <div className="onb-account">
                   <AccountForm
                     beforeSync={(mode) => {

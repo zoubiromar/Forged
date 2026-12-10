@@ -59,9 +59,7 @@ export function SaveProgressPrompt() {
           <div className="save-prompt-icon">
             <Icon name="cloud" size={30} />
           </div>
-          <p className="muted">
-            You have {workouts} on this phone. Save them to your email so they follow you to a new phone. Nothing on this phone changes.
-          </p>
+          <p className="muted">You have {workouts} on this phone. Save them to your email so they follow you to a new phone. Nothing on this phone changes.</p>
           <div className="save-prompt-actions">
             <button className="btn btn--primary btn--block" onClick={() => choose("register")}>
               Create account

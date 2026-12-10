@@ -77,7 +77,8 @@ export class FakeSupabase {
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
     if (this.offline) return route.abort("internetdisconnected");
     this.log.push(`${method} ${url.pathname}${url.search}`);
-    const json = (status: number, body: unknown) => route.fulfill({ status, headers: { ...CORS, "content-type": "application/json" }, body: JSON.stringify(body) });
+    const json = (status: number, body: unknown) =>
+      route.fulfill({ status, headers: { ...CORS, "content-type": "application/json" }, body: JSON.stringify(body) });
     const authError = (status: number, code: string, msg: string) => json(status, { code: status, error_code: code, msg });
     const body = (() => {
       try {
@@ -91,7 +92,8 @@ export class FakeSupabase {
       const email = String(body.email ?? "").toLowerCase();
       const password = String(body.password ?? "");
       if (this.users.has(email)) return authError(422, "user_already_exists", "User already registered");
-      if (password.length < 8) return json(422, { code: 422, error_code: "weak_password", msg: "Password should be at least 8 characters.", weak_password: { reasons: ["length"] } });
+      if (password.length < 8)
+        return json(422, { code: 422, error_code: "weak_password", msg: "Password should be at least 8 characters.", weak_password: { reasons: ["length"] } });
       return json(200, this.session(this.addUser(email, password)));
     }
     if (url.pathname === "/auth/v1/token" && method === "POST") {

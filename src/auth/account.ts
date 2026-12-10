@@ -4,10 +4,7 @@ import { AUTH_STORAGE_KEY, getSupabase, isCloudConfigured } from "../lib/supabas
 
 export type Account =
   /** This build has no Supabase project: no account UI at all. */
-  | { status: "off" }
-  | { status: "loading" }
-  | { status: "signed-out" }
-  | { status: "signed-in"; userId: string; email: string };
+  { status: "off" } | { status: "loading" } | { status: "signed-out" } | { status: "signed-in"; userId: string; email: string };
 
 export type AuthResult = { ok: true } | { ok: false; message: string };
 

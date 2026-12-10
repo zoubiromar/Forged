@@ -28,7 +28,8 @@ const timeout = () => (typeof AbortSignal.timeout === "function" ? AbortSignal.t
 function supabaseRemote(client: SupabaseClient, userId: string): Remote {
   const table = () => client.from("forge_state");
   const check = <T extends { error: { message: string; code?: string } | null }>(res: T) => {
-    if (res.error) throw isNetworkError(res.error) ? new OfflineError(res.error.message) : Object.assign(new Error(res.error.message), { code: res.error.code });
+    if (res.error)
+      throw isNetworkError(res.error) ? new OfflineError(res.error.message) : Object.assign(new Error(res.error.message), { code: res.error.code });
     return res;
   };
   return {
@@ -44,7 +45,12 @@ function supabaseRemote(client: SupabaseClient, userId: string): Remote {
     },
     async update(state, version) {
       const { data } = check(
-        await table().update({ state, version: version + 1 }).eq("user_id", userId).eq("version", version).select("version").abortSignal(timeout()),
+        await table()
+          .update({ state, version: version + 1 })
+          .eq("user_id", userId)
+          .eq("version", version)
+          .select("version")
+          .abortSignal(timeout()),
       );
       return data && data.length > 0 ? "ok" : "conflict";
     },

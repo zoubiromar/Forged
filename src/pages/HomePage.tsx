@@ -52,7 +52,12 @@ export function HomePage() {
         </div>
         <div className="home-head-actions">
           {account.status === "signed-out" && logs.length > 0 && (
-            <motion.button className="backup-chip" onClick={() => openAccount("register")} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+            <motion.button
+              className="backup-chip"
+              onClick={() => openAccount("register")}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+            >
               <Icon name="cloudOff" size={16} /> Not backed up
             </motion.button>
           )}

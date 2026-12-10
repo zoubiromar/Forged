@@ -201,7 +201,14 @@ export const actions = {
     const s = state;
     if (sameData(toCloud(s), merged)) return;
     saveSnapshotOnce(s);
-    setState((st) => ({ ...st, settings: merged.settings, settingsAt: merged.settingsAt, logs: merged.logs, deleted: merged.deleted, onboarded: merged.onboarded }));
+    setState((st) => ({
+      ...st,
+      settings: merged.settings,
+      settingsAt: merged.settingsAt,
+      logs: merged.logs,
+      deleted: merged.deleted,
+      onboarded: merged.onboarded,
+    }));
   },
   setActive(session: ActiveSession | null) {
     setState((s) => ({ ...s, active: session }));

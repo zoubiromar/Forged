@@ -275,7 +275,13 @@ export function SettingsPage() {
                   disabled={sync.status === "syncing"}
                   onClick={async () => {
                     const status = await syncNow();
-                    toast(status === "synced" ? "Synced" : status === "offline" ? "You're offline. It syncs when you're back online." : "Couldn't sync. It tries again soon.");
+                    toast(
+                      status === "synced"
+                        ? "Synced"
+                        : status === "offline"
+                          ? "You're offline. It syncs when you're back online."
+                          : "Couldn't sync. It tries again soon.",
+                    );
                   }}
                 >
                   <Icon name="reroll" size={18} /> Sync now
