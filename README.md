@@ -157,8 +157,9 @@ Without those two secrets the app still builds and works exactly as before, just
   "Offline · will sync when online" and the changes go up later.
 - **Merging, never overwriting.** Each sync downloads the account's copy, merges it with the phone's, keeps the
   result on the phone and saves it back. Workouts from both sides are combined; when both have the same workout,
-  the newer edit wins; a workout deleted on either phone stays deleted; the newer settings win. Every save names
-  the version it read, so if another phone saved in between, the sync merges again instead of overwriting.
+  the newer edit wins; a workout deleted on either phone stays deleted; the newer settings win, except that
+  logging in adopts the account's settings. Every save names the version it read, so if another phone saved in
+  between, the sync merges again instead of overwriting.
 - **Safety copy.** Before sync changes a phone's data for the first time, the previous copy is kept on the phone.
   **Settings → Account → Restore this phone's copy** puts it back.
 

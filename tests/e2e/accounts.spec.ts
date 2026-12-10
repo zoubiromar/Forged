@@ -151,7 +151,7 @@ test("logging in on a phone with its own workouts merges both sides", async ({ b
   const bCtx = await browser.newContext(info.project.use);
   await fake.install(bCtx);
   const b = await bCtx.newPage();
-  const phoneLogs = legacyProgress(3);
+  const phoneLogs = legacyProgress(3, "Sam");
   await seedStorage(b, { "forge:state:v1": phoneLogs });
   await b.goto("/");
   const prompt = b.getByRole("dialog");
@@ -166,6 +166,8 @@ test("logging in on a phone with its own workouts merges both sides", async ({ b
   await expect.poll(async () => ids(await saved(b))?.sort()).toEqual(all);
   expect(ids(cloud(fake))?.sort()).toEqual(all);
   expect(fake.rowFor(EMAIL)!.version).toBe(2);
+  expect((await saved(b))?.settings.name).toBe("Omar");
+  expect(cloud(fake)?.settings.name).toBe("Omar");
 
   await aCtx.close();
   await bCtx.close();

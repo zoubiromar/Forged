@@ -140,3 +140,14 @@ describe("applySynced", () => {
     expect(getState().active).toBe(workout);
   });
 });
+
+describe("yieldSettingsToAccount", () => {
+  it("lets the account's settings win the next merge without touching workouts", () => {
+    const mine = migrate(v1State());
+    setState(() => mine);
+    actions.yieldSettingsToAccount();
+    expect(getState().settingsAt).toBe(0);
+    expect(getState().logs).toBe(mine.logs);
+    expect(getState().settings).toBe(mine.settings);
+  });
+});

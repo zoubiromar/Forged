@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { logIn, MIN_PASSWORD, register } from "../auth/account";
-import { getState, useStore } from "../store/store";
+import { actions, getState, useStore } from "../store/store";
 import { syncNow, type SyncStatus } from "../sync/sync";
 import { Icon } from "./Icon";
 import { Segmented } from "./kit";
@@ -68,6 +68,7 @@ export function AccountForm({
       setError(res.message);
       return;
     }
+    if (mode === "login") actions.yieldSettingsToAccount();
     beforeSync?.(mode);
     const status = await syncNow();
     const added = getState().logs.filter((l) => !before.has(l.id)).length;

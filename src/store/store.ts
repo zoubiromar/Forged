@@ -185,6 +185,10 @@ export const actions = {
   completeOnboarding() {
     setState((s) => ({ ...s, onboarded: true, settingsAt: s.onboarded ? s.settingsAt : Date.now() }));
   },
+  /** Logging in adopts the account's settings: the next merge treats this phone's settings as the older copy. */
+  yieldSettingsToAccount() {
+    if (state.settingsAt !== 0) setState((s) => ({ ...s, settingsAt: 0 }));
+  },
   /** Put back the copy saved before sync first changed this phone. The workout in progress is kept. */
   restoreSyncSnapshot(): boolean {
     const snap = getSyncSnapshot();
