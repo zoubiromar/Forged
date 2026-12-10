@@ -136,7 +136,7 @@ so a new phone picks up exactly where the old one left off.
 4. **Create the table.** Open **SQL Editor → New query**, paste the whole of
    [`supabase/migrations/20261210000001_forge_state.sql`](supabase/migrations/20261210000001_forge_state.sql)
    and press **Run**. It creates one table, `forge_state`, locked down so each account can only read and write
-   its own row.
+   its own row. Running it again is safe.
 5. **Copy the two public values.** Go to **Project Settings → API Keys / Data API** and copy the **Project URL**
    and the **anon public** key (newer projects call it the **publishable** key). Never copy the `service_role` /
    secret key into the app.
@@ -197,6 +197,15 @@ CHROME_PATH=/path/to/chrome npm run test:e2e      # phone + desktop user flows (
 
 The end-to-end tests run the app with accounts on, talking to an in-memory Supabase
 (`tests/e2e/supabase-mock.ts`), so they never touch the real project.
+
+To check a real project (after the setup above), point the live tests at it. They run the sync engine against the
+real database (first upload, two phones, a save race, row-level security, sign-in errors), then two browser
+"phones" through the app. They sign up a few throwaway `forge-live-…@example.com` users; delete them afterwards
+under **Authentication → Users**.
+
+```bash
+LIVE_SUPABASE_URL=https://<project>.supabase.co LIVE_SUPABASE_ANON_KEY=<anon key> CHROME_PATH=/path/to/chrome npm run test:live
+```
 
 ## Layout
 

@@ -25,7 +25,8 @@ const REQUEST_TIMEOUT = 20000;
 
 const timeout = () => (typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(REQUEST_TIMEOUT) : new AbortController().signal);
 
-function supabaseRemote(client: SupabaseClient, userId: string): Remote {
+/** The signed-in account's row in forge_state. */
+export function supabaseRemote(client: SupabaseClient, userId: string): Remote {
   const table = () => client.from("forge_state");
   const check = <T extends { error: { message: string; code?: string } | null }>(res: T) => {
     if (res.error)
