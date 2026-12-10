@@ -8,7 +8,7 @@ const fresh = async (page: Page) => {
   await expect(page.locator(".onb")).toHaveCount(0);
 };
 
-test("first run walks through name, level and gear", async ({ page }) => {
+test("first run walks through name, level, gear and the account step", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.clear());
   await page.goto("/");
@@ -17,7 +17,9 @@ test("first run walks through name, level and gear", async ({ page }) => {
   await page.getByRole("button", { name: /advanced/i }).click();
   await page.getByRole("button", { name: /continue/i }).click();
   await expect(page.getByText("Eisenlink Adjustable Dumbbell")).toBeVisible();
-  await page.getByRole("button", { name: /let's train/i }).click();
+  await page.getByRole("button", { name: /continue/i }).click();
+  await expect(page.getByRole("heading", { name: /save your progress/i })).toBeVisible();
+  await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(page.locator(".home-title")).toContainText("Omar");
 });
 
