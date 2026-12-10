@@ -20,6 +20,11 @@ export const SYNC_DELAY = 3000;
 
 export class OfflineError extends Error {}
 
+/** A stalled connection gives up after this long instead of leaving the sync hanging. */
+const REQUEST_TIMEOUT = 20000;
+
+const timeout = () => (typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(REQUEST_TIMEOUT) : new AbortController().signal);
+
 function supabaseRemote(client: SupabaseClient, userId: string): Remote {
   const table = () => client.from("forge_state");
   const check = <T extends { error: { message: string; code?: string } | null }>(res: T) => {
@@ -28,17 +33,19 @@ function supabaseRemote(client: SupabaseClient, userId: string): Remote {
   };
   return {
     async pull() {
-      const { data } = check(await table().select("state, version").eq("user_id", userId).maybeSingle());
+      const { data } = check(await table().select("state, version").eq("user_id", userId).abortSignal(timeout()).maybeSingle());
       return data ? { state: data.state, version: Number(data.version) } : null;
     },
     async insert(state) {
-      const res = await table().insert({ user_id: userId, state, version: 1 });
+      const res = await table().insert({ user_id: userId, state, version: 1 }).abortSignal(timeout());
       if (res.error?.code === "23505") return "exists";
       check(res);
       return "ok";
     },
     async update(state, version) {
-      const { data } = check(await table().update({ state, version: version + 1 }).eq("user_id", userId).eq("version", version).select("version"));
+      const { data } = check(
+        await table().update({ state, version: version + 1 }).eq("user_id", userId).eq("version", version).select("version").abortSignal(timeout()),
+      );
       return data && data.length > 0 ? "ok" : "conflict";
     },
   };
@@ -108,6 +115,7 @@ async function runSync(): Promise<SyncStatus> {
   lastAttempt = Date.now();
   setInfo({ status: "syncing" });
   try {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) throw new OfflineError("offline");
     const client = await pending;
     const { data, error } = await client.auth.getSession();
     if (!data.session) throw error && isNetworkError(error) ? new OfflineError(error.message) : new Error("Not signed in");

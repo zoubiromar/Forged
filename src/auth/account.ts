@@ -52,7 +52,8 @@ export const isNetworkError = (e: unknown): boolean => {
   const err = e as { name?: string; message?: string; status?: number } | null;
   if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
   if (err?.name === "AuthRetryableFetchError" && !(err.status && err.status >= 500)) return true;
-  return /failed to fetch|load failed|networkerror|network request failed|fetch failed/i.test(err?.message ?? "");
+  if (err?.name === "AbortError" || err?.name === "TimeoutError") return true;
+  return /failed to fetch|load failed|networkerror|network request failed|fetch failed|aborterror|timeouterror|timed out/i.test(err?.message ?? "");
 };
 
 let started = false;

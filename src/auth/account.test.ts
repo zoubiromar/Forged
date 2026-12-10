@@ -18,6 +18,8 @@ describe("friendlyError", () => {
     for (const message of ["Failed to fetch", "Load failed", "NetworkError when attempting to fetch resource.", "TypeError: fetch failed"]) {
       expect(isNetworkError({ message })).toBe(true);
     }
+    expect(isNetworkError({ name: "TimeoutError", message: "signal timed out" })).toBe(true);
+    expect(isNetworkError({ message: "AbortError: signal is aborted without reason" })).toBe(true);
     expect(isNetworkError({ message: "permission denied for table forge_state" })).toBe(false);
   });
 });
