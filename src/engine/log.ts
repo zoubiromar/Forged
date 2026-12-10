@@ -85,5 +85,6 @@ export function sessionToLog(session: ActiveSession, finishedAt: number, history
     volume,
     prs,
     feel,
+    updatedAt: finishedAt,
   };
 }

@@ -66,6 +66,8 @@ export interface WorkoutLog {
   prs: string[];
   feel?: 1 | 2 | 3 | 4 | 5;
   note?: string;
+  /** Last change (finish, feel, note). When two phones hold different copies, the newer one wins. */
+  updatedAt: number;
 }
 
 export interface Settings {
@@ -84,9 +86,16 @@ export interface Settings {
 }
 
 export interface AppState {
-  version: 1;
+  version: 2;
   settings: Settings;
+  /** When settings were last chosen on a set-up device; 0 means untouched defaults. */
+  settingsAt: number;
   logs: WorkoutLog[];
+  /** Deleted workouts (id → when), so a deletion on one phone sticks on every phone. */
+  deleted: Record<string, number>;
   active: ActiveSession | null;
   onboarded: boolean;
 }
+
+/** What syncs to the account. The in-progress workout stays on the phone. */
+export type CloudState = Omit<AppState, "active">;
