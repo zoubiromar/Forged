@@ -3,7 +3,9 @@ import { useRef, useState } from "react";
 import { Figure } from "../anim/Figure";
 import { EXERCISES, EXERCISE_MAP } from "../data/exercises";
 import type { Level } from "../data/types";
-import { actions, ALL_EQUIPMENT, parseBackup, useStore } from "../store/store";
+import { isCloudConfigured } from "../lib/supabase";
+import { actions, ALL_EQUIPMENT, getState, parseBackup, useStore } from "../store/store";
+import { AccountForm, accountMessage } from "./AccountForm";
 import { EQUIPMENT_INFO, EquipmentGlyph } from "./equipment";
 import { Icon, Logo } from "./Icon";
 import { toast } from "./kit";
@@ -20,13 +22,14 @@ export function Onboarding() {
   const [step, setStep] = useState(0);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const hero = EXERCISE_MAP["pullup"];
-  const last = 2;
+  const last = isCloudConfigured ? 3 : 2;
   const next = () => (step < last ? setStep(step + 1) : actions.completeOnboarding());
+  const accountStep = isCloudConfigured && step === 3;
   return (
     <motion.div className="onb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="onb-card">
         <div className="onb-dots">
-          {[0, 1, 2].map((i) => (
+          {Array.from({ length: last + 1 }, (_, i) => (
             <i key={i} className={i <= step ? "on" : ""} />
           ))}
           <button className="onb-skip" onClick={() => actions.completeOnboarding()}>
@@ -131,6 +134,23 @@ export function Onboarding() {
                 </ul>
               </>
             )}
+            {accountStep && (
+              <>
+                <h1 className="display onb-title">Save your progress.</h1>
+                <p className="onb-text">An account keeps every workout safe and brings it to any phone. Already have one? Log in and your history comes back.</p>
+                <div className="onb-account">
+                  <AccountForm
+                    beforeSync={(mode) => {
+                      if (mode === "register") actions.completeOnboarding();
+                    }}
+                    onDone={(done) => {
+                      if (!getState().onboarded) actions.completeOnboarding();
+                      toast(accountMessage(done));
+                    }}
+                  />
+                </div>
+              </>
+            )}
           </motion.div>
         </AnimatePresence>
         <div className="onb-actions">
@@ -139,9 +159,15 @@ export function Onboarding() {
               Back
             </button>
           )}
-          <button className="btn btn--primary onb-next" onClick={next}>
-            {step === last ? "Let's train" : "Continue"} <Icon name="chevron" size={18} />
-          </button>
+          {accountStep ? (
+            <button className="btn btn--ghost onb-next" onClick={() => actions.completeOnboarding()}>
+              Skip for now
+            </button>
+          ) : (
+            <button className="btn btn--primary onb-next" onClick={next}>
+              {step === last ? "Let's train" : "Continue"} <Icon name="chevron" size={18} />
+            </button>
+          )}
         </div>
       </div>
     </motion.div>

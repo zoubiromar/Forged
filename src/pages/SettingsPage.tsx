@@ -3,12 +3,16 @@ import { useRef, useState, type CSSProperties } from "react";
 import { Figure } from "../anim/Figure";
 import { EXERCISE_MAP } from "../data/exercises";
 import type { EquipmentId, Level, SessionLength } from "../data/types";
-import { actions, ALL_EQUIPMENT, parseBackup, useStore } from "../store/store";
+import { logOut, useAccount } from "../auth/account";
+import { actions, ALL_EQUIPMENT, getSyncSnapshot, parseBackup, useStore } from "../store/store";
+import { syncLabel, syncNow, useSync } from "../sync/sync";
+import { openAccount } from "../ui/AccountSheet";
 import { revealTheme, THEMES } from "../theme/themes";
 import { flushSync } from "react-dom";
 import { EQUIPMENT_INFO, EquipmentGlyph } from "../ui/equipment";
 import { Icon } from "../ui/Icon";
 import { Segmented, Sheet, TopBar, toast } from "../ui/kit";
+import "../ui/account.css";
 import "./settings.css";
 
 const PREVIEW = ["db-bench-press", "pullup", "goblet-squat", "db-lateral-raise", "vkr", "hip-thrust", "db-row", "jumping-jack", "db-curl", "dip-chest"];
@@ -27,6 +31,14 @@ export function SettingsPage() {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [pendingImport, setPendingImport] = useState<{ text: string; workouts: number } | null>(null);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [confirmUndo, setConfirmUndo] = useState(false);
+  const account = useAccount();
+  const sync = useSync();
+  const signedIn = account.status === "signed-in";
+  const snapshot = account.status === "off" ? null : getSyncSnapshot();
+  const snapshotDate = snapshot ? new Date(snapshot.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+  const workouts = (n: number) => `${n} ${n === 1 ? "workout" : "workouts"}`;
 
   const exportData = () => {
     const blob = new Blob([actions.exportState()], { type: "application/json" });
@@ -241,12 +253,81 @@ export function SettingsPage() {
         </div>
       </section>
 
+      {account.status !== "off" && (
+        <section className="set-sec card set-card" aria-label="Account">
+          <h2 className="set-h">
+            <Icon name="cloud" size={20} /> Account
+          </h2>
+          {account.status === "signed-in" ? (
+            <>
+              <div className="acct-status">
+                <span className={`acct-status-icon ${sync.status === "synced" ? "is-ok" : ""}`}>
+                  <Icon name={sync.status === "offline" || sync.status === "error" ? "cloudOff" : "cloudCheck"} size={22} />
+                </span>
+                <span>
+                  <strong>{account.email}</strong>
+                  <small className="acct-sync-label">{syncLabel(sync)}</small>
+                </span>
+              </div>
+              <div className="data-actions">
+                <button
+                  className="btn btn--ghost"
+                  disabled={sync.status === "syncing"}
+                  onClick={async () => {
+                    const status = await syncNow();
+                    toast(status === "synced" ? "Synced" : status === "offline" ? "You're offline. It syncs when you're back online." : "Couldn't sync. It tries again soon.");
+                  }}
+                >
+                  <Icon name="reroll" size={18} /> Sync now
+                </button>
+                <button className="btn btn--ghost" onClick={() => setConfirmLogout(true)}>
+                  <Icon name="logout" size={18} /> Log out
+                </button>
+              </div>
+            </>
+          ) : account.status === "signed-out" ? (
+            <>
+              <div className="acct-status">
+                <span className="acct-status-icon">
+                  <Icon name="cloudOff" size={22} />
+                </span>
+                <span>
+                  <strong>Not backed up</strong>
+                  <small>
+                    {logs.length > 0
+                      ? `Your ${workouts(logs.length)} live only on this phone. Save them to an email to use them on any phone.`
+                      : "Create an account to keep your workouts safe on any phone."}
+                  </small>
+                </span>
+              </div>
+              <div className="data-actions">
+                <button className="btn btn--primary" onClick={() => openAccount("register")}>
+                  Create account
+                </button>
+                <button className="btn btn--ghost" onClick={() => openAccount("login")}>
+                  Log in
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="muted set-p">Checking your account…</p>
+          )}
+          {snapshot && (
+            <button className="acct-undo" onClick={() => setConfirmUndo(true)}>
+              Restore this phone's copy from before its first sync ({snapshotDate})
+            </button>
+          )}
+        </section>
+      )}
+
       <section className="set-sec card set-card">
         <h2 className="set-h">
           <Icon name="layers" size={20} /> Your data
         </h2>
         <p className="muted set-p">
-          Everything lives on this device ({logs.length} workouts logged). Export a backup before clearing your browser or switching phones.
+          {signedIn
+            ? `Kept on this device and backed up to your account (${workouts(logs.length)} logged). You can still export a backup file.`
+            : `Everything lives on this device (${logs.length} workouts logged). Export a backup before clearing your browser or switching phones.`}
         </p>
         <div className="data-actions">
           <button className="btn btn--ghost" onClick={exportData}>
@@ -278,6 +359,7 @@ export function SettingsPage() {
         <p className="muted" style={{ marginBottom: 16 }}>
           The backup has {pendingImport?.workouts ?? 0} logged {pendingImport?.workouts === 1 ? "workout" : "workouts"}. It replaces everything on this device (
           {logs.length} {logs.length === 1 ? "workout" : "workouts"} now).
+          {signedIn && " Workouts saved in your account are merged back in on the next sync."}
         </p>
         <div style={{ display: "grid", gap: 10 }}>
           <button
@@ -297,20 +379,65 @@ export function SettingsPage() {
 
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Reset everything?">
         <p className="muted" style={{ marginBottom: 16 }}>
-          This deletes all {logs.length} logged workouts, your in-progress session and your settings (your theme stays).
+          This deletes all {logs.length} logged workouts on this device, your in-progress session and your settings (your theme stays).
+          {signedIn && " You'll be logged out; your account keeps its copy, so logging in again brings everything back."}
         </p>
         <div style={{ display: "grid", gap: 10 }}>
           <button
             className="btn btn--primary btn--block"
-            onClick={() => {
-              actions.reset();
+            onClick={async () => {
               setConfirmReset(false);
+              if (signedIn) await logOut();
+              actions.reset();
               toast("Fresh start");
             }}
           >
             Yes, reset
           </button>
           <button className="btn btn--ghost btn--block" onClick={() => setConfirmReset(false)}>
+            Cancel
+          </button>
+        </div>
+      </Sheet>
+
+      <Sheet open={confirmLogout} onClose={() => setConfirmLogout(false)} title="Log out?">
+        <p className="muted" style={{ marginBottom: 16 }}>
+          Your {workouts(logs.length)} stay on this phone and in your account. Log in again any time to keep syncing.
+        </p>
+        <div style={{ display: "grid", gap: 10 }}>
+          <button
+            className="btn btn--primary btn--block"
+            onClick={async () => {
+              setConfirmLogout(false);
+              await logOut();
+              toast("Logged out. Your workouts are still here.");
+            }}
+          >
+            Log out
+          </button>
+          <button className="btn btn--ghost btn--block" onClick={() => setConfirmLogout(false)}>
+            Cancel
+          </button>
+        </div>
+      </Sheet>
+
+      <Sheet open={confirmUndo} onClose={() => setConfirmUndo(false)} title="Restore the earlier copy?">
+        <p className="muted" style={{ marginBottom: 16 }}>
+          This puts back the {workouts(snapshot?.state.logs.length ?? 0)} this phone had on {snapshotDate}, before its first sync.
+          {signedIn && " You'll be logged out so they aren't merged again; your account keeps its own copy."} A workout in progress is kept.
+        </p>
+        <div style={{ display: "grid", gap: 10 }}>
+          <button
+            className="btn btn--primary btn--block"
+            onClick={async () => {
+              setConfirmUndo(false);
+              if (signedIn) await logOut();
+              toast(actions.restoreSyncSnapshot() ? "Earlier copy restored" : "Nothing to restore");
+            }}
+          >
+            {signedIn ? "Restore and log out" : "Restore"}
+          </button>
+          <button className="btn btn--ghost btn--block" onClick={() => setConfirmUndo(false)}>
             Cancel
           </button>
         </div>

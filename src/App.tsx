@@ -3,9 +3,12 @@ import { useEffect } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useStore } from "./store/store";
 import { applyTheme } from "./theme/themes";
+import { AccountSheet } from "./ui/AccountSheet";
 import { Toaster } from "./ui/kit";
 import { Onboarding } from "./ui/Onboarding";
 import { GlobalRestTimer } from "./ui/RestTimer";
+import { SaveProgressPrompt } from "./ui/SaveProgressPrompt";
+import { isCloudConfigured } from "./lib/supabase";
 import { HomePage } from "./pages/HomePage";
 import { TodayPage } from "./pages/TodayPage";
 import { LibraryPage } from "./pages/LibraryPage";
@@ -77,6 +80,12 @@ export default function App() {
           <div className="app-bg" />
           <AnimatedRoutes />
           <FirstRun />
+          {isCloudConfigured && (
+            <>
+              <SaveProgressPrompt />
+              <AccountSheet />
+            </>
+          )}
           <GlobalRestTimer />
           <Toaster />
         </div>

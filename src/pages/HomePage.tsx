@@ -7,9 +7,12 @@ import { ALL_TEMPLATES } from "../data/workouts";
 import { estimateSeconds } from "../engine/generate";
 import { weekStreak, workoutsThisWeek } from "../engine/stats";
 import { addDays, dayKey, greeting, MONTHS, relativeDay, startOfWeek, WEEKDAYS_LONG, WEEKDAYS_SHORT } from "../lib/dates";
+import { useAccount } from "../auth/account";
 import { isInProgress, useStore } from "../store/store";
+import { openAccount } from "../ui/AccountSheet";
 import { Icon, Logo } from "../ui/Icon";
 import { Embers, ProgressRing, Stripes } from "../ui/kit";
+import "../ui/account.css";
 import "./home.css";
 
 const cardMotion = {
@@ -23,6 +26,7 @@ export function HomePage() {
   const active = useStore((s) => s.active);
   const plan = useTodayPlan();
   const nav = useNavigate();
+  const account = useAccount();
   const now = plan.now;
   const main = plan.session.items.find((i) => i.slot.role === "main") ?? plan.session.items[1] ?? plan.session.items[0];
   const mainEx = main ? EXERCISE_MAP[main.exerciseId] : EXERCISE_MAP[plan.top.template.cover];
@@ -46,9 +50,16 @@ export function HomePage() {
           <Logo size={36} />
           <span className="brand-name display">Forge</span>
         </div>
-        <Link to="/settings" className="icon-btn" aria-label="Settings & themes">
-          <Icon name="gear" />
-        </Link>
+        <div className="home-head-actions">
+          {account.status === "signed-out" && logs.length > 0 && (
+            <motion.button className="backup-chip" onClick={() => openAccount("register")} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+              <Icon name="cloudOff" size={16} /> Not backed up
+            </motion.button>
+          )}
+          <Link to="/settings" className="icon-btn" aria-label="Settings & themes">
+            <Icon name="gear" />
+          </Link>
+        </div>
       </header>
 
       <motion.section className="home-hello" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

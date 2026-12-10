@@ -28,6 +28,12 @@
   gap: 10px;
 }
 
+.home-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .brand-name {
   font-size: 30px;
   letter-spacing: 0.16em;

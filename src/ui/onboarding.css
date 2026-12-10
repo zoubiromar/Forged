@@ -242,3 +242,7 @@
 .onb-restore:hover {
   color: var(--accent-hi);
 }
+
+.onb-account {
+  margin-top: 18px;
+}

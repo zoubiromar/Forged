@@ -85,7 +85,21 @@ let applying = false;
 let running: Promise<SyncStatus> | null = null;
 let queued: Promise<SyncStatus> | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+let failures = 0;
 let lastAttempt = 0;
+
+/** After a failed sync, try again on its own: 15 s, 30 s, 1 min… up to every 5 minutes. */
+function scheduleRetry(ok: boolean) {
+  clearTimeout(retryTimer);
+  retryTimer = undefined;
+  if (ok) {
+    failures = 0;
+    return;
+  }
+  failures++;
+  retryTimer = setTimeout(() => void syncNow(), Math.min(300000, 15000 * 2 ** (failures - 1)));
+}
 
 async function runSync(): Promise<SyncStatus> {
   const acct = getAccount();
@@ -112,9 +126,11 @@ async function runSync(): Promise<SyncStatus> {
     const now = Date.now();
     writeMeta(acct.userId, now);
     setInfo({ status: "synced", lastSyncedAt: now });
+    scheduleRetry(true);
   } catch (e) {
     if (getAccount() !== acct) return info.status;
     setInfo({ status: e instanceof OfflineError || isNetworkError(e) ? "offline" : "error" });
+    scheduleRetry(false);
   }
   return info.status;
 }
@@ -157,6 +173,9 @@ export function startSync() {
       lastUser = null;
       clearTimeout(timer);
       timer = undefined;
+      clearTimeout(retryTimer);
+      retryTimer = undefined;
+      failures = 0;
       setInfo({ status: acct.status === "loading" ? "syncing" : "signed-out", lastSyncedAt: null });
     }
   };
@@ -183,4 +202,27 @@ export function startSync() {
   });
 
   void startAccount();
+}
+
+/** "Synced · 2 min ago" and friends, for Settings. */
+export function syncLabel(sync: SyncInfo, now = Date.now()): string {
+  switch (sync.status) {
+    case "syncing":
+      return "Syncing…";
+    case "offline":
+      return "Offline · will sync when online";
+    case "error":
+      return "Couldn't sync · will try again";
+    case "signed-out":
+      return "Not backed up";
+    case "off":
+      return "";
+  }
+  if (!sync.lastSyncedAt) return "Synced";
+  const mins = Math.floor((now - sync.lastSyncedAt) / 60000);
+  if (mins < 1) return "Synced · just now";
+  if (mins < 60) return `Synced · ${mins} min ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `Synced · ${hours} h ago`;
+  return `Synced · ${new Date(sync.lastSyncedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
 }
