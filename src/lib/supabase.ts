@@ -14,10 +14,15 @@ let client: Promise<SupabaseClient> | null = null;
 /** The Supabase client, loaded on first use so the first screen never waits for it. Null without a project. */
 export function getSupabase(): Promise<SupabaseClient> | null {
   if (!url || !anonKey) return null;
-  client ??= import("@supabase/supabase-js").then(({ createClient }) =>
-    createClient(url, anonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: AUTH_STORAGE_KEY },
-    }),
+  client ??= import("@supabase/supabase-js").then(
+    ({ createClient }) =>
+      createClient(url, anonKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: AUTH_STORAGE_KEY },
+      }),
+    (e: unknown) => {
+      client = null;
+      throw e;
+    },
   );
   return client;
 }
