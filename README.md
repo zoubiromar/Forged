@@ -114,9 +114,10 @@ loop and fails on backward knees, joints popping sides, sudden jumps, limbs thro
 
 ## Data
 
-Everything is stored locally in the browser (`localStorage`). Use **Settings → Export backup** before clearing
-the browser or changing phones. **Import backup** checks the file really is a Forge backup and asks before
-replacing anything; on a new phone the first-run screen has **Restore a backup** too.
+Everything is stored locally in the browser (`localStorage`), so the app works offline and without an account.
+With an account (below) it also syncs. Backup files still work: **Settings → Export backup** saves one, and
+**Import backup** checks the file really is a Forge backup and asks before replacing anything. On a new phone the
+first-run screen has **Restore a backup** too.
 
 ## Accounts and sync
 
@@ -146,12 +147,55 @@ so a new phone picks up exactly where the old one left off.
 
 Without those two secrets the app still builds and works exactly as before, just without accounts.
 
+### How sync works
+
+- **The phone stays the source.** Progress is saved on the phone first, exactly as before; the account holds one
+  synced copy (settings, every finished workout, and markers for deleted workouts). The workout you're in the
+  middle of never leaves the phone, so two phones can't fight over it.
+- **When.** On logging in or creating an account, when the app opens, about 3 seconds after any change, and when
+  the app comes back online or into view. Failed syncs retry on their own. Offline, nothing is lost: Settings shows
+  "Offline · will sync when online" and the changes go up later.
+- **Merging, never overwriting.** Each sync downloads the account's copy, merges it with the phone's, keeps the
+  result on the phone and saves it back. Workouts from both sides are combined; when both have the same workout,
+  the newer edit wins; a workout deleted on either phone stays deleted; the newer settings win. Every save names
+  the version it read, so if another phone saved in between, the sync merges again instead of overwriting.
+- **Safety copy.** Before sync changes a phone's data for the first time, the previous copy is kept on the phone.
+  **Settings → Account → Restore this phone's copy** puts it back.
+
+### Progress from before accounts
+
+A phone that already has workouts and no account asks once when it opens: **Save your N workouts?**
+
+- **Create account** uploads the phone's progress unchanged.
+- **I already have an account** logs in and merges the phone's workouts with the account's.
+- **Not now** keeps everything as it is and asks again in 3 days. Until then Home shows a **Not backed up** chip
+  that opens the same choice.
+
+Logging out (**Settings → Account → Log out**) only signs this phone out; its workouts stay on it and in the account.
+
+### Forgotten passwords and removing accounts
+
+There is no reset-by-email in the app. To give someone a new password, open **SQL Editor → New query** in the
+Supabase project and run (with their email and the new password):
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('their-new-password', extensions.gen_salt('bf'))
+where email = 'person@example.com';
+```
+
+**Authentication → Users** lists every account. Deleting a user there also deletes their synced copy; phones
+keep their own.
+
 ## Tests
 
 ```bash
 npm test                                         # library, animation quality, coach, generator, reroll, progression
 CHROME_PATH=/path/to/chrome npm run test:e2e      # phone + desktop user flows (needs the dev server port free or running)
 ```
+
+The end-to-end tests run the app with accounts on, talking to an in-memory Supabase
+(`tests/e2e/supabase-mock.ts`), so they never touch the real project.
 
 ## Layout
 
@@ -160,8 +204,13 @@ src/
   anim/        skeleton, IK, timeline, SVG renderer, equipment props
   data/        muscles, 177 exercises (push, pull, legs, core, conditioning, mobility), workout templates
   engine/      recovery model, coach ranking, slot generator + reroll, progression, logging, stats
-  store/       local persistence and actions
+  store/       local persistence, actions and the additive state migration
+  sync/        merging two copies of progress, the sync engine and its status
+  auth/        accounts: register, log in, log out, friendly errors
+  lib/         dates, sounds, the Supabase client and other helpers
   pages/       Home, Today, Library, Session, Exercise, Summary, Calendar, Settings
   ui/          shared components, muscle map, icons, onboarding
   theme/       theme palettes
+supabase/
+  migrations/  the forge_state table and its row-level security
 ```
