@@ -124,7 +124,14 @@ first-run screen has **Restore a backup** too.
 Accounts are optional. With one, your settings and every finished workout sync to a small Supabase database,
 so a new phone picks up exactly where the old one left off.
 
-### One-time setup
+### The Supabase project
+
+Forge uses the Supabase project **Forge** (`xtouqbuvhubdtsddqduu`, Canada Central). Its URL and publishable key are
+in [`.env.production`](.env.production), which every production build reads. Both are public by design (they ship
+inside the app; row-level security keeps each account's data private). The secret key, `service_role` key and
+access tokens never go in the app or this repo.
+
+The project is already set up. To set one up from scratch:
 
 1. **Create the project.** At [supabase.com/dashboard](https://supabase.com/dashboard) choose **New project**,
    name it `forge`, pick the region closest to you and the Free plan. Save the database password somewhere safe.
@@ -137,15 +144,12 @@ so a new phone picks up exactly where the old one left off.
    [`supabase/migrations/20261210000001_forge_state.sql`](supabase/migrations/20261210000001_forge_state.sql)
    and press **Run**. It creates one table, `forge_state`, locked down so each account can only read and write
    its own row. Running it again is safe.
-5. **Copy the two public values.** Go to **Project Settings → API Keys / Data API** and copy the **Project URL**
-   and the **anon public** key (newer projects call it the **publishable** key). Never copy the `service_role` /
-   secret key into the app.
-6. **Give them to the build.** In GitHub, open **zoubiromar/Forged → Settings → Secrets and variables →
-   Actions → New repository secret** and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-7. **Redeploy.** Open **Actions → Deploy to GitHub Pages → Run workflow**. When it finishes, reload the app:
-   the account options appear.
+5. **Give the build the two public values.** From **Project Settings → API Keys** and **Data API**, copy the
+   **publishable** key (older projects: **anon public**) and the **Project URL** into `.env.production` as
+   `VITE_SUPABASE_ANON_KEY` and `VITE_SUPABASE_URL`. Pushing to `main` redeploys.
 
-Without those two secrets the app still builds and works exactly as before, just without accounts.
+Without those values the app still builds and works exactly as before, just without accounts. Development
+servers (`npm run dev`) and the tests never read `.env.production`, so they don't touch the real project.
 
 ### How sync works
 

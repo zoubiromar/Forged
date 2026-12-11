@@ -37,11 +37,8 @@ jobs:
         with:
           enablement: true
 
+      # Accounts use the public Supabase values in .env.production.
       - run: npm run build
-        env:
-          # Accounts and sync (README, "Accounts and sync"). Without these secrets the app builds without accounts.
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
